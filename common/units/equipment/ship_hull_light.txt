@@ -380,7 +380,7 @@ equipments = {
 			rear_1_custom_slot = ship_depth_charge_2
 		}
 		lg_armor_piercing = 0
-		lg_attack = 0
+		lg_attack = 4
 		torpedo_attack = 0
 		sub_attack = 1
 		
@@ -392,12 +392,12 @@ equipments = {
 		surface_detection = 25
 		sub_detection = 10
 		surface_visibility = 10
-		naval_speed = 30
+		naval_speed = 33
 		reliability = 0.85
 
-		naval_range = 1800
+		naval_range = 2800
 		
-		max_strength = 40
+		max_strength = 30
 		
 
 		
@@ -406,7 +406,7 @@ equipments = {
 			anti_air
 		}
 
-		build_cost_ic = 500
+		build_cost_ic = 450
 		resources = {
 			#oil = 1
 			steel = 3
