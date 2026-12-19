@@ -1,0 +1,10 @@
+NVB_foreign_aid = {
+
+	allowed = {
+		original_tag = NVB
+	}
+	icon = generic_political_actions
+	visible = {
+		country_exists = NAS
+	}
+}

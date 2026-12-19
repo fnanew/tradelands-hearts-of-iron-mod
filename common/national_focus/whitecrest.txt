@@ -111,6 +111,8 @@ focus_tree = {
 					ideology = neutrality
 					popularity = 0.2
 	       }
+			add_stability = 0.10
+			add_political_power = 75
 		}
 	}
 	
@@ -144,6 +146,8 @@ focus_tree = {
                     target = NVB
                     modifier = WCT_imperial_ambitions
             }
+			add_war_support = 0.15
+			army_experience = 15
 		}
 	}
 	
@@ -152,7 +156,7 @@ focus_tree = {
 		icon = GFX_focus_generic_strike_at_democracy2
 		prerequisite = { focus = WCT_empire }
 		x = -1
-		y = 2
+		y = 1
 		relative_position_id = WCT_empire
 
 		cost = 10
@@ -178,19 +182,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
 			add_state_claim = 93
-			if = {
-				limit = {
-					NOT = {
-						has_war_with = BWC
-					}
-					threat < 0.5
-					BWC = {
-						OR = {
-							owns_state = 93
-						}
-					}
-				}
-			}	
+			army_experience = 10
 		}
 	}
 	
@@ -224,7 +216,8 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
-			add_state_claim = 55	
+			add_state_claim = 55
+			army_experience = 10	
 		}
 	}
 	
@@ -233,11 +226,12 @@ focus_tree = {
 		icon = GFX_goal_generic_occupy_states_ongoing_war
 		prerequisite = { focus = WCT_Claim_HG }
 		x = 0
-		y = 2
+		y = 1
 		relative_position_id = WCT_Claim_HG
 		cost = 10
 
 		ai_will_do = {
+			factor = 50
 		}
 
 		available = {
@@ -285,6 +279,7 @@ focus_tree = {
 		cost = 10
 
 		ai_will_do = {
+			factor = 50
 		}
 
 		available = {
@@ -332,6 +327,7 @@ focus_tree = {
 		cost = 10
 
 		ai_will_do = {
+			factor = 40
 		}
 
 		available = {
@@ -359,6 +355,8 @@ focus_tree = {
 						target = NAS
 						expire = 0
 					}
+					add_war_support = 0.10
+					add_timed_idea = { idea = WCT_crown_vengeance days = 365 }
 				}
 		    }
 	}
@@ -403,6 +401,7 @@ focus_tree = {
                     target = ROF
                     modifier = WCT_protector_of_freeport
             }
+			add_political_power = 50
 		}
 	}
 	
@@ -613,9 +612,14 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 			set_rule = { can_create_factions = yes } 
 			create_faction = WCT_GRAND_ISLES_ALLIANCE
+			add_war_support = 0.10
+			army_experience = 10
+			navy_experience = 10
 		}
 	}
 	
@@ -650,6 +654,8 @@ focus_tree = {
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = yes
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
 
 		completion_reward = {
@@ -689,6 +695,8 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = yes
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 
 		completion_reward = {
 			NAS = { country_event = generic.5 }
@@ -715,8 +723,8 @@ focus_tree = {
         #relative_position_id = BWC_industry
 		
 		ai_will_do = {
-			
-			}
+			factor = 40
+		}
 		
 		
 		
@@ -802,7 +810,7 @@ focus_tree = {
 		prerequisite = { focus = WCT_civil_works focus = WCT_arms_industry }
 		x = 1
 		y = 1
-		relative_position_id = civil_works
+		relative_position_id = WCT_civil_works
 
 		cost = 5
 
@@ -824,7 +832,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
-			add_ideas = ideas_trade_reform
+			add_ideas = WCT_royal_trade_reform
 		}
 	}
 	
@@ -843,10 +851,10 @@ focus_tree = {
 		}
 		
 		cost = 10
-        relative_position_id = trade_reform
+        relative_position_id = WCT_trade_reform
 		
 		ai_will_do = {
-
+			factor = 40
 		}
 		
 		
@@ -903,11 +911,11 @@ focus_tree = {
 		}
 		
 		cost = 10
-        relative_position_id = infrastructure
+        relative_position_id = WCT_infrastructure
 		
 		ai_will_do = {
-			
-			}
+			factor = 40
+		}
 		
 		
 		
@@ -967,11 +975,11 @@ focus_tree = {
 		}
 		
 		cost = 10
-        relative_position_id = infrastructure
+        relative_position_id = WCT_infrastructure
 		
 		ai_will_do = {
-			
-			}
+			factor = 40
+		}
 		
 		
 		
@@ -1020,7 +1028,7 @@ focus_tree = {
 		prerequisite = { focus = WCT_arms_industry2 focus = WCT_civ_industry }
 		x = 0
 		y = 1
-		relative_position_id = civ_industry
+		relative_position_id = WCT_civ_industry
 
 		cost = 10
 
@@ -1086,12 +1094,12 @@ focus_tree = {
 		prerequisite = { focus = WCT_arms_industry2 focus = WCT_civ_industry }
 		x = 0
 		y = 1
-		relative_position_id = arms_industry2
+		relative_position_id = WCT_arms_industry2
 
 		cost = 10
 
 		ai_will_do = {
-
+			factor = 30
 		}
 
 		available = {
@@ -1105,10 +1113,11 @@ focus_tree = {
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { }
+		search_filters = { FOCUS_FILTER_MILITARY }
 
 		completion_reward = {
 			add_ideas = fortify
+			85 = { add_building_construction = { type = bunker level = 2 province = { all_provinces = yes limit_to_victory_point = yes } instant_build = yes } }
 		}
 	}
 	
@@ -1119,7 +1128,7 @@ focus_tree = {
 		prerequisite = { focus = WCT_upgrade_fort_kagros }
 		x = 1
 		y = 1
-		relative_position_id = steel_works
+		relative_position_id = WCT_steel_works
 
 		cost = 10
 
@@ -1156,8 +1165,12 @@ focus_tree = {
 		prerequisite = { focus = WCT_expand_oil_production  }
 		x = 0
 		y = 1
-		relative_position_id = expand_oil_production
+		relative_position_id = WCT_expand_oil_production
 		cost = 10
+
+		ai_will_do = {
+			factor = 60
+		}
 
 		search_filters = { FOCUS_FILTER_RESEARCH } 
 		
@@ -1174,7 +1187,7 @@ focus_tree = {
 		prerequisite = { focus = WCT_science }
 		x = 0
 		y = 1
-		relative_position_id = science
+		relative_position_id = WCT_science
 
 		cost = 10
 
@@ -1205,4 +1218,181 @@ focus_tree = {
 		}
 	}
 	
+
+	# Democratic path: release Nassau peacefully
+	focus = {
+		id = WCT_nassau_home_rule
+		icon = GFX_goal_generic_improve_relations
+		prerequisite = { focus = WCT_responsible_government }
+		x = 2
+		y = 1
+		relative_position_id = WCT_responsible_government
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 50
+		}
+
+		available = {
+			has_government = democratic
+			NOT = { country_exists = NAS }
+			owns_state = 108
+		}
+
+		bypass = {
+			country_exists = NAS
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			custom_effect_tooltip = WCT_nassau_home_rule_tt
+			release = NAS
+			add_stability = 0.15
+			add_political_power = 50
+			NAS = {
+				add_opinion_modifier = { target = WCT modifier = medium_increase }
+			}
+		}
+	}
+
+	#############################
+	# ROYAL ARMED FORCES
+	#############################
+
+	focus = {
+		id = WCT_royal_military_review
+		icon = GFX_goal_generic_position_armies
+		x = 6
+		y = 0
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 60
+		}
+
+		available_if_capitulated = yes
+
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			army_experience = 20
+			navy_experience = 20
+		}
+	}
+
+	focus = {
+		id = WCT_royal_army_reform
+		icon = GFX_goal_generic_allies_build_infantry
+		prerequisite = { focus = WCT_royal_military_review }
+		x = -1
+		y = 1
+		relative_position_id = WCT_royal_military_review
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 50
+		}
+
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = WCT_royal_army
+		}
+	}
+
+	focus = {
+		id = WCT_royal_navy
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite = { focus = WCT_royal_military_review }
+		x = 1
+		y = 1
+		relative_position_id = WCT_royal_military_review
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 50
+		}
+
+		search_filters = { FOCUS_FILTER_NAVAL FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			85 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+			navy_experience = 15
+		}
+	}
+
+	focus = {
+		id = WCT_kings_rifles
+		icon = GFX_goal_generic_small_arms
+		prerequisite = { focus = WCT_royal_army_reform }
+		x = 0
+		y = 1
+		relative_position_id = WCT_royal_army_reform
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 40
+		}
+
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = WCT_kings_rifles bonus = 1.0 uses = 1 category = infantry_weapons }
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = WCT_crown_fleet
+		icon = GFX_goal_generic_military_sphere
+		prerequisite = { focus = WCT_royal_navy }
+		x = 0
+		y = 1
+		relative_position_id = WCT_royal_navy
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 40
+		}
+
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVAL }
+		completion_reward = {
+			add_tech_bonus = { name = WCT_crown_fleet bonus = 1.0 uses = 2 category = naval_equipment }
+			create_convoys = 20
+		}
+	}
+
+	focus = {
+		id = WCT_defend_the_realm
+		icon = GFX_focus_generic_home_defense
+		prerequisite = { focus = WCT_kings_rifles }
+		prerequisite = { focus = WCT_crown_fleet }
+		x = 1
+		y = 1
+		relative_position_id = WCT_kings_rifles
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 40
+		}
+
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_war_support = 0.10
+			85 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
 }

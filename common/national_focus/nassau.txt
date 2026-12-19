@@ -1,0 +1,931 @@
+###########################################
+# Republic of Nassau (NAS) focus tree
+# Branches:
+#   - The Revolution: win independence from Whitecrest
+#   - After independence, pick one: Stand with Nova, Reconcile with the Crown, or Free Port Neutrality
+#   - Rebuilding Nassau: economy and navy
+###########################################
+
+focus_tree = {
+	id = nassau_focus
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = NAS
+		}
+	}
+
+	default = no
+
+	continuous_focus_position = { x = 50 y = 1000 }
+
+	#############################
+	# THE REVOLUTION
+	#############################
+
+	focus = {
+		id = NAS_the_lighthouse_uprising
+		icon = GFX_goal_generic_national_unity
+		x = 21
+		y = 0
+		cost = 2
+
+		ai_will_do = { factor = 100 }
+
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_stability = 0.10
+			add_war_support = 0.15
+			if = {
+				limit = { NOT = { has_idea = NAS_revolutionary_fervor } }
+				add_ideas = NAS_revolutionary_fervor
+			}
+		}
+	}
+
+	focus = {
+		id = NAS_arm_the_militia
+		icon = GFX_goal_generic_small_arms
+		prerequisite = { focus = NAS_the_lighthouse_uprising }
+		x = -2
+		y = 1
+		relative_position_id = NAS_the_lighthouse_uprising
+		cost = 3
+
+		ai_will_do = { factor = 100 }
+
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = NAS }
+			add_manpower = 8000
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = NAS_rally_the_fleet
+		icon = GFX_goal_generic_position_armies
+		prerequisite = { focus = NAS_the_lighthouse_uprising }
+		x = 0
+		y = 1
+		relative_position_id = NAS_the_lighthouse_uprising
+		cost = 3
+
+		ai_will_do = { factor = 80 }
+
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_NAVAL }
+
+		completion_reward = {
+			navy_experience = 25
+			add_timed_idea = { idea = NAS_rally_the_fleet_idea days = 180 }
+		}
+	}
+
+	focus = {
+		id = NAS_call_for_volunteers
+		icon = GFX_goal_generic_allies_build_infantry
+		prerequisite = { focus = NAS_the_lighthouse_uprising }
+		x = 2
+		y = 1
+		relative_position_id = NAS_the_lighthouse_uprising
+		cost = 3
+
+		ai_will_do = { factor = 100 }
+
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_manpower = 12000
+			add_war_support = 0.05
+			division_template = {
+				name = "Nassau Volunteers"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+				}
+			}
+			capital_scope = {
+				create_unit = {
+					division = "name = \"Nassau Volunteers\" division_template = \"Nassau Volunteers\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+					owner = NAS
+				}
+				create_unit = {
+					division = "name = \"Applestown Volunteers\" division_template = \"Nassau Volunteers\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+					owner = NAS
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = NAS_storm_northern_nassau
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		prerequisite = { focus = NAS_arm_the_militia focus = NAS_call_for_volunteers }
+		x = 0
+		y = 2
+		relative_position_id = NAS_the_lighthouse_uprising
+		cost = 3
+
+		ai_will_do = { factor = 100 }
+
+		available = {
+			OR = {
+				has_war_with = WCT
+				owns_state = 106
+			}
+		}
+		bypass = {
+			owns_state = 106
+			NOT = { has_war_with = WCT }
+		}
+
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		completion_reward = {
+			add_state_core = 106
+			add_timed_idea = { idea = NAS_storm_northern_nassau_idea days = 120 }
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = NAS_independence_secured
+		icon = GFX_goal_generic_neutrality_focus
+		prerequisite = { focus = NAS_storm_northern_nassau }
+		x = 0
+		y = 3
+		relative_position_id = NAS_the_lighthouse_uprising
+		cost = 5
+
+		ai_will_do = { factor = 100 }
+
+		available = {
+			NOT = { has_war_with = WCT }
+			owns_state = 108
+		}
+
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			remove_ideas = NAS_revolutionary_fervor
+			add_ideas = NAS_free_nassau
+			add_stability = 0.15
+			add_political_power = 100
+		}
+	}
+
+	#############################
+	# PATH 1: STAND WITH NOVA
+	#############################
+
+	focus = {
+		id = NAS_stand_with_nova
+		icon = GFX_goal_support_democracy
+		prerequisite = { focus = NAS_independence_secured }
+		mutually_exclusive = { focus = NAS_reconcile_with_the_crown focus = NAS_free_port_neutrality }
+		x = -5
+		y = 1
+		relative_position_id = NAS_independence_secured
+		cost = 10
+
+		ai_will_do = {
+			factor = 40
+			modifier = { factor = 2 NVB = { has_government = democratic } }
+		}
+
+		available = {
+			NVB = { exists = yes NOT = { has_war_with = NAS } }
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.15 }
+			add_opinion_modifier = { target = NVB modifier = medium_increase }
+			NVB = { add_opinion_modifier = { target = NAS modifier = medium_increase } }
+			add_ideas = NAS_ketchup_and_mustard
+		}
+	}
+
+	focus = {
+		id = NAS_nova_trade_compact
+		icon = GFX_goal_generic_consumer_goods
+		prerequisite = { focus = NAS_stand_with_nova }
+		x = -1
+		y = 1
+		relative_position_id = NAS_stand_with_nova
+		cost = 10
+
+		ai_will_do = { factor = 60 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			108 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			NVB = { add_political_power = 50 }
+		}
+	}
+
+	focus = {
+		id = NAS_join_the_democratic_league
+		icon = GFX_goal_generic_major_alliance
+		prerequisite = { focus = NAS_stand_with_nova }
+		x = 1
+		y = 1
+		relative_position_id = NAS_stand_with_nova
+		cost = 10
+
+		ai_will_do = { factor = 80 }
+
+		available = {
+			NVB = { exists = yes NOT = { has_war_with = NAS } }
+			is_in_faction = no
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			if = {
+				limit = { NVB = { is_in_faction = yes } }
+				custom_effect_tooltip = NAS_join_nova_faction_tt
+				NVB = { faction_leader = { add_to_faction = NAS } }
+			}
+			else = {
+				custom_effect_tooltip = NAS_nova_guarantee_tt
+				NVB = { give_guarantee = NAS }
+				give_military_access = NVB
+			}
+		}
+	}
+
+	focus = {
+		id = NAS_settle_old_scores
+		icon = GFX_goal_generic_territory_or_war
+		prerequisite = { focus = NAS_nova_trade_compact focus = NAS_join_the_democratic_league }
+		x = 0
+		y = 2
+		relative_position_id = NAS_stand_with_nova
+		cost = 10
+
+		ai_will_do = { factor = 30 }
+
+		available = {
+			WCT = { exists = yes }
+			NOT = { has_war_with = WCT }
+		}
+
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		completion_reward = {
+			army_experience = 20
+			create_wargoal = { type = annex_everything target = WCT }
+		}
+	}
+
+	#############################
+	# PATH 2: RECONCILE WITH THE CROWN (help Whitecrest)
+	#############################
+
+	focus = {
+		id = NAS_reconcile_with_the_crown
+		icon = GFX_goal_generic_improve_relations
+		prerequisite = { focus = NAS_independence_secured }
+		mutually_exclusive = { focus = NAS_stand_with_nova focus = NAS_free_port_neutrality }
+		x = 5
+		y = 1
+		relative_position_id = NAS_independence_secured
+		cost = 10
+
+		ai_will_do = {
+			factor = 25
+		}
+
+		available = {
+			WCT = { exists = yes NOT = { has_war_with = NAS } }
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_popularity = { ideology = neutrality popularity = 0.15 }
+			add_opinion_modifier = { target = WCT modifier = medium_increase }
+			WCT = { add_opinion_modifier = { target = NAS modifier = medium_increase } }
+			add_ideas = NAS_crown_friendship
+		}
+	}
+
+	focus = {
+		id = NAS_whitecrest_investment
+		icon = GFX_goal_generic_construct_mil_factory
+		prerequisite = { focus = NAS_reconcile_with_the_crown }
+		x = -1
+		y = 1
+		relative_position_id = NAS_reconcile_with_the_crown
+		cost = 10
+
+		ai_will_do = { factor = 60 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			108 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			WCT = { add_political_power = 50 }
+		}
+	}
+
+	focus = {
+		id = NAS_join_the_grand_isles_alliance
+		icon = GFX_goal_generic_major_alliance
+		prerequisite = { focus = NAS_reconcile_with_the_crown }
+		x = 1
+		y = 1
+		relative_position_id = NAS_reconcile_with_the_crown
+		cost = 10
+
+		ai_will_do = { factor = 80 }
+
+		available = {
+			WCT = { exists = yes NOT = { has_war_with = NAS } }
+			is_in_faction = no
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			if = {
+				limit = { WCT = { is_in_faction = yes } }
+				custom_effect_tooltip = NAS_join_whitecrest_faction_tt
+				WCT = { faction_leader = { add_to_faction = NAS } }
+			}
+			else = {
+				custom_effect_tooltip = NAS_whitecrest_guarantee_tt
+				WCT = { give_guarantee = NAS }
+				give_military_access = WCT
+			}
+		}
+	}
+
+	focus = {
+		id = NAS_turn_on_nova
+		icon = GFX_goal_generic_territory_or_war
+		prerequisite = { focus = NAS_whitecrest_investment focus = NAS_join_the_grand_isles_alliance }
+		x = 0
+		y = 2
+		relative_position_id = NAS_reconcile_with_the_crown
+		cost = 10
+
+		ai_will_do = { factor = 30 }
+
+		available = {
+			NVB = { exists = yes }
+			NOT = { has_war_with = NVB }
+		}
+
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		completion_reward = {
+			army_experience = 20
+			create_wargoal = { type = annex_everything target = NVB }
+		}
+	}
+
+	#############################
+	# PATH 3: FREE PORT NEUTRALITY
+	#############################
+
+	focus = {
+		id = NAS_free_port_neutrality
+		icon = GFX_goal_generic_neutrality_focus
+		prerequisite = { focus = NAS_independence_secured }
+		mutually_exclusive = { focus = NAS_stand_with_nova focus = NAS_reconcile_with_the_crown }
+		x = 0
+		y = 1
+		relative_position_id = NAS_independence_secured
+		cost = 10
+
+		ai_will_do = { factor = 35 }
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_stability = 0.10
+			add_ideas = NAS_armed_neutrality
+		}
+	}
+
+	focus = {
+		id = NAS_open_harbors
+		icon = GFX_goal_generic_consumer_goods
+		prerequisite = { focus = NAS_free_port_neutrality }
+		x = -1
+		y = 1
+		relative_position_id = NAS_free_port_neutrality
+		cost = 10
+
+		ai_will_do = { factor = 60 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_political_power = 75
+			108 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = NAS_fortify_the_lighthouse
+		icon = GFX_goal_generic_defence
+		prerequisite = { focus = NAS_free_port_neutrality }
+		x = 1
+		y = 1
+		relative_position_id = NAS_free_port_neutrality
+		cost = 10
+
+		ai_will_do = { factor = 60 }
+
+		search_filters = { FOCUS_FILTER_MILITARY }
+
+		completion_reward = {
+			108 = {
+				add_building_construction = { type = bunker level = 2 province = 534 instant_build = yes }
+				add_building_construction = { type = coastal_bunker level = 2 province = 534 instant_build = yes }
+				add_building_construction = { type = coastal_bunker level = 1 province = 2679 instant_build = yes }
+			}
+			106 = {
+				add_building_construction = { type = coastal_bunker level = 1 province = 6275 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = NAS_neutral_ground
+		icon = GFX_goal_generic_neutrality_focus
+		prerequisite = { focus = NAS_open_harbors focus = NAS_fortify_the_lighthouse }
+		x = 0
+		y = 2
+		relative_position_id = NAS_free_port_neutrality
+		cost = 10
+
+		ai_will_do = { factor = 50 }
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			swap_ideas = { remove_idea = NAS_armed_neutrality add_idea = NAS_neutral_ground_idea }
+			add_stability = 0.05
+		}
+	}
+
+	#############################
+	# ECONOMY OF NASSAU (open to every path)
+	#############################
+
+	focus = {
+		id = NAS_rebuild_nassau
+		icon = GFX_goal_generic_construction
+		x = 6
+		y = 0
+		cost = 10
+
+		ai_will_do = { factor = 70 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_ideas = NAS_rebuilding_effort
+			108 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = NAS_harbor_reconstruction
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = NAS_rebuild_nassau }
+		x = -3
+		y = 1
+		relative_position_id = NAS_rebuild_nassau
+		cost = 10
+
+		ai_will_do = { factor = 60 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			108 = { add_building_construction = { type = naval_base level = 1 province = 534 instant_build = yes } }
+			106 = { add_building_construction = { type = naval_base level = 1 province = 6275 instant_build = yes } }
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = NAS_applestown_workshops
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = NAS_rebuild_nassau }
+		x = 0
+		y = 1
+		relative_position_id = NAS_rebuild_nassau
+		cost = 10
+
+		ai_will_do = { factor = 60 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			108 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = NAS_island_roads
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = NAS_rebuild_nassau }
+		x = 3
+		y = 1
+		relative_position_id = NAS_rebuild_nassau
+		cost = 10
+
+		ai_will_do = { factor = 60 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			every_owned_state = {
+				limit = { is_core_of = NAS }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = NAS_lighthouse_dockyards
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite = { focus = NAS_harbor_reconstruction }
+		x = -4
+		y = 2
+		relative_position_id = NAS_rebuild_nassau
+		cost = 10
+
+		ai_will_do = { factor = 60 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVAL }
+
+		completion_reward = {
+			108 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+			108 = { add_building_construction = { type = naval_base level = 1 province = 534 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = NAS_merchant_marine
+		icon = GFX_goal_generic_consumer_goods
+		prerequisite = { focus = NAS_harbor_reconstruction }
+		x = -2
+		y = 2
+		relative_position_id = NAS_rebuild_nassau
+		cost = 10
+
+		ai_will_do = { factor = 60 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVAL }
+
+		completion_reward = {
+			add_ideas = NAS_merchant_marine_idea
+			create_convoys = 15
+		}
+	}
+
+	focus = {
+		id = NAS_civilian_economy
+		icon = GFX_goal_generic_construct_civilian
+		prerequisite = { focus = NAS_applestown_workshops }
+		mutually_exclusive = { focus = NAS_war_economy }
+		x = -1
+		y = 2
+		relative_position_id = NAS_rebuild_nassau
+		cost = 10
+
+		ai_will_do = { factor = 60 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			108 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_ideas = NAS_civilian_economy_idea
+		}
+	}
+
+	focus = {
+		id = NAS_war_economy
+		icon = GFX_goal_generic_construct_military
+		prerequisite = { focus = NAS_applestown_workshops }
+		mutually_exclusive = { focus = NAS_civilian_economy }
+		x = 1
+		y = 2
+		relative_position_id = NAS_rebuild_nassau
+		cost = 10
+
+		ai_will_do = { factor = 60 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			108 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_ideas = NAS_war_economy_idea
+		}
+	}
+
+	focus = {
+		id = NAS_st_chris_oil
+		icon = GFX_goal_generic_oil_refinery
+		prerequisite = { focus = NAS_island_roads }
+		x = 3
+		y = 2
+		relative_position_id = NAS_rebuild_nassau
+		cost = 10
+
+		ai_will_do = { factor = 60 }
+
+		available = { owns_state = 94 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			94 = {
+				add_resource = { type = oil amount = 8 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = NAS_develop_northern_nassau
+		icon = GFX_goal_generic_construction2
+		prerequisite = { focus = NAS_island_roads }
+		x = 5
+		y = 2
+		relative_position_id = NAS_rebuild_nassau
+		cost = 10
+
+		ai_will_do = { factor = 60 }
+
+		available = { owns_state = 106 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			106 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			106 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = NAS_big_tex_navy
+		icon = GFX_goal_generic_position_armies
+		prerequisite = { focus = NAS_lighthouse_dockyards }
+		x = -4
+		y = 3
+		relative_position_id = NAS_rebuild_nassau
+		cost = 10
+
+		ai_will_do = { factor = 50 }
+
+		search_filters = { FOCUS_FILTER_NAVAL FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			navy_experience = 25
+			add_tech_bonus = { name = NAS_big_tex_navy bonus = 1.0 uses = 2 category = naval_equipment }
+		}
+	}
+
+	focus = {
+		id = NAS_nassau_trading_company
+		icon = GFX_goal_generic_improve_relations
+		prerequisite = { focus = NAS_merchant_marine }
+		x = -2
+		y = 3
+		relative_position_id = NAS_rebuild_nassau
+		cost = 10
+
+		ai_will_do = { factor = 60 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_political_power = 50
+			108 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			swap_ideas = { remove_idea = NAS_merchant_marine_idea add_idea = NAS_trading_company_idea }
+		}
+	}
+
+	focus = {
+		id = NAS_expand_industry
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = NAS_civilian_economy focus = NAS_war_economy }
+		x = 0
+		y = 3
+		relative_position_id = NAS_rebuild_nassau
+		cost = 10
+
+		ai_will_do = { factor = 60 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			if = {
+				limit = { has_completed_focus = NAS_civilian_economy }
+				108 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				108 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = NAS_st_chris_refinery
+		icon = GFX_goal_generic_oil_refinery
+		prerequisite = { focus = NAS_st_chris_oil }
+		x = 3
+		y = 3
+		relative_position_id = NAS_rebuild_nassau
+		cost = 10
+
+		ai_will_do = { factor = 40 }
+
+		available = { owns_state = 94 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			94 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+			}
+			add_tech_bonus = { name = NAS_st_chris_refinery bonus = 0.5 uses = 1 category = synth_resources }
+		}
+	}
+
+	focus = {
+		id = NAS_mine_the_hills
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = NAS_develop_northern_nassau focus = NAS_st_chris_oil }
+		x = 5
+		y = 3
+		relative_position_id = NAS_rebuild_nassau
+		cost = 10
+
+		ai_will_do = { factor = 50 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			108 = {
+				add_resource = { type = steel amount = 8 }
+				add_resource = { type = aluminium amount = 6 }
+			}
+		}
+	}
+
+	focus = {
+		id = NAS_nassau_academy
+		icon = GFX_focus_research
+		prerequisite = { focus = NAS_expand_industry }
+		x = 0
+		y = 4
+		relative_position_id = NAS_rebuild_nassau
+		cost = 10
+
+		ai_will_do = { factor = 70 }
+
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = NAS_industrial_harbors
+		icon = GFX_goal_generic_construction
+		prerequisite = { focus = NAS_nassau_trading_company focus = NAS_big_tex_navy }
+		x = -3
+		y = 4
+		relative_position_id = NAS_rebuild_nassau
+		cost = 10
+
+		ai_will_do = { factor = 60 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			108 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+			108 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = NAS_research_cooperation
+		icon = GFX_focus_research
+		prerequisite = { focus = NAS_st_chris_refinery focus = NAS_mine_the_hills }
+		x = 3
+		y = 4
+		relative_position_id = NAS_rebuild_nassau
+		cost = 10
+
+		ai_will_do = { factor = 50 }
+
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = { name = NAS_research_cooperation bonus = 0.5 uses = 2 category = industry }
+		}
+	}
+
+	focus = {
+		id = NAS_economic_miracle
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = NAS_nassau_academy }
+		x = 0
+		y = 5
+		relative_position_id = NAS_rebuild_nassau
+		cost = 12
+
+		ai_will_do = { factor = 70 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			swap_ideas = { remove_idea = NAS_rebuilding_effort add_idea = NAS_economic_miracle_idea }
+			108 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = NAS_second_academy
+		icon = GFX_focus_research
+		prerequisite = { focus = NAS_economic_miracle }
+		x = 0
+		y = 6
+		relative_position_id = NAS_rebuild_nassau
+		cost = 14
+
+		ai_will_do = { factor = 60 }
+
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+}

@@ -1,6 +1,7 @@
 ideas = {
     country = {
 			whitecrest_monarchy = {
+			picture = HUN_hungarian_monarchy
 			allowed = {
 				original_tag = WCT
 				always = no
@@ -45,7 +46,7 @@ ideas = {
 					has_government = democratic
 					AND = {
 						has_government = neutrality
-						NOT = { has_completed_focus = HUN_responsible_government }
+						NOT = { has_completed_focus = WCT_responsible_government }
 					}
 				}
 			}
@@ -78,6 +79,36 @@ ideas = {
 				stability_factor = 0.1
 			}
 		}
-		
+
+		WCT_royal_trade_reform = {
+			picture = generic_foreign_capital
+			allowed = { original_tag = WCT }
+			removal_cost = -1
+			modifier = {
+				trade_opinion_factor = 0.25
+				consumer_goods_factor = -0.05
+				political_power_gain = 0.10
+			}
+		}
+
+		WCT_royal_army = {
+			picture = generic_infantry_bonus
+			allowed = { original_tag = WCT }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.05
+				training_time_army_factor = -0.10
+				army_defence_factor = 0.05
+			}
+		}
+
+		WCT_crown_vengeance = {
+			picture = generic_morale_bonus
+			allowed = { original_tag = WCT }
+			modifier = {
+				army_attack_factor = 0.10
+				war_support_factor = 0.10
+			}
+		}
     }
 }
