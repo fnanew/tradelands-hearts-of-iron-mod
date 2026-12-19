@@ -1,0 +1,10 @@
+characters={
+	BRK_King={
+		name=BRK_CHARACTER_KING
+		country_leader={
+			ideology=despotism
+			traits = { legitimate_heir }
+			expire="1965.1.1.1"
+		}
+	}
+}

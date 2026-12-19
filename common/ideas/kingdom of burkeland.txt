@@ -1,0 +1,12 @@
+ideas = {
+	country = {
+		burkeland_monarchy = {
+			allowed = { original_tag = BRK always = no }
+			allowed_civil_war = { has_government = neutrality }
+			modifier = {
+				neutrality_drift = 0.02
+				stability_factor = 0.1
+			}
+		}
+	}
+}

@@ -33,3 +33,7 @@ ROF = {
 	color = rgb { 0  148  255 }
 	color_ui = rgb { 0  148  255 }
 }
+BRK = {
+	color = rgb { 120  190  240 }
+	color_ui = rgb { 120  190  240 }
+}
