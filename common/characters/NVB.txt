@@ -1,0 +1,98 @@
+characters={
+	NVB_Flipppy={
+		name=NVB_CHARACTER_FLIPPPY
+		portraits={
+			civilian={
+				large="GFX_portrait_nvb_flipppy_large"
+
+			}
+		}
+		country_leader={
+			ideology= conservatism
+			traits = { hawk }
+			expire="1965.1.1.1"
+		}
+	}
+	
+	NVB_Dictator_Flipppy={
+		name=NVB_CHARACTER_DICTATOR_FLIPPPY
+		portraits={
+			civilian={
+				large="GFX_portrait_nvb_dictator_flipppy_large"
+
+			}
+		}
+		country_leader={
+			ideology= falangism
+			traits = { hawk kaiserin_of_the_people }
+			expire="1965.1.1.1"
+		}
+	}
+		NVB_Ilias={
+		name=NVB_CHARACTER_ILIAS
+		portraits={
+			civilian={
+				large="GFX_portrait_nvb_ilias_large"
+				small="GFX_portrait_nvb_ilias_small"
+			}
+		}
+		
+		advisor={
+			slot = navy_chief
+			idea_token = admiral_ilias
+			allowed = {
+				original_tag = NVB 
+			}
+			traits = {
+				navy_chief_maneuver_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		
+            navy_leader={
+			traits={ bold ironside cruiser_captain }
+			skill=5
+			attack_skill=5
+			defense_skill=4
+			maneuvering_skill=5
+			coordination_skill=6
+		}
+   }
+   
+   		NVB_Naga={
+		name=NVB_CHARACTER_NAGA
+		portraits={
+			civilian={
+				large="GFX_portrait_nvb_naga_large"
+				small="GFX_portrait_nvb_naga_small"
+			}
+		}
+		
+		advisor={
+			slot = army_chief
+			idea_token = general_naga
+			allowed = {
+				original_tag = NVB 
+			}
+			traits = {
+				army_chief_maneuver_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		
+            corps_commander={
+			traits={ war_hero commando }
+			skill=4
+			attack_skill=4
+			defense_skill=2
+			planning_skill=4
+			logistics_skill=3
+			}
+		}
+   }

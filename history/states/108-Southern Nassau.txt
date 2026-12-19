@@ -1,0 +1,38 @@
+state={
+	id=108
+	name="STATE_108"
+		manpower = 285300
+	
+	state_category = large_city
+	
+	        resources = {
+			   steel = 26.000
+			   aluminium = 37.000
+            }
+
+	history={
+		owner = WCT
+		victory_points = { 534 10 }
+		victory_points = { 2679 10 }
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 3
+			arms_factory = 2
+			dockyard = 2
+			534 = {
+				naval_base = 2
+			}
+			
+			2679 = {
+				naval_base = 1
+			}
+		}
+		add_core_of = WCT
+		add_core_of = NAS
+	}
+	
+	provinces={
+		417 534 719 1171 1338 1540 1814 1833 1834 2679 2851 4601 4948 6357 7703 8075 12094 12158 12166 12206 12274 
+	}
+	buildings_max_level_factor=1.000
+}

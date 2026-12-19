@@ -1,0 +1,190 @@
+spriteTypes = {
+
+	# leaders we need to override in DLC go in this file
+
+	spriteType = {
+		name = "GFX_portrait_unv_smoklen_large"
+		texturefile = "gfx/leaders/UNV/Smoklen Tirsev.dds"
+	}
+	
+	spriteType = {
+		name = "GFX_portrait_unv_smoklen_small"
+		texturefile = "gfx/characters/UNV/portrait_small_smoklen.dds"
+	}
+	
+		spriteType = {
+		name = "GFX_portrait_unv_oqrark_large"
+		texturefile = "gfx/leaders/UNV/Oqrark.dds"
+	}
+	
+		spriteType = {
+		name = "GFX_portrait_unv_oqrark_small"
+		texturefile = "gfx/characters/UNV/portrait_small_oqrark.dds"
+	}
+	
+	    spriteType = {
+		name = "GFX_portrait_unv_terry_large"
+		texturefile = "gfx/leaders/UNV/Terry Davidson.dds"
+	}
+	
+	  spriteType = {
+		name = "GFX_portrait_unv_terry_small"
+		texturefile = "gfx/characters/UNV/portrait_small_terry.dds"
+	}
+		
+		spriteType = {
+		name = "GFX_portrait_unv_edgar_large"
+		texturefile = "gfx/leaders/UNV/Edgar Davidson.dds"
+	}
+	
+		spriteType = {
+		name = "GFX_portrait_unv_edgar_small"
+		texturefile = "gfx/characters/UNV/portrait_small_edgar.dds"
+	}
+	
+		spriteType = {
+		name = "GFX_portrait_unv_fnanew_large"
+		texturefile = "gfx/leaders/UNV/F'nanew.dds"
+	}
+	
+	spriteType = {
+		name = "GFX_portrait_unv_fnanew_small"
+		texturefile = "gfx/characters/UNV/portrait_small_fnanew.dds"
+	}
+	
+	spriteType = {
+		name = "GFX_portrait_unv_smoklenfascism_large"
+		texturefile = "gfx/leaders/UNV/Evil Smoklen.dds"
+	}
+	
+	spriteType = {
+		name = "GFX_portrait_brk_king_large"
+		texturefile = "gfx/leaders/BRK/Joe Burke II.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_wct_tram_large"
+		texturefile = "gfx/leaders/WCT/King Tram.dds"
+	}
+	
+	spriteType = {
+		name = "GFX_portrait_wct_zach_large"
+		texturefile = "gfx/leaders/WCT/Cladtain Zachgaudio.dds"
+	}
+	
+	spriteType = {
+		name = "GFX_portrait_wct_zach_small"
+		texturefile = "gfx/characters/WCT/portrait_small_zach.dds"
+	}
+	
+	spriteType = {
+		name = "GFX_portrait_DarkDev_large"
+		texturefile = "gfx/leaders/WCT/King DarkDev.dds"
+	}
+	
+	spriteType = {
+		name = "GFX_portrait_DarkDev_small"
+		texturefile = "gfx/characters/WCT/portrait_small_darkdev.dds"
+	}
+	
+	spriteType = {
+		name = "GFX_portrait_Vitalicus"
+		texturefile = "gfx/leaders/WCT/King Vitalicus.dds"
+	}
+	
+	spriteType = {
+		name = "GFX_portrait_nvb_flipppy_large"
+		texturefile = "gfx/leaders/NVB/Chancellor FlipppyJr.dds"
+	}
+	
+		spriteType = {
+		name = "GFX_portrait_nvb_dictator_flipppy_large"
+		texturefile = "gfx/leaders/NVB/Emperor FlipppyJr.dds"
+	}
+	
+		spriteType = {
+		name = "GFX_portrait_nvb_ilias_large"
+		texturefile = "gfx/leaders/NVB/Admiral Ilias.dds"
+	}
+	
+		spriteType = {
+		name = "GFX_portrait_nvb_ilias_small"
+		texturefile = "gfx/characters/NVB/portrait_small_ilias.dds"
+	}
+	
+		spriteType = {
+		name = "GFX_portrait_nvb_naga_large"
+		texturefile = "gfx/leaders/NVB/General Naga.dds"
+	}
+	
+		spriteType = {
+		name = "GFX_portrait_nvb_naga_small"
+		texturefile = "gfx/characters/NVB/portrait_small_naga.dds"
+	}
+	
+		spriteType = {
+		name = "GFX_portrait_bwc_eff_large"
+		texturefile = "gfx/leaders/BWC/Pirate King Efficent.dds"
+	}
+	
+		spriteType = {
+		name = "GFX_portrait_cook_large"
+		texturefile = "gfx/leaders/BWC/DrCock.dds"
+	}
+	
+		spriteType = {
+		name = "GFX_portrait_cook_small"
+		texturefile = "gfx/characters/BWC/portrait_cook_small.dds"
+	}
+	
+		spriteType = {
+		name = "GFX_portrait_real_large"
+		texturefile = "gfx/leaders/BWC/Realjim.dds"
+	}
+	
+		spriteType = {
+		name = "GFX_portrait_real_small"
+		texturefile = "gfx/characters/BWC/portrait_real_small.dds"
+	}
+	
+		spriteType = {
+		name = "GFX_portrait_nas_ser_large"
+		texturefile = "gfx/leaders/NAS/Governor Ser.dds"
+	}
+	
+		spriteType = {
+		name = "GFX_portrait_bigtex_large"
+		texturefile = "gfx/leaders/NAS/BigTex.dds"
+	}
+	
+		spriteType = {
+		name = "GFX_portrait_bigtex_small"
+		texturefile = "gfx/characters/NAS/portrait_small_bigtex.dds"
+	}
+	
+		spriteType = {
+		name = "GFX_portrait_nas_vogel_large"
+		texturefile = "gfx/leaders/NAS/Vogel.dds"
+	}
+	
+		spriteType = {
+		name = "GFX_portrait_nas_vogel_small"
+		texturefile = "gfx/characters/NAS/portrait_small_vogel.dds"
+	}
+	
+		spriteType = {
+		name = "GFX_portrait_nas_twanny_large"
+		texturefile = "gfx/leaders/NAS/Twanny.dds"
+	}
+	
+		spriteType = {
+		name = "GFX_portrait_nas_twanny_small"
+		texturefile = "gfx/characters/NAS/portrait_small_twanny.dds"
+	}
+	
+	spriteType = {
+		name = "GFX_portrait_ROF_epicmon_large"
+		texturefile = "gfx/leaders/ROF/President of Freeport.dds"
+	}
+
+}

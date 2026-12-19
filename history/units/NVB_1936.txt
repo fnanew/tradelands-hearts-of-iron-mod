@@ -1,0 +1,92 @@
+﻿division_template = {
+	name = "Balreskan Regulars"
+
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+	}
+}
+division_template = {
+	name = "Balreskan Guard"  
+	
+	
+	regiments = {
+		marine = { x = 0 y = 0 }
+		marine = { x = 0 y = 1 }
+		marine = { x = 1 y = 0 }
+		marine = { x = 1 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Garrison Brigade"  		# used for island defense (older equipment, lower experience)
+
+	regiments = {
+		cavalry = { x = 0 y = 0 }
+	}
+	priority = 0
+}
+
+units = {
+	##### Nova Balreska #####
+	division= {	# "Balreskan Guard"
+		division_name = {
+				is_name_ordered = yes
+				name_order = 1
+		}
+		location = 6588 # Nova Balreska
+		division_template = "Balreskan Guard"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.5
+
+	}
+	
+	##### Nova Balreska #####
+	division= {	# "Balreskan Regulars"
+		division_name = {
+				is_name_ordered = yes
+				name_order = 1
+		}
+		location = 4866 # Fort Gallant
+		division_template = "Balreskan Regulars"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.5
+
+	}
+
+		fleet = {
+		name = "Balreskan Home Fleet"			
+		naval_base = 6588 # Nova Balreska
+		task_force = {
+			name = "Balreskan Home Fleet"
+			location = 6588 # Verd BWC
+			ship = { name = "NBN Verdantine" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = NVB } } }
+			ship = { name = "NBN Verner" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = NVB } } }
+			ship = { name = "NBN Perth" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = NVB } } }
+		}		
+
+		task_force = {
+			name = "Balreskan Scout Squadron"
+			location = 4866 # Fort Gallant
+			ship = { name = "NBN Flipppy" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = NVB } } }
+			ship = { name = "NBN Baklava" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = NVB } } }
+			ship = { name = "NBN cholaso" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = NVB } } }
+		}	
+	}
+}
+
+##### No Notable Air Forces #####
+
+instant_effect = {
+	add_equipment_production = {
+		equipment = {
+			type = infantry_equipment_0
+			creator = "NVB"
+		}
+		requested_factories = 1
+		progress = 0.54
+		efficiency = 100
+	}
+}

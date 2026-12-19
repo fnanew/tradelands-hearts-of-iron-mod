@@ -1,0 +1,9 @@
+continents = {
+	purshovia
+	inyola
+	balresk
+	carteria
+	nahrmandy
+	grand_isles
+	foreign_isles
+}

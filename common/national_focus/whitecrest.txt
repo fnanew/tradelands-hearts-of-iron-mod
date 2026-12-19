@@ -1,0 +1,1208 @@
+focus_tree = {
+	id = whitecrest_focus
+	
+	country = {
+		factor = 0
+		
+		modifier = {
+			add = 10
+			tag = WCT
+		}
+
+	}
+	
+	default = no
+	
+	continuous_focus_position = { x = 50 y = 1000 }
+	
+	focus = {
+		id = WCT_strengthen_the_monarchists
+		icon = GFX_focus_generic_support_the_left_right
+		#prerequisite = { focus = HUN_balanced_budget }
+		x = 35
+		y = 0
+		#relative_position_id = HUN_balanced_budget
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 80
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = whitecrest_monarchy
+		}
+	}
+	
+	focus = {
+		id = WCT_monarchy_reform
+		icon = GFX_focus_hun_elect_a_king
+		prerequisite = { focus = WCT_strengthen_the_monarchists }
+		x = 0
+		y = 1
+		relative_position_id = WCT_strengthen_the_monarchists
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			swap_ideas = {
+				add_idea = whitecrest_monarchy_2
+				remove_idea = whitecrest_monarchy
+			}
+		}
+	}
+	
+	focus = {
+		id = WCT_keep_old_system
+		icon = GFX_goal_generic_dangerous_deal
+		prerequisite = { focus = WCT_monarchy_reform }
+		mutually_exclusive = { focus =  WCT_elect_a_democratic_king }
+		x = -5
+		y = 1
+		relative_position_id = WCT_monarchy_reform
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 60
+		}
+
+		available = {
+			has_government = neutrality
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_popularity = {
+					ideology = neutrality
+					popularity = 0.2
+	       }
+		}
+	}
+	
+	# Whitecrest Expansion
+	focus = {
+		id = WCT_empire
+		icon = GFX_goal_generic_territory_or_war
+		prerequisite = { focus = WCT_keep_old_system }
+		mutually_exclusive = { focus =  WCT_protect_freeport }
+		x = 2
+		y = 1
+		relative_position_id = WCT_keep_old_system
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 70
+		}
+
+		available = {
+			has_government = neutrality
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_opinion_modifier = {
+                    target = NVB
+                    modifier = WCT_imperial_ambitions
+            }
+		}
+	}
+	
+	focus = {
+		id = WCT_Claim_CK
+		icon = GFX_focus_generic_strike_at_democracy2
+		prerequisite = { focus = WCT_empire }
+		x = -1
+		y = 2
+		relative_position_id = WCT_empire
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 60
+		}
+
+		available = {
+			has_army_manpower = { size > 12000 }
+			93 = { OWNER = { NOT = { is_in_faction_with = WCT } } }
+			is_subject = no
+		}
+
+		bypass = {
+			controls_state = 93
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			add_state_claim = 93
+			if = {
+				limit = {
+					NOT = {
+						has_war_with = BWC
+					}
+					threat < 0.5
+					BWC = {
+						OR = {
+							owns_state = 93
+						}
+					}
+				}
+			}	
+		}
+	}
+	
+	focus = {
+		id = WCT_Claim_HG
+		icon = GFX_focus_generic_strike_at_democracy1
+		prerequisite = { focus = WCT_empire }
+		x = 1
+		y = 1
+		relative_position_id = WCT_empire
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 60
+		}
+
+		available = {
+			has_army_manpower = { size > 12000 }
+			55 = { OWNER = { NOT = { is_in_faction_with = WCT } } }
+			is_subject = no
+		}
+
+		bypass = {
+			controls_state = 55
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			add_state_claim = 55	
+		}
+	}
+	
+	focus = {
+		id = WCT_take_HG
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		prerequisite = { focus = WCT_Claim_HG }
+		x = 0
+		y = 2
+		relative_position_id = WCT_Claim_HG
+		cost = 10
+
+		ai_will_do = {
+		}
+
+		available = {
+			55 = {
+				OWNER = {
+					controls_state = PREV
+				}
+			}
+			is_subject = no
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			random_country = {
+				limit = {
+					owns_state = 55
+				}
+				WCT = {
+					create_wargoal = {
+						type = take_state_focus
+						target = PREV
+						expire = 0
+						generator = { 55 }
+					}
+				}
+			}
+		}
+	}
+	
+	focus = {
+		id = WCT_take_CK
+		icon = GFX_goal_generic_alliance
+		prerequisite = { focus = WCT_Claim_CK }
+		x = 0
+		y = 1
+		relative_position_id = WCT_Claim_CK
+		cost = 10
+
+		ai_will_do = {
+		}
+
+		available = {
+			93 = {
+				OWNER = {
+					controls_state = PREV
+				}
+			}
+			is_subject = no
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			random_country = {
+				limit = {
+					owns_state = 93
+				}
+				WCT = {
+					create_wargoal = {
+						type = take_state_focus
+						target = PREV
+						expire = 0
+						generator = { 93 }
+					}
+				}
+			}
+		}
+	}
+	
+	focus = {
+		id = WCT_revenge
+		icon = GFX_focus_generic_support_the_left_right
+		prerequisite = { focus = WCT_take_CK focus = WCT_take_HG }
+		x = 1
+		y = 1
+		relative_position_id = WCT_take_CK
+		cost = 10
+
+		ai_will_do = {
+		}
+
+		available = {
+			NAS = {
+				exists = yes
+				NOT = {
+					has_war_with = WCT
+				}
+			}
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+				WCT = {
+					create_wargoal = {
+						type = annex_everything
+						target = NAS
+						expire = 0
+					}
+				}
+		    }
+	}
+	
+	# Freeport Focus
+	focus = {
+		id = WCT_protect_freeport
+		icon = GFX_goal_generic_defence
+		prerequisite = { focus = WCT_keep_old_system }
+		mutually_exclusive = { focus =  WCT_empire }
+		x = -3
+		y = 1
+		relative_position_id = WCT_keep_old_system
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 30
+		}
+
+		available = {
+			is_subject = no
+			country_exists = ROF
+		}
+
+		bypass = {
+			ROF = {
+				OR = {
+					exists = no
+					is_subject = yes
+				}
+			}
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			add_opinion_modifier = {
+                    target = ROF
+                    modifier = WCT_protector_of_freeport
+            }
+		}
+	}
+	
+	focus = {
+		id = WCT_demand_a_referendum
+		icon = GFX_goal_generic_forceful_treaty
+		prerequisite = { focus = WCT_protect_freeport }
+		mutually_exclusive = { focus = WCT_take_freeport_by_force }
+		x = -1
+		y = 1
+		relative_position_id = WCT_protect_freeport
+
+		cost = 10
+
+		cancel_if_invalid = yes
+
+		ai_will_do = {
+			factor = 70
+		}
+
+		available = {
+			NOT = { has_war_with = ROF }
+			is_subject = no
+			ROF = {				
+				exists = yes
+				is_subject = no				
+			}
+		}
+
+		bypass = {
+			OR = {
+				AND = {
+					owns_state = 86
+					owns_state = 80
+					owns_state = 68
+				}
+			}
+		}
+
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			ROF = { country_event = { id = whitecrest.4 } }
+		}
+	}
+	
+	focus = {
+		id = WCT_take_freeport_by_force
+		icon = GFX_goal_generic_territory_or_war
+		prerequisite = { focus = WCT_protect_freeport }
+		mutually_exclusive = { focus = WCT_demand_a_referendum }
+		x = 1
+		y = 1
+		relative_position_id = WCT_protect_freeport
+		will_lead_to_war_with = ROF
+		cost = 10
+
+		ai_will_do = {
+			factor = 70
+			modifier = {
+				factor = 0.5
+				ROF = { is_in_faction = yes }
+			}
+		}
+
+		available = {
+			86 = {
+				OWNER = {
+					controls_state = PREV
+				}
+			}
+			is_subject = no
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			random_country = {
+				limit = {
+					owns_state = 86
+				}
+				WCT = {
+					create_wargoal = {
+						type = take_state_focus
+						target = PREV
+						expire = 0
+						generator = { 86 80 68 }
+					}
+				}
+			}
+			add_state_claim = 86
+			add_state_claim = 80
+			add_state_claim = 68
+		}
+	}
+	
+	# Democratic Path
+		focus = {
+		id = WCT_elect_a_democratic_king
+		icon = GFX_focus_generic_home_defense
+		prerequisite = { focus = WCT_monarchy_reform }
+		mutually_exclusive = { focus =  WCT_keep_old_system }
+		x = 0
+		y = 1
+		relative_position_id = WCT_monarchy_reform
+		cost = 10
+
+		ai_will_do = {
+			factor = 40
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			swap_ideas = {
+				add_idea = whitecrest_monarchy_democratic
+				remove_idea = whitecrest_monarchy_2
+			}
+			
+			add_popularity = {
+					ideology = democratic
+					popularity = 0.2
+	       }
+		}
+	}
+	
+	focus = {
+		id = WCT_responsible_government
+		icon = GFX_goal_support_democracy
+		prerequisite = { focus = WCT_elect_a_democratic_king }
+		x = 0
+		y = 1
+		relative_position_id = WCT_elect_a_democratic_king
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 40
+		}
+
+		available = {
+			democratic > 0.4
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_politics = { 
+			ruling_party = democratic 
+			elections_allowed = yes
+			}
+
+			swap_ideas = {
+				add_idea = whitecrest_democratic_government
+				remove_idea = whitecrest_monarchy_democratic
+			}
+		country_event = whitecrest.3
+		}
+	}
+	
+		focus = {
+		id = WCT_grand_isles_defense
+		icon = GFX_focus_generic_little_entente
+		prerequisite = { focus = WCT_responsible_government }
+		x = 0
+		y = 1
+		relative_position_id = WCT_responsible_government
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 50
+		}
+
+		available = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			set_rule = { can_create_factions = yes } 
+			create_faction = WCT_GRAND_ISLES_ALLIANCE
+		}
+	}
+	
+	focus = {
+		id = WCT_an_unlikely_alliance
+		icon = GFX_goal_generic_major_alliance
+		prerequisite = { focus = WCT_grand_isles_defense }
+		mutually_exclusive = { focus = WCT_old_wounds_heal }
+		x = 1
+		y = 1
+		relative_position_id = WCT_grand_isles_defense
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 40
+		}
+
+		available = {
+			NVB = {
+				exists = yes
+				NOT = {
+					has_war_with = WCT
+				}
+			}
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+
+		completion_reward = {
+			NVB = { country_event = generic.5 }
+		}
+	}
+	
+	focus = {
+		id = WCT_old_wounds_heal
+		icon = GFX_goal_generic_major_alliance
+		prerequisite = { focus = WCT_grand_isles_defense }
+		mutually_exclusive = { focus = WCT_an_unlikely_alliance }
+		x = -1
+		y = 1
+		relative_position_id = WCT_grand_isles_defense
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 60
+		}
+
+		available = {
+			NAS = {
+				exists = yes
+				NOT = {
+					has_war_with = WCT
+				}
+			}
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+
+		completion_reward = {
+			NAS = { country_event = generic.5 }
+		}
+	}
+	
+	focus = {
+		id = WCT_arms_industry
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 15
+		y = 0
+		#prerequisite = { focus = BWC_industry }
+		#mutually_exclusive = { focus = BWC_civ_industry }
+
+
+            available = {
+			
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 5
+        #relative_position_id = BWC_industry
+		
+		ai_will_do = {
+			
+			}
+		
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = arms_factory
+										size > 0
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+		focus = {
+		id = WCT_civil_works
+		icon = GFX_goal_generic_construction
+		#prerequisite = { focus =  }
+		x = 13
+		y = 0
+		#relative_position_id = 
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = ROM_civil_works
+				bonus = 1.0
+				uses = 2
+				category = industry
+			}
+		}
+	}
+	
+		focus = {
+		id = WCT_trade_reform
+		icon = GFX_goal_generic_consumer_goods
+		prerequisite = { focus = WCT_civil_works focus = WCT_arms_industry }
+		x = 1
+		y = 1
+		relative_position_id = civil_works
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_ideas = ideas_trade_reform
+		}
+	}
+	
+		focus = {
+		id = WCT_infrastructure
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 0
+		y = 1
+		prerequisite = { focus = WCT_trade_reform }
+
+
+            available = {
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 10
+        relative_position_id = trade_reform
+		
+		ai_will_do = {
+
+		}
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = infrastructure
+						size > 1
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = infrastructure
+										size > 1
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+		focus = {
+		id = WCT_civ_industry
+		icon = GFX_goal_generic_construct_civ_factory
+		x = -1
+		y = 1
+		prerequisite = { focus = WCT_infrastructure }
+		mutually_exclusive = { focus = WCT_arms_industry2 }
+
+
+            available = {
+			
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 10
+        relative_position_id = infrastructure
+		
+		ai_will_do = {
+			
+			}
+		
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = industrial_complex
+										size > 1
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+		focus = {
+		id = WCT_arms_industry2
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 1
+		y = 1
+		prerequisite = { focus = WCT_infrastructure }
+		mutually_exclusive = { focus = WCT_civ_industry }
+
+
+            available = {
+			
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 10
+        relative_position_id = infrastructure
+		
+		ai_will_do = {
+			
+			}
+		
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = arms_factory
+										size > 0
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	focus = {
+		id = WCT_steel_works
+		icon = GFX_goal_generic_construct_civilian
+		prerequisite = { focus = WCT_arms_industry2 focus = WCT_civ_industry }
+		x = 0
+		y = 1
+		relative_position_id = civ_industry
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		complete_tooltip = {
+			random_state = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				add_resource = {
+					type = steel
+					amount = 8
+				}
+			}
+		}
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					ROOT = { has_full_control_of_state = PREV } 
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				
+				add_resource = {
+					type = steel
+					amount = 12
+				}
+			}
+		}
+	}
+	
+	focus = {
+		id = WCT_upgrade_fort_kagros
+		icon = GFX_goal_generic_construct_military
+		prerequisite = { focus = WCT_arms_industry2 focus = WCT_civ_industry }
+		x = 0
+		y = 1
+		relative_position_id = arms_industry2
+
+		cost = 10
+
+		ai_will_do = {
+
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { }
+
+		completion_reward = {
+			add_ideas = fortify
+		}
+	}
+	
+	focus = {
+		id = WCT_expand_oil_production
+		icon = GFX_goal_generic_oil_refinery
+		prerequisite = { focus = WCT_steel_works }
+		prerequisite = { focus = WCT_upgrade_fort_kagros }
+		x = 1
+		y = 1
+		relative_position_id = steel_works
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			has_full_control_of_state = 85
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			85 = {
+				add_resource = {
+					type = oil
+					amount = 24
+				}
+			}
+		}
+	}
+	
+	focus = {
+		id = WCT_science
+		icon = GFX_focus_research
+		prerequisite = { focus = WCT_expand_oil_production  }
+		x = 0
+		y = 1
+		relative_position_id = expand_oil_production
+		cost = 10
+
+		search_filters = { FOCUS_FILTER_RESEARCH } 
+		
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+	
+		focus = {
+		id = WCT_expand_mines
+		icon = GFX_goal_generic_construction2
+		prerequisite = { focus = WCT_science }
+		x = 0
+		y = 1
+		relative_position_id = science
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			has_full_control_of_state = 85
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			85 = {
+				add_resource = {
+					type = aluminium
+					amount = 12
+				}
+			}
+		}
+	}
+	
+}

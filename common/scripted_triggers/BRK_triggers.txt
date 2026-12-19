@@ -1,0 +1,8 @@
+# True when Whitecrest is fighting 3 or more countries at once
+BRK_whitecrest_overwhelmed = {
+	WCT = {
+		any_enemy_country = {
+			count > 2
+		}
+	}
+}

@@ -1,0 +1,38 @@
+state={
+	id=85
+	name="STATE_85"
+	
+		manpower = 556700
+		
+		       resources = {
+               oil = 27.000
+			   steel = 24.000
+            }
+	
+	state_category = large_city
+
+	history={
+		owner = WCT
+		victory_points = { 6355 15 }
+		victory_points = { 5305 5 }
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 3
+			arms_factory = 2
+			dockyard = 2
+			6355 = {
+				naval_base = 3
+			}
+			5305 = {
+				naval_base = 1
+				coastal_bunker = 3
+			}
+		}
+		add_core_of = WCT
+	}
+	
+	provinces={
+		285 599 1362 1618 1680 3669 3805 4066 4116 5305 6184 6355 8267 11218 
+	}
+	buildings_max_level_factor=1.000
+}

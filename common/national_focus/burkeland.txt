@@ -1,0 +1,79 @@
+focus_tree = {
+	id = burkeland_focus
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = BRK
+		}
+	}
+
+	default = no
+
+	focus = {
+		id = BRK_northern_neutrality
+		icon = GFX_focus_generic_support_the_left_right
+		x = 1
+		y = 0
+		cost = 5
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = BRK_royal_arsenal
+		icon = GFX_focus_generic_arms_factory
+		prerequisite = { focus = BRK_northern_neutrality }
+		x = 0
+		y = 1
+		cost = 10
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = arms_factory size > 0 } }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BRK_northern_fleet
+		icon = GFX_focus_generic_naval_doctrine
+		prerequisite = { focus = BRK_northern_neutrality }
+		x = 2
+		y = 1
+		cost = 10
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.02
+		}
+	}
+
+	# Only available if Whitecrest is fighting 3+ factions at once
+	focus = {
+		id = BRK_honor_the_alliance
+		icon = GFX_focus_generic_join_allies
+		prerequisite = { focus = BRK_royal_arsenal focus = BRK_northern_fleet }
+		x = 1
+		y = 2
+		cost = 5
+		available = {
+			BRK_whitecrest_overwhelmed = yes
+		}
+		bypass = {
+			has_war_with = WCT
+		}
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			add_war_support = 0.2
+			WCT = {
+				every_enemy_country = {
+					BRK = { declare_war_on = { target = PREV type = annex_everyone } }
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,32 @@
+state={
+	id=75
+	name="STATE_75"
+	
+		manpower = 176800
+		
+		       resources = {
+			   tungsten = 16.000
+            }
+	
+	state_category = town
+
+	history={
+		owner = WCT
+		victory_points = { 3476 5 }
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 1
+			arms_factory = 1
+			dockyard = 1
+			3476 = {
+				naval_base = 1
+			}
+		}
+		add_core_of = WCT
+	}
+	
+	provinces={
+		3476 3552 3799 10903 
+	}
+	buildings_max_level_factor=1.000
+}

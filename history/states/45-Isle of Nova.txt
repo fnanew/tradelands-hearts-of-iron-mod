@@ -1,0 +1,32 @@
+state={
+	id=45
+	name="STATE_45"
+	
+	manpower = 50200
+	
+	state_category = town
+
+	history={
+		owner = NVB
+		victory_points = { 2152 1 }
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 1
+			2152 = {
+				naval_base = 1
+			}
+		}
+		add_core_of = NVB
+	}
+
+	provinces={
+		2152 5552 
+	}
+
+	local_supplies=0.0 
+	buildings_max_level_factor=1.000
+  
+  
+  }
+
+

@@ -1,0 +1,11 @@
+spriteTypes = {
+
+	# leaders we need to override in DLC go in this file
+
+	spriteType = {
+		name = "GFX_Portrait_Grand_Isles_Generic_1"
+		texturefile = "gfx/leaders/grand_isles/Portrait_Grand_Isles_Generic_1.dds"
+	}
+	
+
+}

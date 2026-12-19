@@ -1,0 +1,11 @@
+
+state={
+	id=120
+	name="STATE_120"
+	provinces={
+		78 88 4144 12801 
+	}
+	manpower=0
+	buildings_max_level_factor=1.000
+	local_supplies=0.000
+}

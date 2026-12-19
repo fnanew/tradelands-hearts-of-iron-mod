@@ -1,0 +1,104 @@
+﻿division_template = {
+	name = "Pirate Band"
+	
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Blackwind Special Forces"  
+	
+	regiments = {
+		marine = { x = 0 y = 0 }
+		marine = { x = 0 y = 1 }
+		marine = { x = 1 y = 0 }
+		marine = { x = 1 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Realjim Rangers"  
+	
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+	}
+	
+	support = {
+        recon = { x = 0 y = 0 }
+    }
+}
+
+division_template = {
+	name = "Garrison Brigade"  		# used for island defense (older equipment, lower experience)
+	division_names_group = USA_GAR_01
+	regiments = {
+		cavalry = { x = 0 y = 0 }
+	}
+	priority = 0
+}
+
+units = {
+	##### Cannoneers Key #####
+	division= {	# "Realjim Rangers"
+		division_name = {
+				is_name_ordered = yes
+				name_order = 1
+		}
+		location = 359 # Cannoneers Key
+		division_template = "Realjim Rangers" 
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.3
+
+	}
+	
+	##### Blackwind Cove #####
+	division= {	# "Blackwind Special Forces"
+		division_name = {
+				is_name_ordered = yes
+				name_order = 1
+		}
+		location = 8270 # Blackwind Cove
+		division_template = "Blackwind Special Forces" 
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.3
+
+	}
+
+		fleet = {
+		name = "Blackwind Raiding Squadron"			
+		naval_base = 8270 # VLN
+		task_force = {
+			name = "Blackwind Raiding Squadron"
+			location = 8270 # BWC
+			ship = { name = "BWP Perth" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = BWC } } }
+			ship = { name = "BWP Clydsdale" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = BWC } } }
+			ship = { name = "BWP Harrisburg" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = BWC } } }
+		}
+
+		task_force = {
+		    name = "Blackwind Expiditionaries"			
+			location = 359 # CK
+			ship = { name = "BWP Inyolan Remnant" definition = submarine equipment = { submarine_1 = { amount = 1 owner = BWC } } }
+			ship = { name = "BWP Purshovian Fury" definition = submarine equipment = { submarine_1 = { amount = 1 owner = BWC } } }
+		}
+	}
+}
+
+##### No Notable Air Forces #####
+
+instant_effect = {
+	add_equipment_production = {
+		equipment = {
+			type = infantry_equipment_0
+			creator = "BWC"
+		}
+		requested_factories = 1
+		progress = 0.54
+		efficiency = 100
+	}
+}

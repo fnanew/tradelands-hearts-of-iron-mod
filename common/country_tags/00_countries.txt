@@ -1,0 +1,8 @@
+TST = "countries/Test.txt"
+UNV = "countries/Union of New Verdantium.txt"
+WCT = "countries/Kingdom of Whitecrest.txt"
+NVB = "countries/Republic of Nova Balreska.txt"
+BWC = "countries/Blackwind Pirates.txt"
+NAS = "countries/Republic of Nassau.txt"
+ROF = "countries/Republic of Freeport.txt"
+BRK = "countries/Kingdom of Burkeland.txt"

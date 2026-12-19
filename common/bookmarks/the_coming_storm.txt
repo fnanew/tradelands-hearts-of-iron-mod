@@ -1,0 +1,66 @@
+bookmarks = {
+	bookmark = {
+		name = "COMING_STORM_NAME"
+		desc = "COMING_STORM_DESC"
+		date = 1936.1.1.12
+		picture = "GFX_the_coming_storm"
+		default_country = "WCT"
+		default = yes
+		
+		"WCT"={
+			history = "WCT_COMING_STORM_DESC"
+			ideology = neutrality
+			ideas = {
+
+			}
+			focuses = {
+
+			}
+		}
+		
+		"NVB"={
+			history = "NVB_COMING_STORM_DESC"
+			ideology = democratic
+			ideas = {
+					
+			}
+			focuses = {
+
+			}
+		}
+		
+		"BWC"={
+			history = "BWC_COMING_STORM_DESC"
+			ideology = piracy
+			ideas = {
+
+			}
+			focuses = {
+
+			}
+		}
+		
+		"---"={
+			history = "OTHER_COMING_STORM_DESC"
+		}
+		
+		# Minor Nations 
+		
+		"UNV"={
+			minor = yes
+			history = "UNV_COMING_STORM_DESC"
+			ideology = piracy
+			ideas = {
+
+			}
+			focuses = {
+
+			}
+		}
+		
+		effect = {
+			randomize_weather = 22345 # <- Obligatory in every bookmark !
+			#123 = { rain_light = yes }
+		}
+	}
+}

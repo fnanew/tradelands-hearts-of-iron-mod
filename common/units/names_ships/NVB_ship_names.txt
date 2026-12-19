@@ -1,0 +1,121 @@
+﻿##### NVB NAME LISTS #####
+### REGULAR DESTROYER NAMES###
+
+NVB_DD_HISTORICAL = {
+	name = NAME_THEME_HISTORICAL_DESTROYERS
+
+	for_countries = { NVB }
+
+	type = ship
+	ship_types = { ship_hull_light destroyer }			
+
+	prefix = "NBN "
+	fallback_name = "Destroyer %d"					
+
+	unique = {											
+		"Verdantine" "Verner" "Perth" "Salem" "Kagros" "WillytheWonka" "FlipppySr" "FlipppyJr" "BakIava" "Sword" "Star" "gtpower" "Davisboy"
+	}
+}
+
+### LIGHT CRUISER NAMES###
+NVB_CL_HISTORICAL = {
+	name = NAME_THEME_HISTORICAL_CL
+
+	for_countries = { NVB }
+
+	type = ship
+	ship_types = { ship_hull_cruiser light_cruiser }
+	
+	prefix = "NBN "
+	fallback_name = "Light Cruiser %d."
+
+	unique = {
+		"Verdantine" "Verner" "Perth" "Salem" "Kagros" "WillytheWonka" "FlipppySr" "FlipppyJr" "BakIava" "Sword" "Star" "gtpower" "Davisboy"
+	}
+}
+
+### HEAVY CRUISER NAMES###
+NVB_CA_HISTORICAL = {
+	name = NAME_THEME_HISTORICAL_CA
+
+	for_countries = { NVB }
+
+	type = ship
+	ship_types = { ship_hull_cruiser heavy_cruiser }
+	
+	prefix = "NBN "
+	fallback_name = "Heavy Cruiser %d."
+
+	unique = {
+		"Verdantine" "Verner" "Perth" "Salem" "Kagros" "WillytheWonka" "FlipppySr" "FlipppyJr" "BakIava" "Sword" "Star" "gtpower" "Davisboy"
+	}
+}
+
+
+### BATTLESHIP NAMES ###
+NVB_BB_HISTORICAL = {
+	name = NAME_THEME_HISTORICAL_BB
+
+	for_countries = { NVB }
+
+	type = ship
+	ship_types = { ship_hull_heavy battleship }
+	
+	prefix = "NBN "
+	fallback_name = "Battleship %d."		
+
+	unique = {
+		"Verdantine" "Verner" "Perth" "Salem" "Kagros" "WillytheWonka" "FlipppySr" "FlipppyJr" "BakIava" "Sword" "Star" "gtpower" "Davisboy"
+	}
+}
+
+### BATTLECRUISER NAMES ###
+NVB_BC_HISTORICAL = {
+	name = NAME_THEME_HISTORICAL_BC
+
+	for_countries = { NVB }
+
+	type = ship
+	ship_types = { ship_hull_heavy battle_cruiser }
+	
+	prefix = "NBN "
+	fallback_name = "Battle Crusier %d."		
+
+	unique = {
+		"Verdantine" "Verner" "Perth" "Salem" "Kagros" "WillytheWonka" "FlipppySr" "FlipppyJr" "BakIava" "Sword" "Star" "gtpower" "Davisboy"
+	}
+}
+
+### AIRCRAFT CARRIER NAMES ###
+NVB_CV_HISTORICAL = {
+	name = NAME_THEME_HISTORICAL_CARRIERS
+
+	for_countries = { NVB }
+
+	type = ship
+	ship_types = { ship_hull_carrier carrier }
+	
+	prefix = "NBN "
+	fallback_name = "Carrier %d."	
+
+	unique = {
+		"Verdantine" "Verner" "Perth" "Salem" "Kagros" "WillytheWonka" "FlipppySr" "FlipppyJr" "BakIava" "Sword" "Star" "gtpower" "Davisboy"
+	}
+}
+
+### SUBMARINES ###
+NVB_SS_HISTORICAL = {
+	name = NAME_THEME_HISTORICAL_SUBMARINES
+
+	for_countries = { NVB }
+
+	type = ship
+	ship_types = { ship_hull_submarine submarine }
+	
+	prefix = "NBN "
+	fallback_name = "Submarine %d."
+	
+	unique = {
+		"Verdantine" "Verner" "Perth" "Salem" "Kagros" "WillytheWonka" "FlipppySr" "FlipppyJr" "BakIava" "Sword" "Star" "gtpower" "Davisboy"
+	}
+}

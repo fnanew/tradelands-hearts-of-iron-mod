@@ -1,0 +1,36 @@
+state={
+	id=55
+	name="STATE_55"
+	
+	manpower = 236400
+	
+	        resources = {
+			   rubber = 35.000
+			   tungsten = 14.000
+            }
+	
+	state_category = city
+
+	history={
+		owner = NVB
+		victory_points = { 10614 10 }
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 2
+			dockyard = 2
+			10614 = {
+				naval_base = 2
+				bunker = 2
+				coastal_bunker = 2
+			}
+		}
+		add_core_of = NVB
+	}
+
+	provinces={
+		237 3248 5759 10614 
+	}
+
+	local_supplies=0.0 
+	buildings_max_level_factor=1.000
+}

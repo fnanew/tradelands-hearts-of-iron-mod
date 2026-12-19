@@ -1,0 +1,103 @@
+characters={
+	WCT_Tram={
+		name=WCT_CHARACTER_TRAM
+		portraits={
+			civilian={
+				large="GFX_portrait_wct_tram_large"
+
+			}
+		}
+		country_leader={
+			ideology=despotism
+			traits = { legitimate_heir }
+			expire="1965.1.1.1"
+		}
+		
+			field_marshal={
+			traits={ defensive_doctrine expert_delegator commando }
+			skill=3
+			attack_skill=2
+			defense_skill=3
+			planning_skill=4
+			logistics_skill=3
+		}
+	}
+	
+	WCT_DarkDev={
+		name=WCT_CHARACTER_DARKDEV
+		portraits={
+			civilian={
+				large="GFX_portrait_DarkDev_large"
+				small="GFX_portrait_DarkDev_small"
+
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token = dark_dev
+			ledger = army
+				allowed = {
+					original_tag = WCT
+				}
+				traits = {
+					army_infantry_2
+				}
+				cost = 100
+				ai_will_do = {
+					factor = 1.000
+				}
+		}
+		
+		corps_commander={
+			traits={ trait_reckless infantry_officer }
+			skill=3
+			attack_skill=3
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=3
+		}
+	}
+	
+		WCT_Zach={
+		name=WCT_CHARACTER_ZACH
+		portraits={
+			civilian={
+				large="GFX_portrait_wct_zach_large"
+				small="GFX_portrait_wct_zach_small"
+			}
+		}
+		
+		country_leader={
+			ideology= absolutism
+			traits = { tenacious_negotiator }
+			expire="1965.1.1.1"
+		}
+		
+		advisor={
+			slot = navy_chief
+			idea_token = cladtain_zach
+			allowed = {
+				original_tag = WCT 
+			}
+			traits = {
+				navy_chief_decisive_battle_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		
+            navy_leader={
+			traits={ navy_career_officer superior_tactician }
+			skill=3
+			attack_skill=3
+			defense_skill=3
+			maneuvering_skill=3
+			coordination_skill=4
+		}
+   }
+   
+   
+   
+}
