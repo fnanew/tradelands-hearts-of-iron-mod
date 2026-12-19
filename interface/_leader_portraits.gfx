@@ -58,6 +58,11 @@ spriteTypes = {
 	}
 	
 	spriteType = {
+		name = "GFX_portrait_brk_king_large"
+		texturefile = "gfx/leaders/BRK/Joe Burke II.dds"
+	}
+
+	spriteType = {
 		name = "GFX_portrait_wct_tram_large"
 		texturefile = "gfx/leaders/WCT/King Tram.dds"
 	}

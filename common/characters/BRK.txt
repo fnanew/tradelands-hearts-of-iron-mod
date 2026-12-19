@@ -1,6 +1,11 @@
 characters={
 	BRK_King={
 		name=BRK_CHARACTER_KING
+		portraits={
+			civilian={
+				large="GFX_portrait_brk_king_large"
+			}
+		}
 		country_leader={
 			ideology=despotism
 			traits = { legitimate_heir }
