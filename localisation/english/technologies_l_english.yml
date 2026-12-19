@@ -15,3 +15,7 @@
  basic_destroyer_desc:0 "The Marlin is a vessel built for mercantile purposes that sports a formidable armament, allowing her to comfortably defend against attackers provided she has a crew to man the guns. Despite her impressive firepower, her hull is fairly weak. Like the Beaver or Pheasant, the Marlin is a common sight for players who trade and is a staple trade ship. Its good cargo capacity as well as its decent speed and crosswind capabilities due to its sail type make it a good trading vessel. One can use the Marlin until you get enough for a Mastiff, which is an upgrade in cargo hold but a downgrade in speed."
  destroyer_2:0 "Marlin"
  destroyer_2_short:0 "Marlin"
+ improved_destroyer:0 "Mastiff"
+ improved_destroyer_desc:0 "The Mastiff is a level 10 ship with one of the highest cargo capacities in the game, though despite its mercantile role, the Mastiff has a broadside not to be underestimated, and its size gives it a just as formidable health to withstand return attacks. However, the Mastiff lacks in protection along its bow and stern, an area of weakness particularly against chasing pirates or enemy bowlocks."
+ destroyer_3:0 "Mastiff"
+ destroyer_3_short:0 "Mastiff"

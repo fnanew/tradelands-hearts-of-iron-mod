@@ -19,4 +19,8 @@ spriteTypes = {
 		name = "GFX_basic_destroyer_medium"
 		texturefile = "gfx/interface/technologies/marlin.dds"
 	}
+	SpriteType = {
+		name = "GFX_improved_destroyer_medium"
+		texturefile = "gfx/interface/technologies/mastiff.dds"
+	}
 }
