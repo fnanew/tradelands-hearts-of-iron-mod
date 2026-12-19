@@ -1259,6 +1259,26 @@ equipment_modules = {
 
 
 
+	sail_engine_1 = {
+		abbreviation = "sail"
+		category = light_ship_engine
+		sfx = sfx_ui_sd_module_engine
+
+		add_stats = {
+			fuel_consumption = 0
+			build_cost_ic = 60
+		}
+
+		multiply_stats = {
+			naval_speed = 0.20
+		}
+
+		can_convert_from = {
+			module_category = light_ship_engine
+			convert_cost_ic = 100
+		}
+	}
+
 	light_ship_engine_1 = {
 		abbreviation = "sbn"
 		category = light_ship_engine
