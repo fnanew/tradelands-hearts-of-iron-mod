@@ -6,5 +6,19 @@ strategic_region={
 		89 117 248 417 534 719 1171 1197 1338 1540 1814 1833 1834 1945 2120 2449 2679 2810 2851 2852 3384 4601 4948 5188 5710 6077 6275 6357 6956 7066 7444 7579 7703 7782 7945 8044 8075 11834 11902 12039 12094 12106 12109 12158 12166 12206 12274 
 	}
 	weather={
+		period={
+			between={ 0.0 30.11 }
+			temperature={ 12.0 30.0 }
+			temperature_day_night={ -2.0 2.0 }
+			no_phenomenon=0.600
+			rain_light=0.250
+			rain_heavy=0.100
+			snow=0.000
+			blizzard=0.000
+			arctic_water=0.000
+			mud=0.050
+			sandstorm=0.000
+			min_snow_level=0.000
+		}
 	}
 }
