@@ -1,0 +1,194 @@
+# Tradelands AI areas.
+# HOI4 1.20 crashes (divide by zero) when an AI area resolves to no strategic regions,
+# and the base game's areas all point at real-world regions this map does not have.
+# The base game area names are kept, so vanilla scripts that name them still work,
+# but each one covers the whole Tradelands map.
+
+areas = {
+	nassau = {
+		strategic_regions = { 8 13 }
+	}
+	grand_isles = {
+		strategic_regions = { 5 7 9 10 14 }
+	}
+	central_isles = {
+		strategic_regions = { 16 17 19 }
+	}
+	burkeland = {
+		strategic_regions = { 3 4 }
+	}
+	blackwind = {
+		strategic_regions = { 11 12 }
+	}
+	suez = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	scandinavia = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	italy = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	sardinia = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	albania = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	greater_balkans = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	UK = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	UK_excluding_ni = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	north_africa = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	north_east_africa = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	central_north_africa = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	torch_landing_zone = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	vichy_mainland = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	europe = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	mainland_europe = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	normandy_landing_zone = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	benelux = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	north_america = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	south_america = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	africa = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	asia = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	middle_east = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	pacific = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	oceania = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	home_islands = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	just_philippines = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	east_indies = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	burma = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	horn_of_africa = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	east_africa = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	defend_moscow_zone = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	belgian_congo = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	sub_saharan_africa = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	just_finland = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	just_norway = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	just_denmark_excluding_greenland = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	just_iceland = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	winter_war_front = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	andaman_islands = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	guam_area = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	japan = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	us_west_coast = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	pearl_harbor_pacific_control_zone = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	borneo_area = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	sumatra_area = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	java_area = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	bismarck_sea_area = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	kokoda_trail_area = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	north_australia = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	micronesia_pacific_control_zone = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	mariana_pacific_control_zone = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	north_pacific_control_zone = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	home_islands_control_zone = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	western_med_control_zone = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	eastern_med_control_zone = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	italy_med_control_zone = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+	med_invasion_zone = {
+		strategic_regions = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 }
+	}
+}
