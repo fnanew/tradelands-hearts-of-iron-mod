@@ -632,11 +632,74 @@
 	}
 
 	focus = {
-		id = BASIC_national_institute
+		id = BASIC_electronics_labs
 		icon = GFX_focus_research
+		prerequisite = { focus = BASIC_research_academy }
+		x = -2
+		y = 1
+		relative_position_id = BASIC_research_academy
+		cost = 10
+		ai_will_do = {
+			factor = 50
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = BASIC_electronics_labs bonus = 1.0 uses = 1 category = electronics }
+		}
+	}
+
+	focus = {
+		id = BASIC_industrial_labs
+		icon = GFX_goal_generic_construct_infrastructure
 		prerequisite = { focus = BASIC_research_academy }
 		x = 0
 		y = 1
+		relative_position_id = BASIC_research_academy
+		cost = 10
+		ai_will_do = {
+			factor = 50
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = BASIC_industrial_labs bonus = 1.0 uses = 1 category = industry }
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = BASIC_naval_labs
+		icon = GFX_goal_generic_military_sphere
+		prerequisite = { focus = BASIC_research_academy }
+		x = 2
+		y = 1
+		relative_position_id = BASIC_research_academy
+		cost = 10
+		ai_will_do = {
+			factor = 50
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = BASIC_naval_labs bonus = 1.0 uses = 1 category = naval_equipment }
+		}
+	}
+
+	focus = {
+		id = BASIC_national_institute
+		icon = GFX_focus_research
+		prerequisite = { focus = BASIC_electronics_labs }
+		prerequisite = { focus = BASIC_industrial_labs }
+		prerequisite = { focus = BASIC_naval_labs }
+		x = 0
+		y = 2
 		relative_position_id = BASIC_research_academy
 		cost = 14
 		ai_will_do = {
@@ -649,6 +712,667 @@
 		completion_reward = {
 			add_research_slot = 1
 			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = BASIC_royal_patronage
+		icon = GFX_goal_generic_construct_civilian
+		prerequisite = { focus = BASIC_the_crown_endures }
+		x = 0
+		y = 1
+		relative_position_id = BASIC_the_crown_endures
+		cost = 10
+		ai_will_do = {
+			factor = 50
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = BASIC_loyal_nobility
+		icon = GFX_goal_generic_allies_build_infantry
+		prerequisite = { focus = BASIC_royal_patronage }
+		x = 0
+		y = 1
+		relative_position_id = BASIC_royal_patronage
+		cost = 10
+		ai_will_do = {
+			factor = 50
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = BASIC_loyal_nobility_idea
+			add_manpower = 10000
+		}
+	}
+
+	focus = {
+		id = BASIC_civil_liberties
+		icon = GFX_goal_generic_improve_relations
+		prerequisite = { focus = BASIC_the_republic }
+		x = 0
+		y = 1
+		relative_position_id = BASIC_the_republic
+		cost = 10
+		ai_will_do = {
+			factor = 50
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = BASIC_free_press
+		icon = GFX_goal_generic_propaganda
+		prerequisite = { focus = BASIC_civil_liberties }
+		x = 0
+		y = 1
+		relative_position_id = BASIC_civil_liberties
+		cost = 10
+		ai_will_do = {
+			factor = 50
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = BASIC_free_press_idea
+		}
+	}
+
+	focus = {
+		id = BASIC_pirate_havens
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite = { focus = BASIC_the_pirate_republic }
+		x = 0
+		y = 1
+		relative_position_id = BASIC_the_pirate_republic
+		cost = 10
+		ai_will_do = {
+			factor = 50
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = BASIC_prize_courts
+		icon = GFX_goal_generic_dangerous_deal
+		prerequisite = { focus = BASIC_pirate_havens }
+		x = 0
+		y = 1
+		relative_position_id = BASIC_pirate_havens
+		cost = 10
+		ai_will_do = {
+			factor = 50
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = BASIC_prize_courts_idea
+			navy_experience = 15
+		}
+	}
+
+	focus = {
+		id = BASIC_national_service
+		icon = GFX_goal_generic_allies_build_infantry
+		prerequisite = { focus = BASIC_the_nation_first }
+		x = 0
+		y = 1
+		relative_position_id = BASIC_the_nation_first
+		cost = 10
+		ai_will_do = {
+			factor = 50
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_manpower = 15000
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = BASIC_rally_the_people
+		icon = GFX_goal_generic_propaganda
+		prerequisite = { focus = BASIC_national_service }
+		x = 0
+		y = 1
+		relative_position_id = BASIC_national_service
+		cost = 10
+		ai_will_do = {
+			factor = 50
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = BASIC_rally_idea
+		}
+	}
+
+	focus = {
+		id = BASIC_infrastructure_program
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = BASIC_national_economy }
+		x = -6
+		y = 1
+		relative_position_id = BASIC_national_economy
+		cost = 10
+		ai_will_do = {
+			factor = 50
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			every_owned_state = {
+				limit = { is_core_of = ROOT }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BASIC_rail_network
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = BASIC_infrastructure_program }
+		x = 0
+		y = 1
+		relative_position_id = BASIC_infrastructure_program
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = BASIC_rail_network_idea
+		}
+	}
+
+	focus = {
+		id = BASIC_resource_survey
+		icon = GFX_goal_generic_construction2
+		prerequisite = { focus = BASIC_national_economy }
+		x = 6
+		y = 1
+		relative_position_id = BASIC_national_economy
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_resource = { type = steel amount = 6 }
+			}
+		}
+	}
+
+	focus = {
+		id = BASIC_mining_expansion
+		icon = GFX_goal_generic_construction2
+		prerequisite = { focus = BASIC_resource_survey }
+		x = 0
+		y = 1
+		relative_position_id = BASIC_resource_survey
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_resource = { type = aluminium amount = 6 }
+			}
+		}
+	}
+
+	focus = {
+		id = BASIC_trade_fleet
+		icon = GFX_goal_generic_consumer_goods
+		prerequisite = { focus = BASIC_industrial_nation }
+		x = -2
+		y = 1
+		relative_position_id = BASIC_industrial_nation
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			create_convoys = 25
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = BASIC_arsenal_complex
+		icon = GFX_goal_generic_construct_mil_factory
+		prerequisite = { focus = BASIC_industrial_nation }
+		x = 2
+		y = 1
+		relative_position_id = BASIC_industrial_nation
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			capital_scope = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BASIC_golden_age
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = BASIC_trade_fleet }
+		prerequisite = { focus = BASIC_arsenal_complex }
+		prerequisite = { focus = BASIC_rail_network }
+		prerequisite = { focus = BASIC_mining_expansion }
+		x = 2
+		y = 1
+		relative_position_id = BASIC_trade_fleet
+		cost = 14
+		ai_will_do = {
+			factor = 50
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			swap_ideas = { remove_idea = BASIC_industrial_nation_idea add_idea = BASIC_golden_age_idea }
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BASIC_armed_forces
+		icon = GFX_goal_generic_position_armies
+		x = 40
+		y = 0
+		cost = 10
+		ai_will_do = {
+			factor = 60
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			army_experience = 15
+			navy_experience = 15
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = BASIC_army_reform
+		icon = GFX_goal_generic_allies_build_infantry
+		prerequisite = { focus = BASIC_armed_forces }
+		x = -2
+		y = 1
+		relative_position_id = BASIC_armed_forces
+		cost = 10
+		ai_will_do = {
+			factor = 50
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = BASIC_army_reform_idea
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = BASIC_naval_reform
+		icon = GFX_goal_generic_military_sphere
+		prerequisite = { focus = BASIC_armed_forces }
+		x = 2
+		y = 1
+		relative_position_id = BASIC_armed_forces
+		cost = 10
+		ai_will_do = {
+			factor = 50
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			add_ideas = BASIC_naval_reform_idea
+			navy_experience = 15
+		}
+	}
+
+	focus = {
+		id = BASIC_conscription_law
+		icon = GFX_goal_generic_small_arms
+		prerequisite = { focus = BASIC_army_reform }
+		x = 0
+		y = 1
+		relative_position_id = BASIC_army_reform
+		cost = 10
+		ai_will_do = {
+			factor = 50
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_ideas = BASIC_conscription_idea
+			add_manpower = 20000
+		}
+	}
+
+	focus = {
+		id = BASIC_fortified_borders
+		icon = GFX_goal_generic_defence
+		prerequisite = { focus = BASIC_army_reform }
+		x = -2
+		y = 1
+		relative_position_id = BASIC_army_reform
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MILITARY }
+		completion_reward = {
+			add_ideas = fortify
+		}
+	}
+
+	focus = {
+		id = BASIC_coastal_defense
+		icon = GFX_goal_generic_defence
+		prerequisite = { focus = BASIC_naval_reform }
+		x = 0
+		y = 1
+		relative_position_id = BASIC_naval_reform
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MILITARY }
+		completion_reward = {
+			add_ideas = BASIC_coastal_defense_idea
+		}
+	}
+
+	focus = {
+		id = BASIC_convoy_escorts
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite = { focus = BASIC_naval_reform }
+		x = 2
+		y = 1
+		relative_position_id = BASIC_naval_reform
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_NAVAL }
+		completion_reward = {
+			create_convoys = 20
+			navy_experience = 10
+		}
+	}
+
+	focus = {
+		id = BASIC_officer_training
+		icon = GFX_goal_generic_position_armies
+		prerequisite = { focus = BASIC_conscription_law }
+		prerequisite = { focus = BASIC_fortified_borders }
+		x = 0
+		y = 1
+		relative_position_id = BASIC_conscription_law
+		cost = 10
+		ai_will_do = {
+			factor = 50
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 25
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = BASIC_fleet_in_being
+		icon = GFX_goal_generic_military_sphere
+		prerequisite = { focus = BASIC_coastal_defense }
+		prerequisite = { focus = BASIC_convoy_escorts }
+		x = 0
+		y = 1
+		relative_position_id = BASIC_coastal_defense
+		cost = 10
+		ai_will_do = {
+			factor = 50
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			navy_experience = 25
+			add_tech_bonus = { name = BASIC_fleet_in_being bonus = 1.0 uses = 1 category = naval_equipment }
+		}
+	}
+
+	focus = {
+		id = BASIC_ready_for_war
+		icon = GFX_focus_generic_home_defense
+		prerequisite = { focus = BASIC_officer_training }
+		prerequisite = { focus = BASIC_fleet_in_being }
+		x = 2
+		y = 1
+		relative_position_id = BASIC_officer_training
+		cost = 12
+		ai_will_do = {
+			factor = 50
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_ideas = BASIC_ready_for_war_idea
+			add_war_support = 0.10
+		}
+	}
+
+	focus = {
+		id = BASIC_foreign_policy
+		icon = GFX_goal_generic_improve_relations
+		x = 52
+		y = 0
+		cost = 10
+		ai_will_do = {
+			factor = 60
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = BASIC_trade_agreements
+		icon = GFX_goal_generic_consumer_goods
+		prerequisite = { focus = BASIC_foreign_policy }
+		x = -2
+		y = 1
+		relative_position_id = BASIC_foreign_policy
+		cost = 10
+		ai_will_do = {
+			factor = 50
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = BASIC_trade_agreements_idea
+		}
+	}
+
+	focus = {
+		id = BASIC_diplomatic_service
+		icon = GFX_goal_generic_major_alliance
+		prerequisite = { focus = BASIC_foreign_policy }
+		x = 2
+		y = 1
+		relative_position_id = BASIC_foreign_policy
+		cost = 10
+		ai_will_do = {
+			factor = 50
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = BASIC_open_ports
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite = { focus = BASIC_trade_agreements }
+		x = 0
+		y = 1
+		relative_position_id = BASIC_trade_agreements
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			create_convoys = 15
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = BASIC_guaranteed_borders
+		icon = GFX_goal_generic_defence
+		prerequisite = { focus = BASIC_diplomatic_service }
+		x = 0
+		y = 1
+		relative_position_id = BASIC_diplomatic_service
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.05
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = BASIC_isles_diplomacy
+		icon = GFX_goal_generic_alliance
+		prerequisite = { focus = BASIC_open_ports }
+		prerequisite = { focus = BASIC_guaranteed_borders }
+		x = 1
+		y = 1
+		relative_position_id = BASIC_open_ports
+		cost = 12
+		ai_will_do = {
+			factor = 50
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = BASIC_isles_diplomacy_idea
+			add_political_power = 100
 		}
 	}
 }
