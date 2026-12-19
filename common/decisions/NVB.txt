@@ -1,0 +1,54 @@
+NVB_foreign_aid = {
+
+	NVB_aid_nassau_revolt = {
+		icon = generic_political_actions
+
+		allowed = {
+			original_tag = NVB
+		}
+
+		# Only shows once Nassau exists, and only works while it is fighting Whitecrest.
+		visible = {
+			country_exists = NAS
+			NOT = { has_country_flag = NVB_aided_nassau }
+		}
+
+		available = {
+			NAS = {
+				has_war_with = WCT
+			}
+			NOT = { has_war_with = NAS }
+		}
+
+		cost = 75
+
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = NVB_aid_nassau_revolt_tt
+			set_country_flag = NVB_aided_nassau
+			give_guarantee = NAS
+			give_military_access = NAS
+			NAS = {
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 2500 producer = NVB }
+				add_manpower = 10000
+				add_opinion_modifier = { target = NVB modifier = medium_increase }
+			}
+			add_opinion_modifier = { target = NAS modifier = medium_increase }
+			if = {
+				limit = { NOT = { has_war_with = WCT } }
+				create_wargoal = {
+					type = take_state_focus
+					target = WCT
+					expire = 0
+					generator = { 62 }
+				}
+			}
+			army_experience = 10
+		}
+
+		ai_will_do = {
+			factor = 80
+		}
+	}
+}
