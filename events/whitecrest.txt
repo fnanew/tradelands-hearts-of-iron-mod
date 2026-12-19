@@ -48,8 +48,11 @@ country_event = {
 			NAS = { 
 			    
 			   load_oob = "NAS_Rebels"
+			   add_ideas = NAS_revolutionary_fervor # Nassau should almost always win its independence
 			   
 			}
+			
+			WCT = { add_timed_idea = { idea = WCT_nassau_rebellion days = 365 } }
 		}
 		
 	option = { 

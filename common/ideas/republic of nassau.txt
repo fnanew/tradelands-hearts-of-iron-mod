@@ -1,0 +1,119 @@
+ideas = {
+	country = {
+
+		# Granted by the Nassau Rebellion event and The Lighthouse Uprising focus.
+		# Built so Nassau nearly always wins its war of independence.
+		NAS_revolutionary_fervor = {
+			picture = generic_morale_bonus
+			allowed = { original_tag = NAS }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.30
+				army_attack_factor = 0.20
+				army_org_factor = 0.15
+				conscription = 0.03
+				war_support_factor = 0.20
+				stability_factor = 0.10
+				supply_consumption_factor = -0.25
+			}
+		}
+
+		NAS_rally_the_fleet_idea = {
+			picture = generic_naval_manufacturer_1
+			allowed = { original_tag = NAS }
+			modifier = {
+				naval_damage_factor = 0.15
+				naval_defense_factor = 0.15
+				navy_org_factor = 0.15
+			}
+		}
+
+		NAS_storm_northern_nassau_idea = {
+			picture = generic_infantry_bonus
+			allowed = { original_tag = NAS }
+			modifier = {
+				army_attack_factor = 0.20
+				army_speed_factor = 0.10
+			}
+		}
+
+		NAS_free_nassau = {
+			picture = generic_pp_unity_bonus
+			allowed = { original_tag = NAS }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.10
+				political_power_gain = 0.20
+				conscription = 0.01
+			}
+		}
+
+		NAS_ketchup_and_mustard = {
+			picture = generic_democratic_drift_bonus
+			allowed = { original_tag = NAS }
+			removal_cost = -1
+			modifier = {
+				democratic_drift = 0.03
+				production_speed_buildings_factor = 0.10
+				army_defence_factor = 0.05
+			}
+		}
+
+		NAS_crown_friendship = {
+			picture = generic_foreign_capital
+			allowed = { original_tag = NAS }
+			removal_cost = -1
+			modifier = {
+				neutrality_drift = 0.03
+				industrial_capacity_factory = 0.10
+				army_org_factor = 0.05
+			}
+		}
+
+		NAS_armed_neutrality = {
+			picture = generic_fortify_the_borders
+			allowed = { original_tag = NAS }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.10
+				consumer_goods_factor = -0.05
+				enemy_justify_war_goal_time = 0.50
+			}
+		}
+
+		NAS_neutral_ground_idea = {
+			picture = generic_fortify_the_borders
+			allowed = { original_tag = NAS }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.15
+				consumer_goods_factor = -0.10
+				enemy_justify_war_goal_time = 1.0
+				stability_factor = 0.10
+				trade_opinion_factor = 0.25
+			}
+		}
+
+		NAS_rebuilding_effort = {
+			picture = generic_production_bonus
+			allowed = { original_tag = NAS }
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.15
+				production_factory_max_efficiency_factor = 0.05
+			}
+		}
+
+		# Given to Whitecrest when Nassau rebels and Whitecrest goes to war.
+		WCT_nassau_rebellion = {
+			picture = generic_army_problems
+			allowed = { original_tag = WCT }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = -0.20
+				army_org_factor = -0.10
+				war_support_factor = -0.15
+			}
+		}
+	}
+}
