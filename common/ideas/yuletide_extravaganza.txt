@@ -1,0 +1,78 @@
+# Timed national spirits for FlipppyJr's Yuletide Extravaganza
+ideas = {
+	country = {
+		NVB_yuletide_spirit = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			modifier = {
+				war_support_factor = 0.10
+				stability_factor = 0.05
+				army_attack_factor = 0.05
+				naval_damage_factor = 0.05
+			}
+		}
+
+		NVB_coast_under_threat = {
+			picture = generic_army_problems
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			modifier = {
+				stability_factor = -0.05
+				naval_defense_factor = -0.10
+			}
+		}
+
+		WCT_admiralty_in_disarray = {
+			picture = generic_army_problems
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			modifier = {
+				naval_damage_factor = -0.10
+				naval_defense_factor = -0.10
+				experience_gain_navy = -0.25
+			}
+		}
+
+		WCT_scattered_invasion_fleet = {
+			picture = generic_army_problems
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			modifier = {
+				naval_damage_factor = -0.10
+				war_support_factor = -0.05
+			}
+		}
+
+		WCT_blockaded_harbours = {
+			picture = generic_army_problems
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			modifier = {
+				production_speed_buildings_factor = -0.10
+				consumer_goods_factor = 0.05
+			}
+		}
+
+		WCT_regency_council = {
+			picture = generic_pp_unity_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			modifier = {
+				stability_factor = -0.10
+				war_support_factor = 0.10
+				political_power_gain = -0.15
+			}
+		}
+
+		WCT_avenge_the_king = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			modifier = {
+				war_support_factor = 0.15
+				army_defence_factor = 0.10
+			}
+		}
+	}
+}

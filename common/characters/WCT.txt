@@ -97,7 +97,29 @@ characters={
 			coordination_skill=4
 		}
    }
-   
-   
-   
+
+	# Yuletide Extravaganza (December 2020): captured by Nova Balreska at the invasions of Whitecrest
+	WCT_orobloxian98={
+		name=WCT_CHARACTER_OROBLOXIAN98
+		navy_leader={
+			traits={ navy_career_officer }
+			skill=3
+			attack_skill=3
+			defense_skill=2
+			maneuvering_skill=3
+			coordination_skill=2
+		}
+	}
+
+	WCT_MaxuimMax={
+		name=WCT_CHARACTER_MAXUIMMAX
+		navy_leader={
+			traits={ navy_career_officer }
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			maneuvering_skill=2
+			coordination_skill=2
+		}
+	}
 }

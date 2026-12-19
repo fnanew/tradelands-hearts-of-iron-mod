@@ -1,0 +1,144 @@
+﻿l_english:
+ # FlipppyJr's Yuletide Extravaganza (Nova Balreska vs Whitecrest, December 18-26, 2020)
+
+ # Characters
+ WCT_CHARACTER_OROBLOXIAN98:0 "Admiral orobloxian98"
+ WCT_CHARACTER_MAXUIMMAX:0 "Vice Admiral MaxuimMax"
+
+ # Decisions
+ yuletide_extravaganza_category:0 "FlipppyJr's Yuletide Extravaganza"
+ yuletide_extravaganza_category_desc:0 "While the rest of the Tradelands hang lanterns and trade gifts, Nova Balreska has prepared a very different kind of present for the Kingdom of Whitecrest. Perth was Balreskan once, and Chancellor FlipppyJr means for it to be Balreskan again before the year is out."
+ NVB_launch_yuletide_extravaganza:0 "Launch the Yuletide Extravaganza"
+ NVB_launch_yuletide_extravaganza_desc:0 "Ring the bells, load the transports and sail for Whitecrest. Perth comes home for the holidays."
+ NVB_yuletide_battle_1:0 "Invade Whitecrest"
+ NVB_yuletide_battle_1_desc:0 "Land the marines on the shores of Whitecrest itself and strike before the Whitecrest admiralty can gather its fleet."
+ NVB_yuletide_battle_3:0 "Seek Battle off Whitecrest"
+ NVB_yuletide_battle_3_desc:0 "Take the fleet into Whitecrest's home waters and force the Royal Navy to fight."
+ NVB_yuletide_battle_4:0 "Invade Whitecrest Again"
+ NVB_yuletide_battle_4_desc:0 "With the seas cleared, a second landing on Whitecrest can finish what the first began."
+ NVB_yuletide_battle_6:0 "Invade Perth"
+ NVB_yuletide_battle_6_desc:0 "Perth is the prize of this war. Land on its beaches and storm the town, where King Tram himself is said to be leading the defence."
+ NVB_yuletide_battle_7:0 "Take Perth"
+ NVB_yuletide_battle_7_desc:0 "One more landing will put Perth under the Balreskan flag."
+ NVB_yuletide_demand_peace:0 "Offer the Yuletide Peace"
+ NVB_yuletide_demand_peace_desc:0 "Our soldiers hold Perth. Remind Whitecrest that the war can end the moment they recognise it as Balreskan."
+ WCT_yuletide_battle_2:0 "Strike at Nova Balreska"
+ WCT_yuletide_battle_2_desc:0 "Send the fleet against the Balreskan coast and carry the war to their doorstep."
+ WCT_yuletide_battle_5:0 "Besiege Clydesdale"
+ WCT_yuletide_battle_5_desc:0 "Lay siege to Clydesdale and force Nova Balreska to defend its own lands."
+
+ # National spirits
+ NVB_yuletide_spirit:0 "Yuletide Spirit"
+ NVB_yuletide_spirit_desc:0 "Nothing lifts Balreskan hearts quite like a holiday campaign."
+ NVB_coast_under_threat:0 "Coast Under Threat"
+ NVB_coast_under_threat_desc:0 "Whitecrest warships have been seen off our coast, and the people fear an invasion."
+ WCT_admiralty_in_disarray:0 "Admiralty in Disarray"
+ WCT_admiralty_in_disarray_desc:0 "With our admirals in Balreskan hands, the Royal Navy is struggling to find officers who can lead it."
+ WCT_scattered_invasion_fleet:0 "Scattered Invasion Fleet"
+ WCT_scattered_invasion_fleet_desc:0 "Our invasion fleet was scattered off Nova Balreska and has yet to regroup."
+ WCT_blockaded_harbours:0 "Blockaded Harbours"
+ WCT_blockaded_harbours_desc:0 "Balreskan ships are sitting outside our harbours, and little gets in or out."
+ WCT_regency_council:0 "Regency Council"
+ WCT_regency_council_desc:0 "With King Tram dead, a council of nobles rules Whitecrest until the succession is settled."
+ WCT_avenge_the_king:0 "Avenge the King"
+ WCT_avenge_the_king_desc:0 "Whitecrest will not rest until King Tram's death has been paid for."
+
+ # Events
+ yuletide.1.t:0 "FlipppyJr's Yuletide Extravaganza"
+ yuletide.1.d:0 "On a cold December morning, Chancellor FlipppyJr of Nova Balreska announced what he called a 'Yuletide Extravaganza': a declaration of war on the Kingdom of Whitecrest. Balreskan transports are already at sea, and their destination is no secret. Nova Balreska wants Perth back, and it intends to have it before the new year."
+ yuletide.1.a:0 "Merry Christmas, Whitecrest!"
+ yuletide.1.b:0 "They will regret ruining our holidays."
+ yuletide.1.c:0 "A strange way to celebrate."
+
+ yuletide.11.t:0 "The Invasion of Whitecrest"
+ yuletide.11.d:0 "Balreskan marines came ashore on Whitecrest in the early hours and overran the defenders before the Royal Navy could react. Among the prisoners taken in the fighting is Admiral orobloxian98, who was captured with his staff and is now being shipped to Nova Balreska."
+ yuletide.11.a:0 "Parade him through the streets of Nova Balreska."
+ yuletide.11.b:0 "Find out what he knows about the Whitecrest fleet."
+ yuletide.11.c:0 "We will get him back."
+
+ yuletide.12.t:0 "The Invasion of Whitecrest Fails"
+ yuletide.12.d:0 "The Balreskan landing on Whitecrest was thrown back into the sea. The survivors have returned to their transports, and the fleet must regroup before it can try again."
+ yuletide.12.a:0 "Regroup and try again."
+ yuletide.12.b:0 "Whitecrest stands!"
+
+ yuletide.21.t:0 "The Naval Battle off Nova Balreska"
+ yuletide.21.d:0 "A Whitecrest fleet carrying troops for an invasion was intercepted off the coast of Nova Balreska. The Balreskan navy broke the Whitecrest line and the invasion force turned for home, scattered and badly damaged."
+ yuletide.21.a:0 "Not one of them set foot on our shores."
+ yuletide.21.b:0 "Our invasion has been stopped."
+
+ yuletide.22.t:0 "Whitecrest Breaks Through"
+ yuletide.22.d:0 "The Whitecrest fleet defeated the Balreskan ships sent to stop it off the coast of Nova Balreska. Whitecrest warships now sail within sight of our coast."
+ yuletide.22.a:0 "Man the coastal guns!"
+ yuletide.22.b:0 "Now they know how it feels."
+
+ yuletide.31.t:0 "The Naval Battle off Whitecrest"
+ yuletide.31.d:0 "The Balreskan fleet sailed into Whitecrest's home waters and won a hard-fought battle against the Royal Navy. Balreskan ships now patrol outside the harbours of Whitecrest."
+ yuletide.31.a:0 "The seas are ours."
+ yuletide.31.b:0 "Our harbours are blockaded."
+
+ yuletide.32.t:0 "Defeat off Whitecrest"
+ yuletide.32.d:0 "The Royal Navy of Whitecrest met the Balreskan fleet in its home waters and drove it off. The Balreskan admirals must regroup before trying again."
+ yuletide.32.a:0 "Regroup and try again."
+ yuletide.32.b:0 "Rule the waves, Whitecrest!"
+
+ yuletide.41.t:0 "The Second Invasion of Whitecrest"
+ yuletide.41.d:0 "A second Balreskan landing on Whitecrest has succeeded. In the confusion of the fighting, Vice Admiral MaxuimMax was cut off from his men and captured. The Whitecrest admiralty has now lost two of its senior officers in a matter of days."
+ yuletide.41.a:0 "Another trophy for the parade."
+ yuletide.41.b:0 "Find out what he knows."
+ yuletide.41.c:0 "Who is left to lead the fleet?"
+
+ yuletide.42.t:0 "The Second Invasion of Whitecrest Fails"
+ yuletide.42.d:0 "The second Balreskan landing on Whitecrest has been beaten back. Our troops have withdrawn to the ships to regroup."
+ yuletide.42.a:0 "Regroup and try again."
+ yuletide.42.b:0 "Not twice!"
+
+ yuletide.51.t:0 "The Siege of Clydesdale"
+ yuletide.51.d:0 "Whitecrest troops laid siege to Clydesdale, hoping to draw Balreskan forces away from Whitecrest. The defenders held firm, and after heavy losses the Whitecrest army retreated."
+ yuletide.51.a:0 "Clydesdale holds!"
+ yuletide.51.b:0 "Fall back."
+
+ yuletide.52.t:0 "Clydesdale Falls"
+ yuletide.52.d:0 "The Whitecrest siege of Clydesdale has broken the defenders. The town was sacked before the Whitecrest army moved on, and the news has shaken Nova Balreska."
+ yuletide.52.a:0 "They will pay for this."
+ yuletide.52.b:0 "A victory at last."
+
+ yuletide.61.t:0 "The Invasion of Perth"
+ yuletide.61.d:0 "Balreskan troops stormed ashore at Perth and won the battle for the beaches. King Tram of Whitecrest, who had come to lead the defence himself, was killed in the fighting. Whitecrest has lost its king."
+ yuletide.61.a:0 "The King of Whitecrest is dead."
+ yuletide.61.b:0 "The King is dead!"
+
+ yuletide.62.t:0 "Perth Holds"
+ yuletide.62.d:0 "The Balreskan landing at Perth has been repelled, with King Tram himself rallying the defenders on the beaches."
+ yuletide.62.a:0 "Regroup and try again."
+ yuletide.62.b:0 "Long live the King!"
+
+ yuletide.63.t:0 "The King is Dead"
+ yuletide.63.d:0 "King Tram fell defending Perth against the Balreskan invasion. Whitecrest is without its king in the middle of a war, and the court must decide who will rule."
+ yuletide.63.a:0 "A regency council will rule until the succession is settled."
+ yuletide.63.b:0 "No mourning until he is avenged!"
+ yuletide.63.c:0 "Crown Cladtain Zachgaudio."
+
+ yuletide.71.t:0 "Perth is Occupied"
+ yuletide.71.d:0 "The second Balreskan landing at Perth has succeeded. Balreskan troops hold the town, and the Balreskan flag flies over Perth for the first time in years."
+ yuletide.71.a:0 "Perth is home for Christmas."
+ yuletide.71.b:0 "Perth has fallen."
+
+ yuletide.72.t:0 "The Second Invasion of Perth Fails"
+ yuletide.72.d:0 "Whitecrest has held Perth against a second Balreskan landing. Our troops have withdrawn to regroup."
+ yuletide.72.a:0 "Regroup and try again."
+ yuletide.72.b:0 "Perth is ours!"
+
+ yuletide.80.t:0 "Nova Balreska Demands Perth"
+ yuletide.80.d:0 "Nova Balreska has sent word that the war can end today. Their terms are simple: Perth becomes Balreskan, and both sides go home for the holidays."
+ yuletide.80.a:0 "Accept. Let them have Perth."
+ yuletide.80.b:0 "Never!"
+
+ yuletide.81.t:0 "The Yuletide Peace"
+ yuletide.81.d:0 "The Kingdom of Whitecrest has agreed to Nova Balreska's terms. Perth passes to Nova Balreska, ending FlipppyJr's Yuletide Extravaganza after a war in which Whitecrest lost two admirals and its king."
+ yuletide.81.a:0 "Perth is Balreskan once more!"
+ yuletide.81.b:0 "A bitter Christmas."
+ yuletide.81.c:0 "Peace returns to the Tradelands."
+
+ yuletide.82.t:0 "Whitecrest Refuses"
+ yuletide.82.d:0 "Whitecrest has refused our terms. The war goes on, but our troops still hold Perth."
+ yuletide.82.a:0 "Then we fight on."

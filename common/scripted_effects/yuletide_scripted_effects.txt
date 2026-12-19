@@ -1,0 +1,196 @@
+# FlipppyJr's Yuletide Extravaganza - battle outcomes.
+# Each outcome applies its effects once, then shows the result event to both sides.
+
+yuletide_nvb_regroup = {
+	NVB = {
+		set_country_flag = { flag = yuletide_regrouping days = 14 }
+		add_manpower = -500
+	}
+}
+
+# Battle 1 - Invasion of Whitecrest, December 18
+yuletide_battle_1_nvb_victory = {
+	set_global_flag = yuletide_battle_1_done
+	NVB = {
+		add_war_support = 0.05
+		army_experience = 10
+	}
+	WCT = {
+		if = {
+			limit = { has_character = WCT_orobloxian98 }
+			retire_character = WCT_orobloxian98
+		}
+		yuletide_admiralty_disarray = yes
+	}
+	NVB = { country_event = yuletide.11 }
+	WCT = { country_event = yuletide.11 }
+}
+yuletide_battle_1_wct_victory = {
+	yuletide_nvb_regroup = yes
+	WCT = { add_war_support = 0.05 }
+	NVB = { country_event = yuletide.12 }
+	WCT = { country_event = yuletide.12 }
+}
+
+# Battle 2 - Naval Battle off Nova Balreska, December 20
+yuletide_battle_2_nvb_victory = {
+	set_global_flag = yuletide_battle_2_done
+	NVB = {
+		add_war_support = 0.03
+		navy_experience = 15
+	}
+	WCT = {
+		add_timed_idea = { idea = WCT_scattered_invasion_fleet days = 60 }
+	}
+	NVB = { country_event = yuletide.21 }
+	WCT = { country_event = yuletide.21 }
+}
+yuletide_battle_2_wct_victory = {
+	set_global_flag = yuletide_battle_2_done
+	WCT = {
+		add_war_support = 0.05
+		navy_experience = 15
+	}
+	NVB = {
+		add_timed_idea = { idea = NVB_coast_under_threat days = 60 }
+	}
+	NVB = { country_event = yuletide.22 }
+	WCT = { country_event = yuletide.22 }
+}
+
+# Battle 3 - Naval Battle off Whitecrest, December 21
+yuletide_battle_3_nvb_victory = {
+	set_global_flag = yuletide_battle_3_done
+	NVB = {
+		add_war_support = 0.03
+		navy_experience = 15
+	}
+	WCT = {
+		add_war_support = -0.05
+		add_timed_idea = { idea = WCT_blockaded_harbours days = 60 }
+	}
+	NVB = { country_event = yuletide.31 }
+	WCT = { country_event = yuletide.31 }
+}
+yuletide_battle_3_wct_victory = {
+	yuletide_nvb_regroup = yes
+	WCT = {
+		add_war_support = 0.05
+		navy_experience = 10
+	}
+	NVB = { country_event = yuletide.32 }
+	WCT = { country_event = yuletide.32 }
+}
+
+# Battle 4 - Second Invasion of Whitecrest, December 21
+yuletide_battle_4_nvb_victory = {
+	set_global_flag = yuletide_battle_4_done
+	NVB = {
+		add_war_support = 0.05
+		army_experience = 10
+	}
+	WCT = {
+		if = {
+			limit = { has_character = WCT_MaxuimMax }
+			retire_character = WCT_MaxuimMax
+		}
+		yuletide_admiralty_disarray = yes
+	}
+	NVB = { country_event = yuletide.41 }
+	WCT = { country_event = yuletide.41 }
+}
+yuletide_battle_4_wct_victory = {
+	yuletide_nvb_regroup = yes
+	WCT = { add_war_support = 0.05 }
+	NVB = { country_event = yuletide.42 }
+	WCT = { country_event = yuletide.42 }
+}
+
+# Battle 5 - Siege of Clydesdale, December 22
+yuletide_battle_5_nvb_victory = {
+	set_global_flag = yuletide_battle_5_done
+	NVB = {
+		add_war_support = 0.03
+		army_experience = 10
+	}
+	WCT = {
+		add_war_support = -0.05
+		add_manpower = -1000
+	}
+	NVB = { country_event = yuletide.51 }
+	WCT = { country_event = yuletide.51 }
+}
+yuletide_battle_5_wct_victory = {
+	set_global_flag = yuletide_battle_5_done
+	WCT = {
+		add_war_support = 0.05
+		army_experience = 10
+	}
+	NVB = {
+		add_stability = -0.05
+		add_manpower = -1000
+	}
+	NVB = { country_event = yuletide.52 }
+	WCT = { country_event = yuletide.52 }
+}
+
+# Battle 6 - Invasion of Perth, December 22. King Tram47 is killed.
+yuletide_battle_6_nvb_victory = {
+	set_global_flag = yuletide_battle_6_done
+	NVB = {
+		add_war_support = 0.05
+		army_experience = 15
+	}
+	WCT = {
+		if = {
+			limit = {
+				OR = {
+					has_country_leader = { character = WCT_Tram ruling_only = yes }
+					has_country_leader = { name = "King Tram" ruling_only = yes }
+				}
+			}
+			kill_country_leader = yes
+		}
+		if = {
+			limit = { has_character = WCT_Tram }
+			retire_character = WCT_Tram
+		}
+	}
+	NVB = { country_event = yuletide.61 }
+	WCT = { country_event = yuletide.61 }
+	WCT = { country_event = { id = yuletide.63 days = 1 } }
+}
+yuletide_battle_6_wct_victory = {
+	yuletide_nvb_regroup = yes
+	WCT = { add_war_support = 0.05 }
+	NVB = { country_event = yuletide.62 }
+	WCT = { country_event = yuletide.62 }
+}
+
+# Battle 7 - Second Invasion of Perth, December 26. Nova Balreska occupies Perth.
+yuletide_battle_7_nvb_victory = {
+	set_global_flag = yuletide_battle_7_done
+	62 = { set_state_controller = NVB }
+	NVB = {
+		add_war_support = 0.05
+		add_stability = 0.05
+	}
+	NVB = { country_event = yuletide.71 }
+	WCT = { country_event = yuletide.71 }
+	WCT = { country_event = { id = yuletide.80 days = 2 } }
+}
+yuletide_battle_7_wct_victory = {
+	yuletide_nvb_regroup = yes
+	WCT = { add_war_support = 0.05 }
+	NVB = { country_event = yuletide.72 }
+	WCT = { country_event = yuletide.72 }
+}
+
+# Captured admirals leave the Whitecrest admiralty in disarray (refreshed by a second capture).
+yuletide_admiralty_disarray = {
+	if = {
+		limit = { has_idea = WCT_admiralty_in_disarray }
+		remove_ideas = WCT_admiralty_in_disarray
+	}
+	add_timed_idea = { idea = WCT_admiralty_in_disarray days = 90 }
+}
