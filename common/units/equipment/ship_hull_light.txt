@@ -344,17 +344,17 @@ equipments = {
 		surface_detection = 20
 		sub_detection = 5
 		surface_visibility = 10
-		naval_speed = 30
+		naval_speed = 36
 		reliability = 0.80
 		
-		naval_range = 1500
+		naval_range = 2500
 		
-		max_strength = 25
+		max_strength = 20
 		
 
 		fuel_consumption = 7
 		
-		build_cost_ic = 400
+		build_cost_ic = 300
 		resources = {
 			#oil = 1
 			steel = 2
