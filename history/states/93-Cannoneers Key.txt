@@ -1,0 +1,32 @@
+state={
+	id=93
+	name="STATE_93"
+	
+	manpower = 50300
+	
+	        resources = {
+			   tungsten = 35.000
+            }
+	
+	state_category = town
+
+	history={
+		owner = BWC
+		victory_points = { 359 5 }
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 1
+			359 = {
+				naval_base = 1
+			}
+		}
+        add_core_of = BWC 
+	}
+
+	provinces={
+		359 1032 1532 4063 6667 7042 7678 8354 
+	}
+
+	local_supplies=0.0 
+	buildings_max_level_factor=5.000
+}

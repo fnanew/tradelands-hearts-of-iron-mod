@@ -1,0 +1,1038 @@
+﻿focus_tree = {
+	id = blackwind_focus
+	
+	country = {
+		factor = 0
+		
+		modifier = {
+			add = 10
+			tag = BWC
+		}
+
+	}
+	
+	default = no
+	
+	continuous_focus_position = { x = 50 y = 1000 }
+
+	focus = {
+		id = guarding_blackwind
+		icon = GFX_goal_generic_national_unity
+		x = 25
+		y = 0
+		#prerequisite = { focus = AST_workers_paradise }
+
+
+            available = {
+			NOT = { is_in_faction_with = NVB }
+			NOT = { is_in_faction_with = WCT }
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 5
+        #relative_position_id = AST_empower_the_workers
+		
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				NVB = { has_government = communism }
+				factor = 0
+			}
+		}
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.05
+			add_ideas = Blackwind_mercenaries
+			
+		}
+	}
+	
+	focus = {
+		id = BWC_nationalism
+		icon = GFX_goal_generic_propaganda
+		prerequisite = { focus = guarding_blackwind }
+		x = 0
+		y = 1
+		relative_position_id = guarding_blackwind
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		search_filters = { FOCUS_FILTER_STABILITY }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_stability = 0.1
+			add_war_support = 0.1
+		}
+	}
+	
+	focus = {
+		id = BWC_prioritize_blackwind
+		icon = GFX_goal_generic_position_armies
+		prerequisite = { focus = BWC_nationalism }
+		mutually_exclusive = { focus = BWC_a_pirate_union }
+		x = 1
+		y = 1
+		relative_position_id = BWC_nationalism
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_stability = 0.05
+		}
+	}
+	
+	focus = {
+		id = BWC_subjugate_blackwind_cove
+		icon = GFX_goal_generic_territory_or_war
+		prerequisite = { focus = BWC_prioritize_blackwind }
+		x = 0
+		y = 1
+		relative_position_id = BWC_prioritize_blackwind
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+			UNV = {
+				OR = {
+					exists = no
+					is_subject_of = ROOT
+					has_war_with = ROOT
+				}
+			}
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = UNV
+					}
+				}
+				country_event = { id = blackwind_pirates.1 }
+			}
+			unlock_decision_category_tooltip = BWC_integrate_the_pirates
+		}
+	}
+	
+	focus = {
+		id = BWC_a_pirate_union
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = BWC_nationalism }
+		mutually_exclusive = { focus = BWC_prioritize_blackwind }
+		x = -1
+		y = 1
+		relative_position_id = BWC_nationalism
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 40
+		}
+
+		available = {
+			is_subject = no
+			is_in_faction = no
+		}
+
+		bypass = {
+			is_in_faction_with = UNV
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			BWC = {
+				set_rule = { can_create_factions = yes }
+				create_faction = pirates_of_blackwind
+			}
+			UNV = {
+				country_event = generic.5
+			}
+		}
+	}
+	
+	focus = {
+		id = BWC_claim_isles
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 0
+		y = 3
+		prerequisite = { focus = BWC_a_pirate_union focus = BWC_subjugate_blackwind_cove }
+		relative_position_id = BWC_nationalism
+
+
+            available = {
+			
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 10
+		
+		
+		ai_will_do = {
+		}
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_state_claim	= 87
+			add_state_claim	= 45
+        }
+    }
+	
+	focus = {
+		id = BWC_war_nvb
+		icon = GFX_goal_generic_military_sphere
+		x = 1
+		y = 1
+		prerequisite = { focus = BWC_claim_isles }
+		relative_position_id = BWC_claim_isles
+
+
+		available = {
+			45 = {
+				OWNER = {
+					controls_state = PREV
+				}
+			}
+			is_subject = no
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 10
+		
+		
+		ai_will_do = {
+		}
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+		random_country = {
+			       limit = {
+					owns_state = 45
+				}
+				BWC = {
+					create_wargoal = {
+						type = take_state_focus
+						target = PREV
+						expire = 0
+						generator = { 45 }
+					}
+		        }
+			}
+        }
+    }
+	
+	focus = {
+		id = BWC_war_wct
+		icon = GFX_goal_generic_military_sphere
+		x = -1
+		y = 1
+		prerequisite = { focus = BWC_claim_isles }
+		relative_position_id = BWC_claim_isles
+
+
+		available = {
+			87 = {
+				OWNER = {
+					controls_state = PREV
+				}
+			}
+			is_subject = no
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 10
+		
+		
+		ai_will_do = {
+		}
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+		random_country = {
+			       limit = {
+					owns_state = 87
+				}
+				BWC = {
+					create_wargoal = {
+						type = take_state_focus
+						target = PREV
+						expire = 0
+						generator = { 87 }
+					}
+		        }
+			}
+        }
+    }
+	
+	focus = {
+		id = BWC_industry
+		icon = GFX_goal_generic_production
+		x = 15
+		y = 0
+		#prerequisite = { focus = AST_workers_paradise }
+
+
+            available = {
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 5
+        #relative_position_id = AST_empower_the_workers
+		
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				NVB = { has_government = communism }
+				factor = 0
+			}
+		}
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+				add_tech_bonus = {
+				name = industrial_bonus
+				bonus = 1.0
+				uses = 1
+				category = industry
+			}
+			
+		}
+	}
+	
+		focus = {
+		id = BWC_arms_industry
+		icon = GFX_goal_generic_construct_mil_factory
+		x = -1
+		y = 1
+		prerequisite = { focus = BWC_industry }
+		mutually_exclusive = { focus = BWC_civ_industry }
+
+
+            available = {
+			
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 10
+        relative_position_id = BWC_industry
+		
+		ai_will_do = {
+			
+			}
+		
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = arms_factory
+										size > 0
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	focus = {
+		id = BWC_civ_industry
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 1
+		y = 1
+		prerequisite = { focus = BWC_industry }
+		mutually_exclusive = { focus = BWC_arms_industry }
+
+
+            available = {
+			
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 10
+        relative_position_id = BWC_industry
+		
+		ai_will_do = {
+			
+			}
+		
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = industrial_complex
+										size > 1
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	focus = {
+		id = blackwind_infrastructure
+		icon = GFX_goal_generic_construct_infrastructure
+		x = -1
+		y = 1
+		prerequisite = { focus = BWC_civ_industry focus = BWC_arms_industry }
+
+
+            available = {
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 10
+        relative_position_id = BWC_civ_industry
+		
+		ai_will_do = {
+
+		}
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = infrastructure
+						size > 1
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = infrastructure
+										size > 1
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+		focus = {
+		id = bciv_industry2
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 1
+		y = 1
+		prerequisite = { focus = blackwind_infrastructure }
+		mutually_exclusive = { focus = barms_industry2 }
+
+
+            available = {
+			
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 10
+        relative_position_id = blackwind_infrastructure
+		
+		ai_will_do = {
+			
+			}
+		
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = industrial_complex
+										size > 1
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+		focus = {
+		id = barms_industry2
+		icon = GFX_goal_generic_construct_mil_factory
+		x = -1
+		y = 1
+		prerequisite = { focus = blackwind_infrastructure }
+		mutually_exclusive = { focus = bciv_industry2 }
+
+
+            available = {
+			
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 10
+        relative_position_id = blackwind_infrastructure
+		
+		ai_will_do = {
+			
+			}
+		
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = arms_factory
+										size > 0
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+		focus = {
+		id = blackwind_infrastructure2
+		icon = GFX_goal_generic_construct_infrastructure
+		x = -1
+		y = 1
+		prerequisite = { focus = bciv_industry2 focus = barms_industry2 }
+
+
+            available = {
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 10
+        relative_position_id = bciv_industry2
+		
+		ai_will_do = {
+		
+		}
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = infrastructure
+						size > 1
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = infrastructure
+										size > 1
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+		focus = {
+		id = blackwind_science
+		icon = GFX_focus_research
+		prerequisite = { focus = bciv_industry2 }
+		x = 0
+		y = 2
+		relative_position_id = bciv_industry2
+		cost = 10
+
+		search_filters = { FOCUS_FILTER_RESEARCH } 
+		
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+	
+		focus = {
+		id = blackwind_rare_minerals_mining
+		icon = GFX_goal_generic_construction2
+		prerequisite = { focus = blackwind_science }
+		x = 2
+		y = 1
+		relative_position_id = blackwind_science
+
+		cost = 10
+
+		ai_will_do = {
+
+		}
+
+		available = {
+			any_controlled_state = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+			}
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+
+		completion_reward = {
+			if = {
+				limit = {
+					93 = {
+						OR = {
+							is_fully_controlled_by = ROOT
+							controller = {
+								is_subject_of = ROOT
+								has_full_control_of_state = PREV
+							}
+							controller = {
+								tag = MNT
+								is_in_faction_with = ROOT
+								has_full_control_of_state = PREV
+							}
+						}
+					}
+				}
+				93 = {
+					add_resource = {
+						type = tungsten
+						amount = 8
+					}
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					prioritize = { 53 93 }
+					add_resource = {
+						type = tungsten
+						amount = 8
+					}
+				}
+			}
+			if = {
+				limit = {
+					60 = {
+						OR = {
+							is_fully_controlled_by = ROOT
+							controller = {
+								is_subject_of = ROOT
+								has_full_control_of_state = PREV
+							}
+							controller = {
+								tag = BWC
+								is_in_faction_with = ROOT
+								has_full_control_of_state = PREV
+							}
+						}
+					}
+				}
+				60 = {
+					add_resource = {
+						type = chromium
+						amount = 8
+					}
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					prioritize = { 93 60 }
+					add_resource = {
+						type = chromium
+						amount = 8
+					}
+				}
+			}
+		}
+	}
+	
+		focus = {
+		id = blackwind_management 
+		icon = GFX_goal_generic_demand_territory
+		prerequisite = { focus = blackwind_science }
+		x = 0
+		y = 1
+		relative_position_id = blackwind_science
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 50
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+
+		completion_reward = {
+			add_ideas = deterrence
+		}
+	}
+	
+		focus = {
+		id = blackwind_investments 
+		icon = GFX_focus_generic_self_management
+		prerequisite = { focus = barms_industry2 }
+		x = 0
+		y = 2
+		relative_position_id = barms_industry2
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 50
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+
+		completion_reward = {
+			add_ideas = idea_local_self_management
+		}
+	}
+	
+		focus = {
+		id = blackwind_science2
+		icon = GFX_focus_research
+		prerequisite = { focus = blackwind_investments  }
+		x = 0
+		y = 1
+		relative_position_id = blackwind_investments 
+		cost = 10
+
+		search_filters = { FOCUS_FILTER_RESEARCH } 
+		
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+	
+		focus = {
+		id = BWC_expand_oil_industry
+		icon = GFX_goal_generic_oil_refinery
+		prerequisite = { focus = blackwind_investments }
+		x = -2
+		y = 1
+		relative_position_id = blackwind_investments
+
+		cost = 10
+
+		ai_will_do = {
+
+		}
+
+		available = {
+			93 = {
+				OR = {
+					is_fully_controlled_by = ROOT
+					controller = {
+						is_subject_of = ROOT
+						has_full_control_of_state = PREV
+					}
+				}
+			}
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+
+		completion_reward = {
+			if = {
+				limit = {
+					93 = {
+						OR = {
+							is_fully_controlled_by = ROOT
+							controller = {
+								is_subject_of = ROOT
+								has_full_control_of_state = PREV
+							}
+						}
+					}
+				}
+				93 = {
+					add_resource = {
+						type = oil
+						amount = 8
+					}
+				}
+			}
+		}
+	}
+	
+  }
+  
+	
+
+

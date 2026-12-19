@@ -1,0 +1,25 @@
+state={
+	id=67
+	name="STATE_67"
+	
+		state_category = rural
+
+		history={
+		owner = TST
+		victory_points = { 2242 0 }
+		buildings = {
+			infrastructure = 1
+			industrial_complex = 1
+			2242 = {
+				naval_base = 1
+			}
+		}
+		add_core_of = TST
+	}
+	
+	provinces={
+		2242 
+	}
+	manpower=100000
+	buildings_max_level_factor=1.000
+}

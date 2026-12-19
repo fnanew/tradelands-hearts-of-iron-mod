@@ -1,0 +1,11 @@
+
+state={
+	id=211
+	name="STATE_211"
+	provinces={
+		475 2236 3343 3623 3807 7026 7231 7479 7733 12583 12621 12722 12723 12745 12785 12827 
+	}
+	manpower=0
+	buildings_max_level_factor=1.000
+	local_supplies=0.000
+}

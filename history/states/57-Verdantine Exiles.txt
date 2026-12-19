@@ -1,0 +1,38 @@
+state={
+	id=57
+	name="STATE_57"
+	
+	manpower = 74820
+	
+	        resources = {
+               oil = 16.000
+			   steel = 7.000
+            }
+	
+	state_category = city
+
+	history={
+		owner = UNV
+		victory_points = { 3616 10 }
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 1
+			arms_factory = 1
+			dockyard = 1
+			3616 = {
+				naval_base = 1
+			}
+		}
+		add_core_of = UNV 
+	}
+
+	provinces={
+		3616 
+	}
+
+	local_supplies=0.0 
+	buildings_max_level_factor=5.000
+}
+	
+	
+

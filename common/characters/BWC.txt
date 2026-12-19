@@ -1,0 +1,94 @@
+characters={
+	BWC_Efficent={
+		name=BWC_CHARACTER_EFFICENT
+		portraits={
+			civilian={
+				large="GFX_portrait_bwc_eff_large"
+
+			}
+		}
+		country_leader={
+			ideology= democratic_pirates
+			traits = { empire_builder }
+			expire="1965.1.1.1"
+		}
+		
+			field_marshal={
+			traits={ fast_planner infantry_leader }
+			skill=2
+			attack_skill=3
+			defense_skill=2
+			planning_skill=3
+			logistics_skill=3
+		}
+	}
+		BWC_DrCooky={
+		name=BWC_CHARACTER_COOK
+		portraits={
+			civilian={
+				large="GFX_portrait_cook_large"
+				small="GFX_portrait_cook_small"
+			}
+		}
+		
+		advisor={
+			slot = navy_chief
+			idea_token = dr_cooky
+			allowed = {
+				original_tag = BWC 
+			}
+			traits = {
+				navy_chief_maneuver_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		
+            navy_leader={
+			traits={ cuts_corners seawolf loading_drill_master }
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			maneuvering_skill=3
+			coordination_skill=3
+		}
+   }
+   
+   		BWC_Realjim={
+		name=BWC_CHARACTER_REAL
+		portraits={
+			civilian={
+				large="GFX_portrait_real_large"
+				small="GFX_portrait_real_small"
+			}
+		}
+		
+		advisor={
+			slot = army_chief
+			idea_token = realjim
+			allowed = {
+				original_tag = BWC 
+			}
+			traits = {
+				army_chief_reform_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		
+            corps_commander={
+			traits={ infantry_leader trickster brilliant_strategist }
+			skill=3
+			attack_skill=4
+			defense_skill=2
+			maneuvering_skill=3
+			coordination_skill=3
+		}
+   }
+   
+   
+}

@@ -1,0 +1,16 @@
+spriteTypes = {
+
+	# leaders we need to override in DLC go in this file
+
+	spriteType = {
+		name = "GFX_report_event_nassau_rebellion"
+		texturefile = "gfx/event_pictures/report_event_nassau_rebellion.dds"
+	}
+	
+	spriteType = {
+		name = "GFX_news_event_nassau_rebellion"
+		texturefile = "gfx/event_pictures/report_event_war_generic_1.dds"
+	}
+	
+
+}

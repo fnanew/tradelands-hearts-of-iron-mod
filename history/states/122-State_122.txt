@@ -1,0 +1,11 @@
+
+state={
+	id=122
+	name="STATE_122"
+	provinces={
+		1306 1475 5637 7222 7241 11115 11136 
+	}
+	manpower=0
+	buildings_max_level_factor=1.000
+	local_supplies=0.000
+}

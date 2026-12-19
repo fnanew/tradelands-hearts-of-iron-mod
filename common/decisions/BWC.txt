@@ -1,0 +1,181 @@
+BWC_integrate_the_pirates = {
+	
+	BWC_integrate_the_army = {
+		icon = generic_prepare_civil_war
+		available = {
+			FROM = { compare_autonomy_state < autonomy_colony }
+			#NOT = {
+			#	has_country_flag = BWC_integrate_the_army
+			#}
+		}
+
+		visible = {
+			FROM = { is_subject_of = ROOT }
+			NOT = {
+				has_country_flag = BWC_integrate_the_army
+			}
+		}
+		cancel_if_not_visible = yes
+
+		cost = 150
+
+		target_root_trigger = {
+			has_completed_focus = BWC_subjugate_blackwind_cove
+		}
+		target_array = subjects
+
+
+		target_trigger = {
+			FROM = {
+				is_subject_of = ROOT
+				OR = {
+					tag = UNV
+				}
+			}
+		}
+
+		days_remove = 90
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				OR = {
+					has_idea = BWC_warlord_integration_3
+					has_idea = BWC_warlord_integration_4
+					has_idea = BWC_warlord_integration_5
+				}
+				factor = 0
+				#TODO_WTT_CODE need a trigger for daily increase of PP to see if it's okay to reduce	
+			}
+		}
+
+		remove_effect = {
+			FROM = { set_country_flag = BWC_integrate_the_army }
+
+			BWC_warlord_integration_up = yes
+			if = {
+				limit = { FROM = { tag = UNV } }
+				if = {
+					limit = {
+						FROM = {
+							not = {
+								has_completed_focus = blackwind_infrastructure2
+							}
+						}
+					}
+				}
+				FROM = {
+					every_unit_leader = {
+						set_nationality = ROOT
+					}
+				}
+			}
+		}
+	}	
+
+	BWC_integrate_the_administration = {
+		icon = generic_political_discourse
+		available = {
+			FROM = { 
+				compare_autonomy_state < autonomy_colony 
+			}
+		}
+
+		visible = {
+			FROM = { 
+				is_subject_of = ROOT 
+				has_country_flag = BWC_integrate_the_army
+				NOT = { has_country_flag = BWC_integrate_the_administration}
+			}
+		}
+		cancel_if_not_visible = yes
+
+		cost = 150
+
+		target_array = subjects
+
+		target_trigger = {
+			FROM = {
+				has_country_flag = BWC_integrate_the_army
+				is_subject_of = ROOT
+				OR = {
+					tag = UNV
+				}
+			}
+		}
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				OR = {
+					has_idea = BWC_warlord_integration_3
+					has_idea = BWC_warlord_integration_4
+					has_idea = BWC_warlord_integration_5
+				}
+				factor = 0
+				#TODO_WTT_CODE need a trigger for daily increase of PP to see if it's okay to reduce
+			}
+		}
+
+		days_remove = 90
+		remove_effect = {
+			FROM = {
+				set_country_flag = BWC_integrate_the_administration
+			}
+
+			FROM = {
+				every_state = {
+					limit = { is_core_of = FROM }
+					FROM = { remove_state_core = PREV }
+				}
+			}
+		}
+	}
+
+	BWC_full_integration = {
+		icon = oppression
+		available = {
+			FROM = {
+				FROM = { compare_autonomy_state < autonomy_colony }
+			}
+		}
+
+		visible = {
+			FROM = { is_subject_of = ROOT }
+		}
+		cancel_if_not_visible = yes
+
+		cost = 150
+
+		target_array = subjects
+
+		target_trigger = {
+			FROM = {
+				has_country_flag = BWC_integrate_the_administration
+				is_subject_of = ROOT
+				OR = {
+					tag = UNV
+				}
+			}
+		}
+		days_remove = 90
+
+		remove_effect = {
+			BWC_warlord_integration_down = yes
+			if = {
+				limit = {
+					FROM = {
+						OR = {
+							tag = UNV
+						}
+					}
+				}
+			}
+			annex_country = { target = FROM transfer_troops = yes }
+		}
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 10			
+		}
+	}
+}

@@ -1,0 +1,15 @@
+characters={
+	ROF_Epicmon={
+		name=ROF_epicmon
+		portraits={
+			civilian={
+				large=GFX_portrait_ROF_epicmon_large
+			}
+		}
+		country_leader={
+			ideology=conservatism
+			traits={ champion_of_peace_2 }
+			expire="1967.1.1.1"
+		}
+	}
+}

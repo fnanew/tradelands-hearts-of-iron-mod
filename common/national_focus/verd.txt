@@ -1,0 +1,1165 @@
+﻿focus_tree = {
+	id = union_of_new_verd_focus
+	
+	country = {
+		factor = 0
+		
+		modifier = {
+			add = 10
+			tag = UNV
+		}
+
+	}
+	
+	default = no
+	
+	continuous_focus_position = { x = 50 y = 1000 }
+
+	focus = {
+		id = the_sparrowmada
+		icon = GFX_goal_generic_neutrality_focus
+		x = 35
+		y = 0
+		#prerequisite = { focus = AST_workers_paradise }
+
+
+            available = {
+			NOT = { is_in_faction_with = NVB }
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 5
+        #relative_position_id = AST_empower_the_workers
+		
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				JAP = { has_government = communism }
+				factor = 0
+			}
+		}
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_political_power = 100
+			
+		}
+	}
+	
+		focus = {
+		id = verd_nation
+		icon = GFX_goal_generic_demand_territory
+		x = 0
+		y = 1
+		prerequisite = { focus = the_sparrowmada }
+
+
+            available = {
+			NOT = { is_in_faction_with = NVB }
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 10
+        relative_position_id = the_sparrowmada
+		
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				NVB = { has_government = communism }
+				factor = 0
+			}
+		}
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_political_power = 100
+			
+		}
+	}
+	
+	focus = {
+		id = smoklens_way
+		icon = GFX_goal_generic_political_pressure
+		x = 3
+		y = 1
+		relative_position_id = verd_nation
+
+
+            available = {
+			
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 10
+        prerequisite = { focus = verd_nation }
+		mutually_exclusive = { focus = verd_reforms }
+		mutually_exclusive = { focus = verd_revolution }
+		
+		ai_will_do = {
+			factor = 25
+		}
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_popularity = {
+					ideology = piracy
+					popularity = 0.2
+	       }
+	}
+}
+
+		focus = {
+		id = verd_revolution
+		icon = GFX_goal_support_communism
+		x = -1
+		y = 1
+		relative_position_id = verd_nation
+
+
+            available = {
+			
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 10
+        prerequisite = { focus = verd_nation }
+		mutually_exclusive = { focus = verd_reforms }
+		mutually_exclusive = { focus = smoklens_way }
+		
+		ai_will_do = {
+		    factor = 25
+		}
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_popularity = {
+					ideology = communism
+					popularity = 0.1
+				}
+	}
+ }    
+
+        focus = {
+		id = oqrarks_suggestion
+		icon = GFX_goal_generic_forceful_treaty
+		x = 0
+		y = 1
+		relative_position_id = verd_revolution
+
+
+            available = {
+			
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 10
+        prerequisite = { focus = verd_revolution }
+		#mutually_exclusive = { focus = smoklens_way }
+		
+		ai_will_do = {
+		}
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+				add_timed_idea = {
+				idea = internationalism
+				days = 720
+			}
+			add_popularity = {
+					ideology = communism
+					popularity = 0.2
+				}
+	    }
+    }
+	
+	 focus = {
+		id = smoklen_step_down
+		icon = GFX_goal_generic_forceful_treaty
+		x = 0
+		y = 1
+		relative_position_id = oqrarks_suggestion
+
+
+            available = {
+			
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 10
+        prerequisite = { focus = oqrarks_suggestion }
+		#mutually_exclusive = { focus = smoklens_way }
+		
+		ai_will_do = {
+		}
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			set_political_party	= { ideology = communism }
+			add_popularity = {
+					ideology = communism
+					popularity = 0.2
+				}
+			set_politics = { ruling_party = communism }
+	        }
+    }
+	
+	focus = {
+		id = verd_reforms
+		icon = GFX_goal_support_fascism
+		x = -3
+		y = 1
+		relative_position_id = verd_nation
+
+
+            available = {
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 10
+        prerequisite = { focus = verd_nation }
+		mutually_exclusive = { focus = smoklens_way }
+		mutually_exclusive = { focus = verd_revolution }
+		
+		ai_will_do = {
+			factor = 50
+		}
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+				add_popularity = {
+					ideology = fascism
+					popularity = 0.1
+				}
+		
+	}
+}
+
+	focus = {
+		id = lars_suggestion
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 0
+		y = 1
+		relative_position_id = verd_reforms
+
+
+            available = {
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 10
+        prerequisite = { focus = verd_reforms }
+		
+		ai_will_do = {
+
+		}
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_political_power = 100
+			add_ideas = military_youth_focus
+				add_popularity = {
+					ideology = fascism
+					popularity = 0.2
+				}
+		
+	}
+}
+
+	focus = {
+		id = a_crusade
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 0
+		y = 1
+		relative_position_id = lars_suggestion
+
+
+            available = {
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 10
+        prerequisite = { focus = lars_suggestion }
+		
+		ai_will_do = {
+
+		}
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_timed_idea = {
+				idea = nationalism
+				days = 720
+			}
+			set_politics = { ruling_party = fascism }
+				add_popularity = {
+					ideology = fascism
+					popularity = 0.2
+				}
+		
+	}
+}
+
+	focus = {
+		id = lars_bars
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 0
+		y = 1
+		relative_position_id = smoklens_way
+
+
+            available = {
+			
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 10
+        prerequisite = { focus = smoklens_way }
+		
+		
+		ai_will_do = {
+		}
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_popularity = {
+					ideology = piracy
+					popularity = 0.2
+	       }
+        }
+    }	
+
+	focus = {
+		id = claim_fort_gallant
+		icon = GFX_goal_generic_propaganda
+		x = 1
+		y = 1
+		prerequisite = { focus = a_crusade focus = smoklen_step_down }
+		relative_position_id = a_crusade
+
+
+            available = {
+			
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 10
+		
+		
+		ai_will_do = {
+		}
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_state_claim	= 44
+			add_state_claim	= 45
+        }
+    }
+	 
+	 focus = {
+		id = take_back_our_home
+		icon = GFX_goal_generic_military_sphere
+		x = 0
+		y = 1
+		prerequisite = { focus = claim_fort_gallant }
+		relative_position_id = claim_fort_gallant
+
+
+		available = {
+			44 = {
+				OWNER = {
+					controls_state = PREV
+				}
+			}
+			is_subject = no
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 10
+		
+		
+		ai_will_do = {
+		}
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+		random_country = {
+			       limit = {
+					owns_state = 44
+				}
+				UNV = {
+					create_wargoal = {
+						type = take_state_focus
+						target = PREV
+						expire = 0
+						generator = { 44 45 }
+					}
+		        }
+			}
+        }
+    }
+
+
+		##### ECONOMIC ######
+		focus = {
+		id = you_building
+		icon = GFX_goal_generic_production
+		x = 15
+		y = 0
+		#prerequisite = { focus = AST_workers_paradise }
+
+
+            available = {
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 5
+        #relative_position_id = AST_empower_the_workers
+		
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				NVB = { has_government = communism }
+				factor = 0
+			}
+		}
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+				add_tech_bonus = {
+				name = industrial_bonus
+				bonus = 1.0
+				uses = 1
+				category = industry
+			}
+			
+		}
+	}
+	
+		focus = {
+		id = varms_industry
+		icon = GFX_goal_generic_construct_mil_factory
+		x = -1
+		y = 1
+		prerequisite = { focus = you_building }
+		mutually_exclusive = { focus = vciv_building }
+
+
+            available = {
+			
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 10
+        relative_position_id = you_building
+		
+		ai_will_do = {
+			
+			}
+		
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = arms_factory
+										size > 0
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	focus = {
+		id = vciv_building
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 1
+		y = 1
+		prerequisite = { focus = you_building }
+		mutually_exclusive = { focus = varms_industry }
+
+
+            available = {
+			
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 10
+        relative_position_id = you_building
+		
+		ai_will_do = {
+			
+			}
+		
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = industrial_complex
+										size > 1
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	focus = {
+		id = infrastructure_building
+		icon = GFX_goal_generic_construct_infrastructure
+		x = -1
+		y = 1
+		prerequisite = { focus = vciv_building focus = varms_industry }
+
+
+            available = {
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 10
+        relative_position_id = vciv_building
+		
+		ai_will_do = {
+
+		}
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = infrastructure
+						size > 1
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = infrastructure
+										size > 1
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+		focus = {
+		id = vciv_building2
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 1
+		y = 1
+		prerequisite = { focus = infrastructure_building }
+		mutually_exclusive = { focus = varms_industry2 }
+
+
+            available = {
+			
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 10
+        relative_position_id = infrastructure_building
+		
+		ai_will_do = {
+			
+			}
+		
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = industrial_complex
+										size > 1
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+		focus = {
+		id = varms_industry2
+		icon = GFX_goal_generic_construct_mil_factory
+		x = -1
+		y = 1
+		prerequisite = { focus = infrastructure_building }
+		mutually_exclusive = { focus = vciv_building2 }
+
+
+            available = {
+			
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 10
+        relative_position_id = infrastructure_building
+		
+		ai_will_do = {
+			
+			}
+		
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = arms_factory
+										size > 0
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+		focus = {
+		id = infrastructure_building2
+		icon = GFX_goal_generic_construct_infrastructure
+		x = -1
+		y = 1
+		prerequisite = { focus = vciv_building2 focus = varms_industry2 }
+
+
+            available = {
+		}
+		    bypass = {
+ 
+		}
+		
+		cost = 10
+        relative_position_id = vciv_building2
+		
+		ai_will_do = {
+		
+		}
+		
+		
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = infrastructure
+						size > 1
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = infrastructure
+										size > 1
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+		focus = {
+		id = verd_science
+		icon = GFX_focus_research
+		prerequisite = { focus = vciv_building2 }
+		x = 0
+		y = 2
+		relative_position_id = vciv_building2
+		cost = 10
+
+		search_filters = { FOCUS_FILTER_RESEARCH } 
+		
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+	
+		focus = {
+		id = verd_rare_minerals_mining
+		icon = GFX_goal_generic_construction2
+		prerequisite = { focus = verd_science }
+		x = 2
+		y = 1
+		relative_position_id = verd_science
+
+		cost = 10
+
+		ai_will_do = {
+
+		}
+
+		available = {
+			any_controlled_state = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+			}
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+
+		completion_reward = {
+			if = {
+				limit = {
+					57 = {
+						OR = {
+							is_fully_controlled_by = ROOT
+							controller = {
+								is_subject_of = ROOT
+								has_full_control_of_state = PREV
+							}
+							controller = {
+								tag = MNT
+								is_in_faction_with = ROOT
+								has_full_control_of_state = PREV
+							}
+						}
+					}
+				}
+				57 = {
+					add_resource = {
+						type = tungsten
+						amount = 8
+					}
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					prioritize = { 57 57 }
+					add_resource = {
+						type = tungsten
+						amount = 8
+					}
+				}
+			}
+			if = {
+				limit = {
+					57 = {
+						OR = {
+							is_fully_controlled_by = ROOT
+							controller = {
+								is_subject_of = ROOT
+								has_full_control_of_state = PREV
+							}
+							controller = {
+								tag = BWC
+								is_in_faction_with = ROOT
+								has_full_control_of_state = PREV
+							}
+						}
+					}
+				}
+				57 = {
+					add_resource = {
+						type = chromium
+						amount = 8
+					}
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					prioritize = { 57 57 }
+					add_resource = {
+						type = chromium
+						amount = 8
+					}
+				}
+			}
+		}
+	}
+	
+		focus = {
+		id = verd_management 
+		icon = GFX_goal_generic_demand_territory
+		prerequisite = { focus = verd_science }
+		x = 0
+		y = 1
+		relative_position_id = verd_science
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 50
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+
+		completion_reward = {
+			add_ideas = deterrence
+		}
+	}
+	
+		focus = {
+		id = verd_investments 
+		icon = GFX_focus_generic_self_management
+		prerequisite = { focus = varms_industry2 }
+		x = 0
+		y = 2
+		relative_position_id = varms_industry2
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 50
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+
+		completion_reward = {
+			add_ideas = idea_local_self_management
+		}
+	}
+	
+		focus = {
+		id = verd_science2
+		icon = GFX_focus_research
+		prerequisite = { focus = verd_investments  }
+		x = 0
+		y = 1
+		relative_position_id = verd_investments 
+		cost = 10
+
+		search_filters = { FOCUS_FILTER_RESEARCH } 
+		
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+	
+		focus = {
+		id = UNV_expand_oil_industry
+		icon = GFX_goal_generic_oil_refinery
+		prerequisite = { focus = verd_investments }
+		x = -2
+		y = 1
+		relative_position_id = verd_investments
+
+		cost = 10
+
+		ai_will_do = {
+
+		}
+
+		available = {
+			93 = {
+				OR = {
+					is_fully_controlled_by = ROOT
+					controller = {
+						is_subject_of = ROOT
+						has_full_control_of_state = PREV
+					}
+				}
+			}
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+
+		completion_reward = {
+			if = {
+				limit = {
+					57 = {
+						OR = {
+							is_fully_controlled_by = ROOT
+							controller = {
+								is_subject_of = ROOT
+								has_full_control_of_state = PREV
+							}
+						}
+					}
+				}
+				57 = {
+					add_resource = {
+						type = oil
+						amount = 8
+					}
+				}
+			}
+		}
+	}
+}
+	
+
+

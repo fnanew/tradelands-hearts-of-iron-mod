@@ -1,0 +1,35 @@
+state={
+	id=60
+	name="STATE_60"
+	
+	manpower = 143600
+	
+	        resources = {
+               oil = 85.000
+               chromium = 36.000
+            }
+	
+	state_category = town
+
+	history={
+		owner = BWC
+		victory_points = { 10664 10 }
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 1
+			10664 = {
+				naval_base = 2
+			}
+		}
+        add_core_of = BWC 
+	}
+
+	provinces={
+		2619 3127 5339 5975 7581 10634 10664 10732 
+	}
+
+	local_supplies=0.0 
+	buildings_max_level_factor=2.000
+}
+
+
