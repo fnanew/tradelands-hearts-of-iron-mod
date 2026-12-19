@@ -36,8 +36,8 @@ focus_tree = {
         #relative_position_id = BWC_industry
 		
 		ai_will_do = {
-			
-			}
+			factor = 40
+		}
 		
 		
 		
@@ -145,7 +145,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
-			add_ideas = idea_trade_reform
+			add_ideas = NVB_trade_reform
 		}
 	}
 	
@@ -167,7 +167,7 @@ focus_tree = {
         relative_position_id = trade_reform
 		
 		ai_will_do = {
-
+			factor = 40
 		}
 		
 		
@@ -227,8 +227,8 @@ focus_tree = {
         relative_position_id = infrastructure
 		
 		ai_will_do = {
-			
-			}
+			factor = 40
+		}
 		
 		
 		
@@ -291,8 +291,8 @@ focus_tree = {
         relative_position_id = infrastructure
 		
 		ai_will_do = {
-			
-			}
+			factor = 40
+		}
 		
 		
 		
@@ -412,7 +412,7 @@ focus_tree = {
 		cost = 10
 
 		ai_will_do = {
-
+			factor = 30
 		}
 
 		available = {
@@ -426,10 +426,14 @@ focus_tree = {
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { }
+		search_filters = { FOCUS_FILTER_MILITARY }
 
 		completion_reward = {
 			add_ideas = fortify
+			44 = {
+				add_building_construction = { type = bunker level = 3 province = 4866 instant_build = yes }
+				add_building_construction = { type = coastal_bunker level = 2 province = 4866 instant_build = yes }
+			}
 		}
 	}
 	
@@ -479,6 +483,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = expand_oil_production
 		cost = 10
+
+		ai_will_do = {
+			factor = 60
+		}
 
 		search_filters = { FOCUS_FILTER_RESEARCH } 
 		
@@ -602,6 +610,8 @@ focus_tree = {
 			factor = 25
 		}
 
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
 		available = {
 			controls_state = 55
 		}
@@ -617,6 +627,8 @@ focus_tree = {
 		completion_reward = {
 			55 = {
 				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
 			}
 			add_stability = 0.05
 		}
@@ -688,7 +700,7 @@ focus_tree = {
 	
 	focus = {
 		id = NVB_reaffirm_perth_claim
-		icon = GFX_goal_generic_construct_civilian
+		icon = GFX_goal_generic_more_territorial_claims
 		prerequisite = { focus = NVB_Hallengard_Prisoners }
 		x = -1
 		y = 1
@@ -713,10 +725,11 @@ focus_tree = {
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_MANPOWER }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		completion_reward = {
 			add_political_power = 100
+			add_state_claim = 62
 			add_opinion_modifier = { target = WCT modifier = NVB_perth_claimnant } 
 			WCT = { add_opinion_modifier = { target = NVB modifier = NVB_perth_claimnant } }
 		}
@@ -752,7 +765,7 @@ focus_tree = {
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_MANPOWER }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		completion_reward = {
 				random_country = {
@@ -793,6 +806,7 @@ focus_tree = {
 		
 		
 		ai_will_do = {
+			factor = 30
 		}
 		
 		
@@ -802,7 +816,8 @@ focus_tree = {
 		available_if_capitulated = no
 
 		completion_reward = {
-			add_state_claim	= 94
+			add_state_claim = 94
+			army_experience = 10
         }
     }
 	
@@ -836,7 +851,7 @@ focus_tree = {
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_MANPOWER }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		completion_reward = {
 				random_country = {
@@ -885,6 +900,8 @@ focus_tree = {
 
 		completion_reward = {
 			add_political_power = 120
+			add_stability = 0.05
+			add_ideas = NVB_democratic_expansion_idea
 		}
 	}
 	
@@ -936,7 +953,7 @@ focus_tree = {
 		cost = 10
 
 		ai_will_do = {
-			
+			factor = 60
 		}
 
 		available = {
@@ -978,7 +995,7 @@ focus_tree = {
 		}
 
 		available = {
-			NOT = { has_country_flag = britain_enforced_our_loyalty }
+			
 		}
 
 		bypass = {
@@ -1015,7 +1032,7 @@ focus_tree = {
 		relative_position_id = NVB_government_reforms
 		
 		ai_will_do = {
-
+			factor = 20
 		}
 		
 		
@@ -1054,7 +1071,7 @@ focus_tree = {
 		relative_position_id = NVB_balreskan_nationalism
 		
 		ai_will_do = {
-
+			factor = 20
 		}
 		
 		
@@ -1090,7 +1107,7 @@ focus_tree = {
 		relative_position_id = NVB_decrease_deomocratic_activity
 		
 		ai_will_do = {
-
+			factor = 20
 		}
 		
 		
@@ -1100,7 +1117,9 @@ focus_tree = {
 		available_if_capitulated = no
 
 		completion_reward = {
-		    set_politics = { ruling_party = fascism }
+		    set_politics = { ruling_party = fascism elections_allowed = no }
+			add_war_support = 0.15
+			add_stability = -0.10
 			
 	    }
     }
@@ -1136,6 +1155,7 @@ focus_tree = {
 		    set_politics = { ruling_party = communism }
 			set_rule = { can_create_factions = yes }
 			create_faction = NVB_GRAND_ISLES_LIBERATION_FRONT 
+			add_war_support = 0.10
 			add_popularity = {
 					ideology = communism
 					popularity = 0.3
@@ -1155,7 +1175,7 @@ focus_tree = {
 		cost = 10
 
 		ai_will_do = {
-			
+			factor = 30
 		}
 
 		available = {
@@ -1193,7 +1213,7 @@ focus_tree = {
 		cost = 10
 
 		ai_will_do = {
-			
+			factor = 20
 		}
 
 		available = {
@@ -1239,6 +1259,7 @@ focus_tree = {
 		mutually_exclusive = { focus = NVB_balreskan_nationalism }
 		
 		ai_will_do = {
+			factor = 15
 		}
 		
 		
@@ -1258,4 +1279,222 @@ focus_tree = {
 				}
 	    }
     }
+
+	focus = {
+		id = NVB_shield_of_the_isles
+		icon = GFX_goal_generic_defence
+		prerequisite = { focus = NVB_democratic_alliance }
+		x = -1
+		y = 2
+		relative_position_id = NVB_democratic_alliance
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		available = {
+			has_government = democratic
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			custom_effect_tooltip = NVB_shield_of_the_isles_tt
+			every_country = {
+				limit = {
+					OR = { tag = NAS tag = ROF }
+					NOT = { has_war_with = ROOT }
+					is_subject = no
+				}
+				ROOT = { give_guarantee = PREV }
+			}
+			add_war_support = 0.10
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = NVB_balreskan_hegemony
+		icon = GFX_goal_generic_territory_or_war
+		prerequisite = { focus = NVB_a_coup }
+		x = 0
+		y = 1
+		relative_position_id = NVB_a_coup
+		cost = 10
+		ai_will_do = {
+			factor = 30
+		}
+		available = {
+			has_government = fascism
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_ideas = NVB_balreskan_hegemony_idea
+			if = {
+				limit = { country_exists = UNV NOT = { has_war_with = UNV } }
+				create_wargoal = { type = annex_everything target = UNV }
+			}
+		}
+	}
+
+	focus = {
+		id = NVB_peoples_navy
+		icon = GFX_goal_generic_military_sphere
+		prerequisite = { focus = NVB_a_united_front }
+		x = 1
+		y = 2
+		relative_position_id = NVB_a_united_front
+		cost = 10
+		ai_will_do = {
+			factor = 30
+		}
+		available = {
+			has_government = communism
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVAL FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_ideas = NVB_peoples_militia
+			navy_experience = 20
+		}
+	}
+
+	#############################
+	# BALRESKAN ARMED FORCES
+	#############################
+
+	focus = {
+		id = NVB_army_of_the_republic
+		icon = GFX_goal_generic_position_armies
+		x = 6
+		y = 0
+		cost = 10
+		ai_will_do = {
+			factor = 60
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			army_experience = 20
+			navy_experience = 20
+		}
+	}
+
+	focus = {
+		id = NVB_officer_corps
+		icon = GFX_goal_generic_allies_build_infantry
+		prerequisite = { focus = NVB_army_of_the_republic }
+		x = -1
+		y = 1
+		relative_position_id = NVB_army_of_the_republic
+		cost = 10
+		ai_will_do = {
+			factor = 50
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = NVB_officer_corps_idea
+		}
+	}
+
+	focus = {
+		id = NVB_gallant_shipyards
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite = { focus = NVB_army_of_the_republic }
+		x = 1
+		y = 1
+		relative_position_id = NVB_army_of_the_republic
+		cost = 10
+		ai_will_do = {
+			factor = 50
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVAL FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			44 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+			navy_experience = 15
+		}
+	}
+
+	focus = {
+		id = NVB_balreskan_rifles
+		icon = GFX_goal_generic_small_arms
+		prerequisite = { focus = NVB_officer_corps }
+		x = 0
+		y = 1
+		relative_position_id = NVB_officer_corps
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = NVB_balreskan_rifles bonus = 1.0 uses = 1 category = infantry_weapons }
+			add_tech_bonus = { name = NVB_balreskan_rifles bonus = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = NVB_ketchup_fleet
+		icon = GFX_goal_generic_military_sphere
+		prerequisite = { focus = NVB_gallant_shipyards }
+		x = 0
+		y = 1
+		relative_position_id = NVB_gallant_shipyards
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVAL }
+		completion_reward = {
+			add_tech_bonus = { name = NVB_ketchup_fleet bonus = 1.0 uses = 2 category = naval_equipment }
+			create_convoys = 20
+		}
+	}
+
+	focus = {
+		id = NVB_arsenal_of_nova
+		icon = GFX_focus_generic_home_defense
+		prerequisite = { focus = NVB_balreskan_rifles }
+		prerequisite = { focus = NVB_ketchup_fleet }
+		x = 1
+		y = 1
+		relative_position_id = NVB_balreskan_rifles
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_war_support = 0.05
+			44 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
 }
