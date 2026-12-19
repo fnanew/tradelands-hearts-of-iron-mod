@@ -13,6 +13,7 @@ country_event = {
 	trigger = {
 		tag = WCT
 		NOT = { has_government = democratic }
+		NOT = { country_exists = NAS } # Nassau may already be free (Nassau Home Rule)
 		date > 1936.2.1 # Trigger at some point after Feb 1936
 	}
 			
