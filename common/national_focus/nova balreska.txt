@@ -1284,6 +1284,7 @@ focus_tree = {
 		id = NVB_shield_of_the_isles
 		icon = GFX_goal_generic_defence
 		prerequisite = { focus = NVB_democratic_alliance }
+		mutually_exclusive = { focus = NVB_eyes_on_freeport }
 		x = -1
 		y = 2
 		relative_position_id = NVB_democratic_alliance
@@ -1495,6 +1496,850 @@ focus_tree = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
+		}
+	}
+
+	#############################
+	# NOVA ECONOMIC PLAN (open to every path)
+	#############################
+
+	focus = {
+		id = NVB_nova_economic_plan
+		icon = GFX_goal_generic_construction
+		x = 0
+		y = 0
+		cost = 10
+		ai_will_do = {
+			factor = 70
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = NVB_economic_plan_idea
+			44 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = NVB_port_expansion
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite = { focus = NVB_nova_economic_plan }
+		x = -3
+		y = 1
+		relative_position_id = NVB_nova_economic_plan
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVAL }
+		completion_reward = {
+			44 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = naval_base level = 1 province = 6588 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = NVB_state_workshops
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = NVB_nova_economic_plan }
+		x = 0
+		y = 1
+		relative_position_id = NVB_nova_economic_plan
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			44 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = NVB_road_network
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = NVB_nova_economic_plan }
+		x = 3
+		y = 1
+		relative_position_id = NVB_nova_economic_plan
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			every_owned_state = {
+				limit = { is_core_of = NVB }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = NVB_merchant_fleet
+		icon = GFX_goal_generic_consumer_goods
+		prerequisite = { focus = NVB_port_expansion }
+		x = -1
+		y = 1
+		relative_position_id = NVB_port_expansion
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = NVB_merchant_fleet_idea
+			create_convoys = 20
+		}
+	}
+
+	focus = {
+		id = NVB_nova_dry_docks
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite = { focus = NVB_port_expansion }
+		x = 1
+		y = 1
+		relative_position_id = NVB_port_expansion
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVAL }
+		completion_reward = {
+			44 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = NVB_civilian_boom
+		icon = GFX_goal_generic_construct_civilian
+		prerequisite = { focus = NVB_state_workshops }
+		mutually_exclusive = { focus = NVB_military_boom }
+		x = -1
+		y = 1
+		relative_position_id = NVB_state_workshops
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = NVB_civilian_boom_idea
+			44 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = NVB_military_boom
+		icon = GFX_goal_generic_construct_mil_factory
+		prerequisite = { focus = NVB_state_workshops }
+		mutually_exclusive = { focus = NVB_civilian_boom }
+		x = 1
+		y = 1
+		relative_position_id = NVB_state_workshops
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = NVB_military_boom_idea
+			44 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = NVB_mining_survey
+		icon = GFX_goal_generic_construction2
+		prerequisite = { focus = NVB_road_network }
+		x = 0
+		y = 1
+		relative_position_id = NVB_road_network
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			44 = {
+				add_resource = { type = steel amount = 8 }
+				add_resource = { type = aluminium amount = 6 }
+			}
+		}
+	}
+
+	focus = {
+		id = NVB_trade_company
+		icon = GFX_goal_generic_improve_relations
+		prerequisite = { focus = NVB_merchant_fleet }
+		x = 0
+		y = 1
+		relative_position_id = NVB_merchant_fleet
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			swap_ideas = { remove_idea = NVB_merchant_fleet_idea add_idea = NVB_trade_company_idea }
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = NVB_grand_shipyard
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite = { focus = NVB_nova_dry_docks }
+		x = 0
+		y = 1
+		relative_position_id = NVB_nova_dry_docks
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVAL }
+		completion_reward = {
+			44 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+			navy_experience = 15
+		}
+	}
+
+	focus = {
+		id = NVB_expand_industry
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = NVB_civilian_boom focus = NVB_military_boom }
+		x = 1
+		y = 1
+		relative_position_id = NVB_civilian_boom
+		cost = 10
+		ai_will_do = {
+			factor = 60
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			if = {
+				limit = { has_completed_focus = NVB_civilian_boom }
+				44 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				44 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = NVB_oil_development
+		icon = GFX_goal_generic_oil_refinery
+		prerequisite = { focus = NVB_mining_survey }
+		x = 0
+		y = 1
+		relative_position_id = NVB_mining_survey
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			44 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+			}
+			add_tech_bonus = { name = NVB_oil_development bonus = 0.5 uses = 1 category = synth_resources }
+		}
+	}
+
+	focus = {
+		id = NVB_harbor_commerce
+		icon = GFX_goal_generic_consumer_goods
+		prerequisite = { focus = NVB_trade_company }
+		prerequisite = { focus = NVB_grand_shipyard }
+		x = 1
+		y = 1
+		relative_position_id = NVB_trade_company
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.05
+			44 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = NVB_nova_university
+		icon = GFX_focus_research
+		prerequisite = { focus = NVB_expand_industry }
+		x = 0
+		y = 1
+		relative_position_id = NVB_expand_industry
+		cost = 10
+		ai_will_do = {
+			factor = 70
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = NVB_steel_complex
+		icon = GFX_goal_generic_construct_civilian
+		prerequisite = { focus = NVB_oil_development }
+		x = 0
+		y = 1
+		relative_position_id = NVB_oil_development
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			44 = { add_resource = { type = steel amount = 8 } }
+			44 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = NVB_economic_miracle
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = NVB_nova_university }
+		prerequisite = { focus = NVB_steel_complex }
+		prerequisite = { focus = NVB_harbor_commerce }
+		x = 0
+		y = 1
+		relative_position_id = NVB_nova_university
+		cost = 12
+		ai_will_do = {
+			factor = 70
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			swap_ideas = { remove_idea = NVB_economic_plan_idea add_idea = NVB_economic_miracle_idea }
+			44 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = NVB_industrial_academy
+		icon = GFX_focus_research
+		prerequisite = { focus = NVB_economic_miracle }
+		x = 0
+		y = 1
+		relative_position_id = NVB_economic_miracle
+		cost = 14
+		ai_will_do = {
+			factor = 60
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = NVB_industrial_academy bonus = 1.0 uses = 2 category = industry }
+			add_tech_bonus = { name = NVB_industrial_academy bonus = 0.5 uses = 1 category = electronics }
+			add_stability = 0.05
+		}
+	}
+
+	#############################
+	# WAR ON WHITECREST: TAKE PERTH, THEN FREEPORT
+	#############################
+
+	focus = {
+		id = NVB_prepare_for_war
+		icon = GFX_goal_generic_position_armies
+		x = 38
+		y = 0
+		cost = 10
+		ai_will_do = {
+			factor = 50
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_war_support = 0.10
+			army_experience = 15
+			add_ideas = NVB_war_footing_idea
+		}
+	}
+
+	focus = {
+		id = NVB_perth_casus_belli
+		icon = GFX_goal_generic_more_territorial_claims
+		prerequisite = { focus = NVB_prepare_for_war }
+		x = -2
+		y = 1
+		relative_position_id = NVB_prepare_for_war
+		cost = 10
+		ai_will_do = {
+			factor = 50
+		}
+		available = {
+			country_exists = WCT
+		}
+		bypass = {
+			has_war_with = WCT
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			add_state_claim = 62
+			add_opinion_modifier = { target = WCT modifier = NVB_perth_claimnant }
+			WCT = { add_opinion_modifier = { target = NVB modifier = NVB_perth_claimnant } }
+		}
+	}
+
+	focus = {
+		id = NVB_wartime_production
+		icon = GFX_goal_generic_construct_mil_factory
+		prerequisite = { focus = NVB_prepare_for_war }
+		x = 2
+		y = 1
+		relative_position_id = NVB_prepare_for_war
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			44 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = NVB }
+		}
+	}
+
+	focus = {
+		id = NVB_naval_blockade
+		icon = GFX_goal_generic_military_sphere
+		prerequisite = { focus = NVB_perth_casus_belli }
+		x = -1
+		y = 1
+		relative_position_id = NVB_perth_casus_belli
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVAL FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			navy_experience = 20
+			add_timed_idea = { idea = NVB_naval_blockade_idea days = 365 }
+		}
+	}
+
+	focus = {
+		id = NVB_army_for_perth
+		icon = GFX_goal_generic_allies_build_infantry
+		prerequisite = { focus = NVB_perth_casus_belli }
+		prerequisite = { focus = NVB_wartime_production }
+		x = -2
+		y = 1
+		relative_position_id = NVB_wartime_production
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 20
+			add_manpower = 15000
+		}
+	}
+
+	focus = {
+		id = NVB_declare_war_on_whitecrest
+		icon = GFX_goal_generic_territory_or_war
+		prerequisite = { focus = NVB_naval_blockade }
+		prerequisite = { focus = NVB_army_for_perth }
+		x = -1
+		y = 1
+		relative_position_id = NVB_army_for_perth
+		will_lead_to_war_with = WCT
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		available = {
+			country_exists = WCT
+			NOT = { has_war_with = WCT }
+		}
+		bypass = {
+			has_war_with = WCT
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			create_wargoal = {
+				type = take_state_focus
+				target = WCT
+				expire = 0
+				generator = { 62 }
+			}
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = NVB_battle_for_perth
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		prerequisite = { focus = NVB_declare_war_on_whitecrest }
+		x = 0
+		y = 1
+		relative_position_id = NVB_declare_war_on_whitecrest
+		cost = 10
+		ai_will_do = {
+			factor = 60
+		}
+		available = {
+			has_war_with = WCT
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 25
+			add_timed_idea = { idea = NVB_battle_for_perth_idea days = 180 }
+		}
+	}
+
+	focus = {
+		id = NVB_take_perth
+		icon = GFX_goal_generic_demand_territory
+		prerequisite = { focus = NVB_battle_for_perth }
+		x = 0
+		y = 1
+		relative_position_id = NVB_battle_for_perth
+		cost = 10
+		ai_will_do = {
+			factor = 70
+		}
+		available = {
+			controls_state = 62
+		}
+		bypass = {
+			owns_state = 62
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			if = {
+				limit = { 62 = { is_controlled_by = ROOT } }
+				62 = {
+					transfer_state_to = ROOT
+					add_core_of = ROOT
+				}
+			}
+			add_state_core = 62
+			add_ideas = NVB_perth_integrated_idea
+			add_stability = 0.05
+			add_war_support = 0.05
+		}
+	}
+
+	# Freeport follow-up (cannot be taken together with Shield of the Isles)
+	focus = {
+		id = NVB_eyes_on_freeport
+		icon = GFX_goal_generic_dangerous_deal
+		prerequisite = { focus = NVB_take_perth }
+		mutually_exclusive = { focus = NVB_shield_of_the_isles }
+		x = 0
+		y = 1
+		relative_position_id = NVB_take_perth
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		available = {
+			country_exists = ROF
+		}
+		bypass = {
+			NOT = { country_exists = ROF }
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			add_political_power = 50
+			army_experience = 10
+			navy_experience = 10
+		}
+	}
+
+	focus = {
+		id = NVB_freeport_demands
+		icon = GFX_goal_generic_forceful_treaty
+		prerequisite = { focus = NVB_eyes_on_freeport }
+		x = -2
+		y = 1
+		relative_position_id = NVB_eyes_on_freeport
+		cost = 10
+		ai_will_do = {
+			factor = 50
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			add_state_claim = 86
+			add_state_claim = 80
+			add_state_claim = 68
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = NVB_freeport_invasion_plans
+		icon = GFX_goal_generic_position_armies
+		prerequisite = { focus = NVB_eyes_on_freeport }
+		x = 2
+		y = 1
+		relative_position_id = NVB_eyes_on_freeport
+		cost = 10
+		ai_will_do = {
+			factor = 50
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 15
+			navy_experience = 15
+			add_manpower = 10000
+		}
+	}
+
+	focus = {
+		id = NVB_invade_freeport
+		icon = GFX_goal_generic_territory_or_war
+		prerequisite = { focus = NVB_freeport_demands }
+		prerequisite = { focus = NVB_freeport_invasion_plans }
+		x = 0
+		y = 2
+		relative_position_id = NVB_eyes_on_freeport
+		will_lead_to_war_with = ROF
+		cost = 10
+		ai_will_do = {
+			factor = 40
+		}
+		available = {
+			country_exists = ROF
+			NOT = { has_war_with = ROF }
+		}
+		bypass = {
+			has_war_with = ROF
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			create_wargoal = {
+				type = annex_everything
+				target = ROF
+			}
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = NVB_take_freeport
+		icon = GFX_goal_generic_demand_territory
+		prerequisite = { focus = NVB_invade_freeport }
+		x = 0
+		y = 1
+		relative_position_id = NVB_invade_freeport
+		cost = 10
+		ai_will_do = {
+			factor = 60
+		}
+		available = {
+			controls_state = 86
+		}
+		bypass = {
+			owns_state = 86
+			owns_state = 80
+			owns_state = 68
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			if = {
+				limit = { 86 = { is_controlled_by = ROOT } }
+				86 = {
+					transfer_state_to = ROOT
+					add_core_of = ROOT
+				}
+			}
+			if = {
+				limit = { 80 = { is_controlled_by = ROOT } }
+				80 = {
+					transfer_state_to = ROOT
+					add_core_of = ROOT
+				}
+			}
+			if = {
+				limit = { 68 = { is_controlled_by = ROOT } }
+				68 = {
+					transfer_state_to = ROOT
+					add_core_of = ROOT
+				}
+			}
+			add_ideas = NVB_freeport_prize_idea
+			add_stability = 0.05
+		}
+	}
+
+	#############################
+	# AID TO NASSAU
+	#############################
+
+	focus = {
+		id = NVB_aid_nassau_revolt
+		icon = GFX_goal_support_democracy
+		x = 44
+		y = 0
+		cost = 10
+		ai_will_do = {
+			factor = 60
+		}
+		available = {
+			country_exists = NAS
+			NOT = { has_war_with = NAS }
+		}
+		bypass = {
+			NOT = { country_exists = NAS }
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = NVB_aid_nassau_revolt_tt
+			give_guarantee = NAS
+			give_military_access = NAS
+			NAS = {
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 2500 producer = NVB }
+				add_manpower = 10000
+				add_opinion_modifier = { target = NVB modifier = medium_increase }
+			}
+			add_opinion_modifier = { target = NAS modifier = medium_increase }
+			if = {
+				limit = { WCT = { has_war_with = NAS } NOT = { has_war_with = WCT } }
+				create_wargoal = {
+					type = take_state_focus
+					target = WCT
+					expire = 0
+					generator = { 62 }
+				}
+			}
+			army_experience = 10
 		}
 	}
 }
