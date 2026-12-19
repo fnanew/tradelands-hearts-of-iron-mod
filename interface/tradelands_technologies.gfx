@@ -11,4 +11,8 @@ spriteTypes = {
 		name = "GFX_support_weapons_medium"
 		texturefile = "gfx/interface/technologies/hand_crossbow.dds"
 	}
+	SpriteType = {
+		name = "GFX_early_destroyer_medium"
+		texturefile = "gfx/interface/technologies/pheasant.dds"
+	}
 }

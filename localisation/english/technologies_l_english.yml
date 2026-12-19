@@ -6,3 +6,5 @@
  infantry_equipment_1:0 "Heavy Crossbow"
  support_weapons:0 "Hand Crossbow"
  support_weapons_desc:0 "The Hand Crossbow is a smaller, crate-exclusive version of the Crossbow that can be equipped on hip slots. This allows for more diverse loadouts while still featuring the crossbow's ability to use cheap ammunition. These advantages come at a cost; the worst range and projectile velocity of any ranged weapon in the game."
+ early_destroyer:0 "Pheasant"
+ early_destroyer_desc:0 "The Pheasant is a small, nimble trade ship that combines a high speed, good crosswind ability, good cargo capacity and decent armament rolled into one cheap package. Popular for piracy and trade alike because of these traits, the Pheasant is a ship that appeals to players of all levels and experience."
