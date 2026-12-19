@@ -1,0 +1,346 @@
+# FlipppyJr's Yuletide Extravaganza
+# Based on the archived TL War Rules record: Nova Balreska vs Whitecrest, December 18-26, 2020.
+#
+# Nova Balreska's battles run as a chain: 1 -> 3 -> 4 -> 6 -> 7.
+# Whitecrest's counterattacks (2 and 5) open after battles 1 and 4, and never block Nova Balreska's chain.
+# A lost Balreskan battle can be fought again after the fleet regroups (14 days).
+# Outcomes are weighted toward the historical result and shift with the real army and navy strength of both sides.
+
+yuletide_extravaganza_category = {
+
+	####################
+	# The war begins
+	####################
+	NVB_launch_yuletide_extravaganza = {
+		icon = generic_operation
+		allowed = { original_tag = NVB }
+
+		visible = {
+			NOT = { has_global_flag = yuletide_war_started }
+		}
+
+		available = {
+			country_exists = WCT
+			WCT = { owns_state = 62 }
+			NOT = { has_war_with = WCT }
+			NOT = { is_in_faction_with = WCT }
+			NOT = { is_subject_of = WCT }
+			has_war_support > 0.3
+		}
+
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			set_global_flag = yuletide_war_started
+			add_timed_idea = { idea = NVB_yuletide_spirit days = 180 }
+			declare_war_on = {
+				target = WCT
+				type = take_state_focus
+				generator = { 62 }
+			}
+			news_event = { id = yuletide.1 hours = 6 }
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 10
+				has_completed_focus = NVB_reaffirm_perth_claim
+			}
+			modifier = {
+				factor = 0
+				has_war = yes
+			}
+		}
+	}
+
+	####################
+	# Battle 1 - Invasion of Whitecrest (NB attacks)
+	####################
+	NVB_yuletide_battle_1 = {
+		icon = generic_naval
+		allowed = { original_tag = NVB }
+
+		visible = {
+			has_global_flag = yuletide_war_started
+			NOT = { has_global_flag = yuletide_battle_1_done }
+			has_war_with = WCT
+		}
+
+		available = {
+			has_war_with = WCT
+			NOT = { has_country_flag = yuletide_regrouping }
+		}
+
+		cost = 25
+		days_remove = 7
+
+		remove_effect = {
+			random_list = {
+				60 = {
+					modifier = { factor = 1.5 strength_ratio = { tag = WCT ratio > 1 } }
+					modifier = { factor = 0.5 strength_ratio = { tag = WCT ratio < 0.5 } }
+					yuletide_battle_1_nvb_victory = yes
+				}
+				40 = {
+					yuletide_battle_1_wct_victory = yes
+				}
+			}
+		}
+
+		ai_will_do = { factor = 50 }
+	}
+
+	####################
+	# Battle 3 - Naval Battle off Whitecrest (NB attacks)
+	####################
+	NVB_yuletide_battle_3 = {
+		icon = generic_naval
+		allowed = { original_tag = NVB }
+
+		visible = {
+			has_global_flag = yuletide_battle_1_done
+			NOT = { has_global_flag = yuletide_battle_3_done }
+			has_war_with = WCT
+		}
+
+		available = {
+			has_war_with = WCT
+			NOT = { has_country_flag = yuletide_regrouping }
+		}
+
+		cost = 25
+		days_remove = 5
+
+		remove_effect = {
+			random_list = {
+				60 = {
+					modifier = { factor = 1.5 naval_strength_ratio = { tag = WCT ratio > 1 } }
+					modifier = { factor = 0.5 naval_strength_ratio = { tag = WCT ratio < 0.5 } }
+					yuletide_battle_3_nvb_victory = yes
+				}
+				40 = {
+					yuletide_battle_3_wct_victory = yes
+				}
+			}
+		}
+
+		ai_will_do = { factor = 50 }
+	}
+
+	####################
+	# Battle 4 - Second Invasion of Whitecrest (NB attacks)
+	####################
+	NVB_yuletide_battle_4 = {
+		icon = generic_naval
+		allowed = { original_tag = NVB }
+
+		visible = {
+			has_global_flag = yuletide_battle_3_done
+			NOT = { has_global_flag = yuletide_battle_4_done }
+			has_war_with = WCT
+		}
+
+		available = {
+			has_war_with = WCT
+			NOT = { has_country_flag = yuletide_regrouping }
+		}
+
+		cost = 25
+		days_remove = 7
+
+		remove_effect = {
+			random_list = {
+				60 = {
+					modifier = { factor = 1.5 strength_ratio = { tag = WCT ratio > 1 } }
+					modifier = { factor = 0.5 strength_ratio = { tag = WCT ratio < 0.5 } }
+					yuletide_battle_4_nvb_victory = yes
+				}
+				40 = {
+					yuletide_battle_4_wct_victory = yes
+				}
+			}
+		}
+
+		ai_will_do = { factor = 50 }
+	}
+
+	####################
+	# Battle 6 - Invasion of Perth (NB attacks)
+	####################
+	NVB_yuletide_battle_6 = {
+		icon = generic_operation
+		allowed = { original_tag = NVB }
+
+		visible = {
+			has_global_flag = yuletide_battle_4_done
+			NOT = { has_global_flag = yuletide_battle_6_done }
+			has_war_with = WCT
+		}
+
+		available = {
+			has_war_with = WCT
+			NOT = { has_country_flag = yuletide_regrouping }
+		}
+
+		cost = 25
+		days_remove = 7
+
+		remove_effect = {
+			random_list = {
+				60 = {
+					modifier = { factor = 1.5 strength_ratio = { tag = WCT ratio > 1 } }
+					modifier = { factor = 0.5 strength_ratio = { tag = WCT ratio < 0.5 } }
+					yuletide_battle_6_nvb_victory = yes
+				}
+				40 = {
+					yuletide_battle_6_wct_victory = yes
+				}
+			}
+		}
+
+		ai_will_do = { factor = 50 }
+	}
+
+	####################
+	# Battle 7 - Second Invasion of Perth (NB attacks)
+	####################
+	NVB_yuletide_battle_7 = {
+		icon = generic_operation
+		allowed = { original_tag = NVB }
+
+		visible = {
+			has_global_flag = yuletide_battle_6_done
+			NOT = { has_global_flag = yuletide_battle_7_done }
+			has_war_with = WCT
+		}
+
+		available = {
+			has_war_with = WCT
+			NOT = { has_country_flag = yuletide_regrouping }
+		}
+
+		cost = 25
+		days_remove = 7
+
+		remove_effect = {
+			random_list = {
+				60 = {
+					modifier = { factor = 1.5 strength_ratio = { tag = WCT ratio > 1 } }
+					modifier = { factor = 0.5 strength_ratio = { tag = WCT ratio < 0.5 } }
+					modifier = { factor = 2 controls_state = 62 }
+					yuletide_battle_7_nvb_victory = yes
+				}
+				40 = {
+					yuletide_battle_7_wct_victory = yes
+				}
+			}
+		}
+
+		ai_will_do = { factor = 50 }
+	}
+
+	####################
+	# Offer the Yuletide Peace again after Whitecrest refused it
+	####################
+	NVB_yuletide_demand_peace = {
+		icon = generic_political_discourse
+		allowed = { original_tag = NVB }
+
+		visible = {
+			has_global_flag = yuletide_battle_7_done
+			has_global_flag = yuletide_peace_refused
+			has_war_with = WCT
+		}
+
+		available = {
+			has_war_with = WCT
+			controls_state = 62
+			NOT = { has_country_flag = yuletide_peace_offered }
+		}
+
+		cost = 25
+
+		complete_effect = {
+			set_country_flag = { flag = yuletide_peace_offered days = 30 }
+			WCT = { country_event = { id = yuletide.80 days = 1 } }
+		}
+
+		ai_will_do = { factor = 50 }
+	}
+
+	####################
+	# Battle 2 - Naval Battle off Nova Balreska (WC attacks)
+	####################
+	WCT_yuletide_battle_2 = {
+		icon = generic_naval
+		allowed = { original_tag = WCT }
+
+		visible = {
+			has_global_flag = yuletide_battle_1_done
+			NOT = { has_global_flag = yuletide_battle_2_done }
+			has_war_with = NVB
+		}
+
+		available = {
+			has_war_with = NVB
+		}
+
+		cost = 25
+		days_remove = 5
+		fire_only_once = yes
+
+		remove_effect = {
+			random_list = {
+				60 = {
+					modifier = { factor = 0.6 naval_strength_ratio = { tag = NVB ratio > 1 } }
+					modifier = { factor = 1.5 naval_strength_ratio = { tag = NVB ratio < 0.5 } }
+					yuletide_battle_2_nvb_victory = yes
+				}
+				40 = {
+					yuletide_battle_2_wct_victory = yes
+				}
+			}
+		}
+
+		ai_will_do = { factor = 100 }
+	}
+
+	####################
+	# Battle 5 - Siege of Clydesdale (WC attacks)
+	####################
+	WCT_yuletide_battle_5 = {
+		icon = generic_operation
+		allowed = { original_tag = WCT }
+
+		visible = {
+			has_global_flag = yuletide_battle_4_done
+			NOT = { has_global_flag = yuletide_battle_5_done }
+			has_war_with = NVB
+		}
+
+		available = {
+			has_war_with = NVB
+		}
+
+		cost = 25
+		days_remove = 7
+		fire_only_once = yes
+
+		remove_effect = {
+			random_list = {
+				60 = {
+					modifier = { factor = 0.6 strength_ratio = { tag = NVB ratio > 1 } }
+					modifier = { factor = 1.5 strength_ratio = { tag = NVB ratio < 0.5 } }
+					yuletide_battle_5_nvb_victory = yes
+				}
+				40 = {
+					yuletide_battle_5_wct_victory = yes
+				}
+			}
+		}
+
+		ai_will_do = { factor = 100 }
+	}
+}
