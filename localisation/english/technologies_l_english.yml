@@ -1,3 +1,6 @@
 ﻿l_english:
  infantry_weapons:0 "Light Crossbow"
  infantry_weapons_desc:0 "The Light Crossbow is the earliest craftable ranged weapon in the game, an affordable method of being able to strike enemies at range. It requires Bolts to fire. The crossbow has high dropoff for its bolts, so it requires some practice to accurately aim. The Crossbow is only able to be equipped in the back slot of a character."
+ infantry_weapons1:0 "Heavy Crossbow"
+ infantry_weapons1_desc:0 "The Heavy Crossbow is a larger, crate-exclusive variant of the Crossbow that has better range and projectile velocity than the regular crossbow while still using relatively cheap ammunition (Bolts)."
+ infantry_equipment_1:0 "Heavy Crossbow"
