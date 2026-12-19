@@ -4,3 +4,5 @@
  infantry_weapons1:0 "Heavy Crossbow"
  infantry_weapons1_desc:0 "The Heavy Crossbow is a larger, crate-exclusive variant of the Crossbow that has better range and projectile velocity than the regular crossbow while still using relatively cheap ammunition (Bolts)."
  infantry_equipment_1:0 "Heavy Crossbow"
+ support_weapons:0 "Hand Crossbow"
+ support_weapons_desc:0 "The Hand Crossbow is a smaller, crate-exclusive version of the Crossbow that can be equipped on hip slots. This allows for more diverse loadouts while still featuring the crossbow's ability to use cheap ammunition. These advantages come at a cost; the worst range and projectile velocity of any ranged weapon in the game."
