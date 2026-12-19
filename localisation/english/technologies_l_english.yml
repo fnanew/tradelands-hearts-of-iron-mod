@@ -20,3 +20,7 @@
  destroyer_3:0 "Mastiff"
  destroyer_3_short:0 "Mastiff"
  sail_engine_1:0 "Sails"
+ advanced_destroyer:0 "Camel"
+ advanced_destroyer_desc:0 "The Camel is a large multi-purpose ship with the largest cargo capacity of any currently buildable ship and a formidable armament. As a trade ship, the Camel's speed is on par with similar vessels but has the addition of stern chasers to ward off any attackers, a feature not present in ships like the Mastiff or the Mule. In addition to its roles as a trade ship, the Camel also functions as a very effective combat ship, as Camel's 6-gun broadside can deal devastating damage to any ship in range and its high health allows the Camel to stay in a fight, though the lack of forward chasers leaves it vulnerable to a bowlock."
+ destroyer_4:0 "Camel"
+ destroyer_4_short:0 "Camel"

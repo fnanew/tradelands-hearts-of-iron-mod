@@ -23,4 +23,8 @@ spriteTypes = {
 		name = "GFX_improved_destroyer_medium"
 		texturefile = "gfx/interface/technologies/mastiff.dds"
 	}
+	SpriteType = {
+		name = "GFX_advanced_destroyer_medium"
+		texturefile = "gfx/interface/technologies/camel.dds"
+	}
 }
