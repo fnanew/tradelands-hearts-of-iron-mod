@@ -104,6 +104,58 @@ ideas = {
 			}
 		}
 
+		NAS_merchant_marine_idea = {
+			picture = generic_naval_manufacturer_2
+			allowed = { original_tag = NAS }
+			removal_cost = -1
+			modifier = {
+				trade_opinion_factor = 0.20
+				political_power_gain = 0.10
+			}
+		}
+
+		NAS_trading_company_idea = {
+			picture = generic_foreign_capital
+			allowed = { original_tag = NAS }
+			removal_cost = -1
+			modifier = {
+				trade_opinion_factor = 0.40
+				political_power_gain = 0.15
+				consumer_goods_factor = -0.05
+			}
+		}
+
+		NAS_civilian_economy_idea = {
+			picture = generic_production_bonus
+			allowed = { original_tag = NAS }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.05
+				production_speed_industrial_complex_factor = 0.15
+			}
+		}
+
+		NAS_war_economy_idea = {
+			picture = generic_infantry_equipment_manufacturer_2
+			allowed = { original_tag = NAS }
+			removal_cost = -1
+			modifier = {
+				production_speed_arms_factory_factor = 0.15
+				production_factory_efficiency_gain_factor = 0.10
+			}
+		}
+
+		NAS_economic_miracle_idea = {
+			picture = generic_industrial_concern_1
+			allowed = { original_tag = NAS }
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.20
+				production_factory_max_efficiency_factor = 0.10
+				research_speed_factor = 0.05
+			}
+		}
+
 		# Given to Whitecrest when Nassau rebels and Whitecrest goes to war.
 		WCT_nassau_rebellion = {
 			picture = generic_army_problems

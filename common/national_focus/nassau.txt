@@ -28,7 +28,7 @@ focus_tree = {
 	focus = {
 		id = NAS_the_lighthouse_uprising
 		icon = GFX_goal_generic_national_unity
-		x = 12
+		x = 21
 		y = 0
 		cost = 2
 
@@ -498,13 +498,13 @@ focus_tree = {
 	}
 
 	#############################
-	# REBUILDING NASSAU (economy and navy)
+	# ECONOMY OF NASSAU (open to every path)
 	#############################
 
 	focus = {
 		id = NAS_rebuild_nassau
 		icon = GFX_goal_generic_construction
-		x = 2
+		x = 6
 		y = 0
 		cost = 10
 
@@ -519,10 +519,30 @@ focus_tree = {
 	}
 
 	focus = {
+		id = NAS_harbor_reconstruction
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = NAS_rebuild_nassau }
+		x = -3
+		y = 1
+		relative_position_id = NAS_rebuild_nassau
+		cost = 10
+
+		ai_will_do = { factor = 60 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			108 = { add_building_construction = { type = naval_base level = 1 province = 534 instant_build = yes } }
+			106 = { add_building_construction = { type = naval_base level = 1 province = 6275 instant_build = yes } }
+			add_political_power = 25
+		}
+	}
+
+	focus = {
 		id = NAS_applestown_workshops
 		icon = GFX_goal_generic_construct_civ_factory
 		prerequisite = { focus = NAS_rebuild_nassau }
-		x = -1
+		x = 0
 		y = 1
 		relative_position_id = NAS_rebuild_nassau
 		cost = 10
@@ -540,11 +560,32 @@ focus_tree = {
 	}
 
 	focus = {
+		id = NAS_island_roads
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = NAS_rebuild_nassau }
+		x = 3
+		y = 1
+		relative_position_id = NAS_rebuild_nassau
+		cost = 10
+
+		ai_will_do = { factor = 60 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			every_owned_state = {
+				limit = { is_core_of = NAS }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
 		id = NAS_lighthouse_dockyards
 		icon = GFX_goal_generic_construct_naval_dockyard
-		prerequisite = { focus = NAS_rebuild_nassau }
-		x = 1
-		y = 1
+		prerequisite = { focus = NAS_harbor_reconstruction }
+		x = -4
+		y = 2
 		relative_position_id = NAS_rebuild_nassau
 		cost = 10
 
@@ -556,21 +597,86 @@ focus_tree = {
 			108 = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = { type = dockyard level = 1 instant_build = yes }
-				add_building_construction = { type = naval_base level = 1 province = 534 instant_build = yes }
 			}
+			108 = { add_building_construction = { type = naval_base level = 1 province = 534 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = NAS_merchant_marine
+		icon = GFX_goal_generic_consumer_goods
+		prerequisite = { focus = NAS_harbor_reconstruction }
+		x = -2
+		y = 2
+		relative_position_id = NAS_rebuild_nassau
+		cost = 10
+
+		ai_will_do = { factor = 60 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVAL }
+
+		completion_reward = {
+			add_ideas = NAS_merchant_marine_idea
+			create_convoys = 15
+		}
+	}
+
+	focus = {
+		id = NAS_civilian_economy
+		icon = GFX_goal_generic_construct_civilian
+		prerequisite = { focus = NAS_applestown_workshops }
+		mutually_exclusive = { focus = NAS_war_economy }
+		x = -1
+		y = 2
+		relative_position_id = NAS_rebuild_nassau
+		cost = 10
+
+		ai_will_do = { factor = 60 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			108 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_ideas = NAS_civilian_economy_idea
+		}
+	}
+
+	focus = {
+		id = NAS_war_economy
+		icon = GFX_goal_generic_construct_military
+		prerequisite = { focus = NAS_applestown_workshops }
+		mutually_exclusive = { focus = NAS_civilian_economy }
+		x = 1
+		y = 2
+		relative_position_id = NAS_rebuild_nassau
+		cost = 10
+
+		ai_will_do = { factor = 60 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			108 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_ideas = NAS_war_economy_idea
 		}
 	}
 
 	focus = {
 		id = NAS_st_chris_oil
 		icon = GFX_goal_generic_oil_refinery
-		prerequisite = { focus = NAS_applestown_workshops }
-		x = 0
-		y = 1
-		relative_position_id = NAS_applestown_workshops
+		prerequisite = { focus = NAS_island_roads }
+		x = 3
+		y = 2
+		relative_position_id = NAS_rebuild_nassau
 		cost = 10
 
-		ai_will_do = { factor = 50 }
+		ai_will_do = { factor = 60 }
 
 		available = { owns_state = 94 }
 
@@ -585,12 +691,36 @@ focus_tree = {
 	}
 
 	focus = {
+		id = NAS_develop_northern_nassau
+		icon = GFX_goal_generic_construction2
+		prerequisite = { focus = NAS_island_roads }
+		x = 5
+		y = 2
+		relative_position_id = NAS_rebuild_nassau
+		cost = 10
+
+		ai_will_do = { factor = 60 }
+
+		available = { owns_state = 106 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			106 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			106 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
 		id = NAS_big_tex_navy
 		icon = GFX_goal_generic_position_armies
 		prerequisite = { focus = NAS_lighthouse_dockyards }
-		x = 0
-		y = 1
-		relative_position_id = NAS_lighthouse_dockyards
+		x = -4
+		y = 3
+		relative_position_id = NAS_rebuild_nassau
 		cost = 10
 
 		ai_will_do = { factor = 50 }
@@ -604,15 +734,193 @@ focus_tree = {
 	}
 
 	focus = {
+		id = NAS_nassau_trading_company
+		icon = GFX_goal_generic_improve_relations
+		prerequisite = { focus = NAS_merchant_marine }
+		x = -2
+		y = 3
+		relative_position_id = NAS_rebuild_nassau
+		cost = 10
+
+		ai_will_do = { factor = 60 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_political_power = 50
+			108 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			swap_ideas = { remove_idea = NAS_merchant_marine_idea add_idea = NAS_trading_company_idea }
+		}
+	}
+
+	focus = {
+		id = NAS_expand_industry
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = NAS_civilian_economy focus = NAS_war_economy }
+		x = 0
+		y = 3
+		relative_position_id = NAS_rebuild_nassau
+		cost = 10
+
+		ai_will_do = { factor = 60 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			if = {
+				limit = { has_completed_focus = NAS_civilian_economy }
+				108 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				108 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = NAS_st_chris_refinery
+		icon = GFX_goal_generic_oil_refinery
+		prerequisite = { focus = NAS_st_chris_oil }
+		x = 3
+		y = 3
+		relative_position_id = NAS_rebuild_nassau
+		cost = 10
+
+		ai_will_do = { factor = 40 }
+
+		available = { owns_state = 94 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			94 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+			}
+			add_tech_bonus = { name = NAS_st_chris_refinery bonus = 0.5 uses = 1 category = synth_resources }
+		}
+	}
+
+	focus = {
+		id = NAS_mine_the_hills
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = NAS_develop_northern_nassau focus = NAS_st_chris_oil }
+		x = 5
+		y = 3
+		relative_position_id = NAS_rebuild_nassau
+		cost = 10
+
+		ai_will_do = { factor = 50 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			108 = {
+				add_resource = { type = steel amount = 8 }
+				add_resource = { type = aluminium amount = 6 }
+			}
+		}
+	}
+
+	focus = {
 		id = NAS_nassau_academy
 		icon = GFX_focus_research
-		prerequisite = { focus = NAS_st_chris_oil focus = NAS_big_tex_navy }
-		x = 1
-		y = 1
-		relative_position_id = NAS_st_chris_oil
+		prerequisite = { focus = NAS_expand_industry }
+		x = 0
+		y = 4
+		relative_position_id = NAS_rebuild_nassau
 		cost = 10
 
 		ai_will_do = { factor = 70 }
+
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = NAS_industrial_harbors
+		icon = GFX_goal_generic_construction
+		prerequisite = { focus = NAS_nassau_trading_company focus = NAS_big_tex_navy }
+		x = -3
+		y = 4
+		relative_position_id = NAS_rebuild_nassau
+		cost = 10
+
+		ai_will_do = { factor = 60 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			108 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+			108 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = NAS_research_cooperation
+		icon = GFX_focus_research
+		prerequisite = { focus = NAS_st_chris_refinery focus = NAS_mine_the_hills }
+		x = 3
+		y = 4
+		relative_position_id = NAS_rebuild_nassau
+		cost = 10
+
+		ai_will_do = { factor = 50 }
+
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = { name = NAS_research_cooperation bonus = 0.5 uses = 2 category = industry }
+		}
+	}
+
+	focus = {
+		id = NAS_economic_miracle
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = NAS_nassau_academy }
+		x = 0
+		y = 5
+		relative_position_id = NAS_rebuild_nassau
+		cost = 12
+
+		ai_will_do = { factor = 70 }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			swap_ideas = { remove_idea = NAS_rebuilding_effort add_idea = NAS_economic_miracle_idea }
+			108 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = NAS_second_academy
+		icon = GFX_focus_research
+		prerequisite = { focus = NAS_economic_miracle }
+		x = 0
+		y = 6
+		relative_position_id = NAS_rebuild_nassau
+		cost = 14
+
+		ai_will_do = { factor = 60 }
 
 		search_filters = { FOCUS_FILTER_RESEARCH }
 
