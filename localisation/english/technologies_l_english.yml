@@ -53,3 +53,7 @@
  improved_battleship_desc:0 "The Neptune is an extremely bulky ironclad possessing a broadside of 3 medium guns on each side, unique among ironclads. Unlike the Poseidon or Binglehopper, the Neptune lacks any form of stern protection, making it vulnerable to sternlocks. The front turret of the Neptune can be any one of the Neptune-class turrets listed in the section below."
  battleship_3:0 "Neptune"
  battleship_3_short:0 "Neptune"
+ advanced_battleship:0 "Binglehopper"
+ advanced_battleship_desc:0 "The Binglehopper is an ironclad ship with the highest base health of any ship in Tradelands, often seen in a support role with its massive hull strength and slow speed and turn-rate. It holds a very potent armament of 2 Medium chasers, a mortar compatible Heavy Turret slot, a Medium Turret stern gun, and 2 Swivel Guns for boarding defense. The Heavy Turret used on a Binglehopper can be adapted depending on the intended role of the Binglehopper in the upcoming engagement."
+ battleship_4:0 "Binglehopper"
+ battleship_4_short:0 "Binglehopper"

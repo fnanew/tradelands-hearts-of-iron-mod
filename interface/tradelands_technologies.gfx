@@ -55,4 +55,8 @@ spriteTypes = {
 		name = "GFX_improved_battleship_medium"
 		texturefile = "gfx/interface/technologies/neptune.dds"
 	}
+	SpriteType = {
+		name = "GFX_advanced_battleship_medium"
+		texturefile = "gfx/interface/technologies/binglehopper.dds"
+	}
 }
