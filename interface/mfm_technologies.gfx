@@ -1,0 +1,8 @@
+spriteTypes = {
+
+SpriteType = {
+		name = "GFX_infantry_equipment_0_medium"
+		texturefile = "gfx/interface/infantry_equipment_0.dds"
+	}
+
+}

@@ -1,0 +1,38 @@
+division_template = {
+	name = "Hallengard Tribals"
+	
+	division_cap = 3
+	
+	regiments = {
+		militia = { x = 0 y = 0 }
+		militia = { x = 0 y = 1 }
+		militia = { x = 1 y = 0 }
+		militia = { x = 1 y = 1 }
+	}
+}
+
+units = {
+	##### Fort Verner #####
+	division= {	# "Hallengard Tribals"
+		division_name = {
+				is_name_ordered = yes
+				name_order = 1
+		}
+		location = 10614 # Fort Verner
+		division_template = "Hallengard Tribals" 
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+
+	}
+
+		fleet = {
+		name = "Hallengard Support Fleet"			
+		naval_base = 10614 # Fort Verner
+		task_force = {
+			name = "Hallengard Support Fleet"
+			location = 10614 # Verner
+			ship = { name = "HGN Fryer" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = NVB } } }
+			ship = { name = "HGN Hersir" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = NVB } } }
+		}
+	}
+}

@@ -1,0 +1,45 @@
+
+state={
+	id=44
+	name="STATE_44"
+	
+	        resources = {
+               oil = 34.000
+			   aluminium = 37.000
+			   steel = 28.000
+            } 
+	
+	manpower = 422900
+	
+	state_category = large_city
+
+	history={
+		owner = NVB
+		victory_points = { 6588 15 }
+		victory_points = { 4866 5 }
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 3
+			arms_factory = 2
+			dockyard = 2
+			6588 = {
+				naval_base = 3
+			}
+			
+			4866 = { 
+				naval_base = 3
+				coastal_bunker = 2
+				
+				    }
+		         }
+		         add_core_of = NVB
+	        }
+
+	provinces={
+		800 1688 4172 4729 4866 6265 6588 7769 7794 8199 8246 10503 
+	           }
+
+	local_supplies=0.0 
+	buildings_max_level_factor=1.000
+}
+

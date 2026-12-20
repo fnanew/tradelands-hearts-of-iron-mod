@@ -1,0 +1,35 @@
+
+state={
+	id=80
+	name="STATE_80"
+	
+     manpower = 125400
+	 
+	         resources = {
+               oil = 26.000
+               chromium = 15.000
+            }
+	
+	state_category = city
+
+	history={
+		owner = ROF
+		victory_points = { 4166 5 }
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 3
+			air_base = 1
+			4166 = {
+				naval_base = 1
+			}
+		}
+		add_core_of = ROF
+	}
+
+	provinces={
+		4166 7240 11121 
+	}
+
+	local_supplies=0.0 
+	buildings_max_level_factor=1.000
+}

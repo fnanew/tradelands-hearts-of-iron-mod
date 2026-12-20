@@ -1,0 +1,121 @@
+﻿##### WCT NAME LISTS #####
+### REGULAR DESTROYER NAMES###
+
+WCT_DD_HISTORICAL = {
+	name = NAME_THEME_HISTORICAL_DESTROYERS
+
+	for_countries = { WCT }
+
+	type = ship
+	ship_types = { ship_hull_light destroyer }			
+
+	prefix = "WCN "
+	fallback_name = "Destroyer %d"					
+
+	unique = {											
+		"Whitecrest" "Fenwick" "Nassau" "Kingstown" "St. Chris" "Inyolan Victory" "Kingdom" "Habooman" "Holyswine" "many h's" 
+	}
+}
+
+### LIGHT CRUISER NAMES###
+WCT_CL_HISTORICAL = {
+	name = NAME_THEME_HISTORICAL_CL
+
+	for_countries = { WCT }
+
+	type = ship
+	ship_types = { ship_hull_cruiser light_cruiser }
+	
+	prefix = "WCN "
+	fallback_name = "Light Cruiser %d."
+
+	unique = {
+		"Whitecrest" "Fenwick" "Nassau" "Kingstown" "St. Chris" "Inyolan Victory" "Kingdom" "Habooman" "Holyswine" "many h's"
+	}
+}
+
+### HEAVY CRUISER NAMES###
+WCT_CA_HISTORICAL = {
+	name = NAME_THEME_HISTORICAL_CA
+
+	for_countries = { WCT }
+
+	type = ship
+	ship_types = { ship_hull_cruiser heavy_cruiser }
+	
+	prefix = "WCN "
+	fallback_name = "Heavy Cruiser %d."
+
+	unique = {
+		"Whitecrest" "Fenwick" "Nassau" "Kingstown" "St. Chris" "Inyolan Victory" "Kingdom" "Habooman" "Holyswine" "many h's"
+	}
+}
+
+
+### BATTLESHIP NAMES ###
+WCT_BB_HISTORICAL = {
+	name = NAME_THEME_HISTORICAL_BB
+
+	for_countries = { WCT }
+
+	type = ship
+	ship_types = { ship_hull_heavy battleship }
+	
+	prefix = "WCN "
+	fallback_name = "Battleship %d."		
+
+	unique = {
+		"Whitecrest" "Fenwick" "Nassau" "Kingstown" "St. Chris" "Inyolan Victory" "Kingdom" "Habooman" "Holyswine" "many h's"
+	}
+}
+
+### BATTLECRUISER NAMES ###
+WCT_BC_HISTORICAL = {
+	name = NAME_THEME_HISTORICAL_BC
+
+	for_countries = { WCT }
+
+	type = ship
+	ship_types = { ship_hull_heavy battle_cruiser }
+	
+	prefix = "WCN "
+	fallback_name = "Battle Crusier %d."		
+
+	unique = {
+		"Whitecrest" "Fenwick" "Nassau" "Kingstown" "St. Chris" "Inyolan Victory" "Kingdom" "Habooman" "Holyswine" "many h's"
+	}
+}
+
+### AIRCRAFT CARRIER NAMES ###
+WCT_CV_HISTORICAL = {
+	name = NAME_THEME_HISTORICAL_CARRIERS
+
+	for_countries = { WCT }
+
+	type = ship
+	ship_types = { ship_hull_carrier carrier }
+	
+	prefix = "WCN "
+	fallback_name = "Carrier %d."	
+
+	unique = {
+		"Whitecrest" "Fenwick" "Nassau" "Kingstown" "St. Chris" "Inyolan Victory" "Kingdom" "Habooman" "Holyswine" "many h's"
+	}
+}
+
+### SUBMARINES ###
+WCT_SS_HISTORICAL = {
+	name = NAME_THEME_HISTORICAL_SUBMARINES
+
+	for_countries = { WCT }
+
+	type = ship
+	ship_types = { ship_hull_submarine submarine }
+	
+	prefix = "WCN "
+	fallback_name = "Submarine %d."
+	
+	unique = {
+		"Whitecrest" "Fenwick" "Nassau" "Kingstown" "St. Chris" "Inyolan Victory" "Kingdom" "Habooman" "Holyswine" "many h's"
+	}
+}

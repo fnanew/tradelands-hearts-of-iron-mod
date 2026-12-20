@@ -1,0 +1,9 @@
+state={
+	id=16
+	name="STATE_16"
+	provinces={
+		58 2451 2726 4586 7371 9132 
+	}
+	manpower=0
+	buildings_max_level_factor=1.000
+}

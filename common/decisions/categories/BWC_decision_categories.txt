@@ -1,0 +1,22 @@
+
+BWC_integrate_the_pirates = {
+
+	allowed = {
+		OR = {
+			tag = BWC
+			tag = UNV
+		}
+	}
+	icon = generic_political_actions
+	visible = {
+		has_completed_focus = BWC_subjugate_blackwind_cove
+		OR = {
+			any_of_scopes = {
+				array = subjects
+				OR = {
+					tag = UNV
+				}
+			}
+		}
+	}
+}

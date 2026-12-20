@@ -1,0 +1,35 @@
+
+add_namespace = novabalreska
+
+country_event = {
+	id = novabalreska.1
+	title = novabalreska.1.t
+	desc = novabalreska.1.d
+	picture = GFX_report_event_japanese_chinese_surrender
+
+	is_triggered_only = yes
+		
+	option = { #We must take them into our army
+		name = novabalreska.1.a
+		ai_chance = { factor = 75 }
+		
+		NVB = { 
+		
+		load_oob = "HGN_Conscripts"
+		
+		}
+	    
+	}
+	
+	option = { #We have no need for savages in our ranks!
+		name = novabalreska.1.b
+		ai_chance = { factor = 25 }
+		
+		NVB = { 
+		
+		add_stability = -0.05
+		
+		}
+	    
+	}
+ }

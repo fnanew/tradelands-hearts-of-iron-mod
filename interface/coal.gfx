@@ -1,0 +1,34 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_coal_icon"
+		texturefile = "gfx/interface/resources/coal.png"
+	}
+	spriteType = {
+		name = "GFX_coal_icon_small"
+		texturefile = "gfx/interface/resources/coal_small.png"
+	}
+	spriteType = {
+		name = "GFX_wood_icon"
+		texturefile = "gfx/interface/resources/wood.png"
+	}
+	spriteType = {
+		name = "GFX_wood_icon_small"
+		texturefile = "gfx/interface/resources/wood_small.png"
+	}
+	spriteType = {
+		name = "GFX_iron_icon"
+		texturefile = "gfx/interface/resources/iron.png"
+	}
+	spriteType = {
+		name = "GFX_iron_icon_small"
+		texturefile = "gfx/interface/resources/iron_small.png"
+	}
+	spriteType = {
+		name = "GFX_gold_icon"
+		texturefile = "gfx/interface/resources/gold.png"
+	}
+	spriteType = {
+		name = "GFX_gold_icon_small"
+		texturefile = "gfx/interface/resources/gold_small.png"
+	}
+}
