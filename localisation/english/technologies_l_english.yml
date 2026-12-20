@@ -33,3 +33,7 @@
  basic_submarine_desc:0 "The Marauder is a level 7 ship favored by many pirates, being well-armed and extremely maneuverable for her size. However, the Marauder is extremely lacking in health. This ship is best used in a \"hit-and-run\" style of combat using its speed to its advantage. Its speed and modest cargo capacity also make it a viable boarding and piracy ship."
  submarine_2:0 "Marauder"
  submarine_2_short:0 "Marauder"
+ improved_submarine:0 "Ibis"
+ improved_submarine_desc:0 "The Ibis is a very fast and versatile ship capable of a number of roles such as raiding or cargo trading. Its good speed and decent cargo capacity make it an excellent ship for piracy."
+ submarine_3:0 "Ibis"
+ submarine_3_short:0 "Ibis"
