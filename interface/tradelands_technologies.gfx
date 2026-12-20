@@ -31,4 +31,8 @@ spriteTypes = {
 		name = "GFX_early_submarine_medium"
 		texturefile = "gfx/interface/technologies/pillager.dds"
 	}
+	SpriteType = {
+		name = "GFX_basic_submarine_medium"
+		texturefile = "gfx/interface/technologies/marauder.dds"
+	}
 }

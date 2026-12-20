@@ -29,3 +29,7 @@
  submarine_1:0 "Pillager"
  submarine_1_short:0 "Pillager"
  sail_sub_engine_1:0 "Sails"
+ basic_submarine:0 "Marauder"
+ basic_submarine_desc:0 "The Marauder is a level 7 ship favored by many pirates, being well-armed and extremely maneuverable for her size. However, the Marauder is extremely lacking in health. This ship is best used in a \"hit-and-run\" style of combat using its speed to its advantage. Its speed and modest cargo capacity also make it a viable boarding and piracy ship."
+ submarine_2:0 "Marauder"
+ submarine_2_short:0 "Marauder"
