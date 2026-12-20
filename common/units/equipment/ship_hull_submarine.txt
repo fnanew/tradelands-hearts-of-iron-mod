@@ -479,12 +479,12 @@ equipments = {
 		
 		default_modules = {
 			fixed_ship_torpedo_slot = ship_torpedo_sub_2
-			fixed_ship_engine_slot = sub_ship_engine_1
+			fixed_ship_engine_slot = sail_sub_engine_1
 			rear_1_custom_slot = ship_torpedo_sub_2
 		}
 		lg_armor_piercing = 0
 		lg_attack = 0
-		torpedo_attack = 20
+		torpedo_attack = 14
 		
 		anti_air_attack = 0
 		
@@ -495,12 +495,12 @@ equipments = {
 		sub_detection = 0
 		surface_visibility = 1
 		sub_visibility = 10
-		naval_speed = 21
+		naval_speed = 28
 		reliability = 0.80
 
-		naval_range = 6000
+		naval_range = 7500
 		
-		max_strength = 35
+		max_strength = 40
 		
 
 		

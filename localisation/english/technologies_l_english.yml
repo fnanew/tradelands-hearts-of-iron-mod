@@ -37,3 +37,7 @@
  improved_submarine_desc:0 "The Ibis is a very fast and versatile ship capable of a number of roles such as raiding or cargo trading. Its good speed and decent cargo capacity make it an excellent ship for piracy."
  submarine_3:0 "Ibis"
  submarine_3_short:0 "Ibis"
+ advanced_submarine:0 "Huscarl"
+ advanced_submarine_desc:0 "The Huscarl is a longboat, much like the Pillager, but is larger and not quite as fast. Its increased cargo capacity and high speed make it a viable option for trading as well as piracy."
+ submarine_4:0 "Huscarl"
+ submarine_4_short:0 "Huscarl"
