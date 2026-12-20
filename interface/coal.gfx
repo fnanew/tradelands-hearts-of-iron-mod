@@ -23,4 +23,12 @@ spriteTypes = {
 		name = "GFX_iron_icon_small"
 		texturefile = "gfx/interface/resources/iron_small.png"
 	}
+	spriteType = {
+		name = "GFX_gold_icon"
+		texturefile = "gfx/interface/resources/gold.png"
+	}
+	spriteType = {
+		name = "GFX_gold_icon_small"
+		texturefile = "gfx/interface/resources/gold_small.png"
+	}
 }
