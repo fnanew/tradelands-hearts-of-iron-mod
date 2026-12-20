@@ -1,0 +1,34 @@
+state={
+	id=86
+	name="STATE_86"
+    
+	 manpower = 257300
+	 
+	         resources = {
+			   aluminium = 36.000
+			   steel = 24.000
+            }
+	
+	state_category = city
+
+	history={
+		owner = ROF
+		victory_points = { 4007 10 }
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 3
+			air_base = 1
+			4007 = {
+				naval_base = 3
+			}
+		}
+		add_core_of = ROF
+	}
+
+	provinces={
+		1526 3640 4007 5426 6414 8342 
+	}
+
+	local_supplies=0.0 
+	buildings_max_level_factor=1.000
+}

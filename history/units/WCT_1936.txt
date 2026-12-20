@@ -1,0 +1,105 @@
+﻿division_template = {
+	name = "Whitecrest Regulars"
+	division_names_group = WCT_INF_01 
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+	}
+}
+
+division_template = {
+	name = "The Kings Guard"  
+	division_names_group = WCT_MAR_01
+	regiments = {
+		marine = { x = 0 y = 0 }
+		marine = { x = 0 y = 1 }
+		marine = { x = 1 y = 0 }
+		marine = { x = 1 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Garrison Brigade"  		# used for island defense (older equipment, lower experience)
+	division_names_group = WCT_GAR_01
+	regiments = {
+		cavalry = { x = 0 y = 0 }
+	}
+	priority = 0
+}
+
+units = {
+	##### Whitecrest #####
+	division= {	# "The Kings Guard"
+		division_name = {
+				is_name_ordered = yes
+				name_order = 1
+		}
+		location = 6355 # Whitecrest
+		division_template = "The Kings Guard" 
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.3
+
+	}
+	
+	##### Whitecrest #####
+	division= {	# "Whitecrest Garrison"
+		division_name = {
+				is_name_ordered = yes
+				name_order = 1
+		}
+		location = 2015 # Perth
+		division_template = "Whitecrest Regulars" 
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.3
+
+	}
+	
+	##### Whitecrest #####
+	division= {	# "Whitecrest Garrison"
+		division_name = {
+				is_name_ordered = yes
+				name_order = 1
+		}
+		location = 3476 # Fenwick
+		division_template = "Whitecrest Regulars" 
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.3
+
+	}
+
+	fleet = {
+		name = "Whitecrest Home Fleet"			
+		naval_base = 6355 # Whitecrest
+		task_force = {
+			name = "Whitecrest Home Fleet"
+			location = 6355 # Whitecrest
+			ship = { name = "WCN Kagros" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = WCT } } }
+			ship = { name = "WCN Holyswine" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = WCT } } }
+			ship = { name = "WCN EpicDog" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = WCT } } }
+			ship = { name = "WCN Tide" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = WCT } } }
+		}
+		
+		task_force = {
+		    name = "Whitecrest Patrol Fleet"			
+			location = 2015 # Perth
+			ship = { name = "WCN Fenwick" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = WCT } } }
+			ship = { name = "WCN Kingstown" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = WCT } } }
+		}		
+	}		
+}
+
+##### No Notable Air Forces #####
+
+instant_effect = {
+	add_equipment_production = {
+		equipment = {
+			type = infantry_equipment_0
+			creator = "WCT"
+		}
+		requested_factories = 1
+		progress = 0.54
+		efficiency = 100
+	}
+}

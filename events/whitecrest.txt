@@ -1,0 +1,348 @@
+
+add_namespace = whitecrest
+
+ #Nassau Rebellion
+country_event = {
+	id = whitecrest.1
+	title = whitecrest.1.t
+	desc = whitecrest.1.d
+	picture = GFX_report_event_nassau_rebellion
+
+	fire_only_once = yes
+			
+	trigger = {
+		tag = WCT
+		NOT = { has_government = democratic }
+		date > 1936.2.1 # Trigger at some point after Feb 1936
+	}
+			
+		
+		mean_time_to_happen = {
+		days = 110	# Hi Ronnie
+	    }
+	
+	option = { 
+		name = whitecrest.1.a
+		tag = WCT
+		ai_chance = { factor = 95 }
+			
+			WCT = {
+			
+			   hidden_effect = { 
+			   
+			   108 = { transfer_state_to = NAS }
+			   94 = { transfer_state_to = NAS }
+			   remove_state_core = 108
+			   remove_state_core = 106
+			   remove_state_core = 94
+			   add_state_claim = 108
+			   add_state_claim = 106
+			   add_state_claim = 94
+			   declare_war_on = { target = NAS type = annex_everything }
+			   news_event = { id = tl_news.1 days = 1 } 
+			   
+			   }
+			   
+			}
+			
+			NAS = { 
+			    
+			   load_oob = "NAS_Rebels"
+			   
+			}
+		}
+		
+	option = { 
+		name = whitecrest.1.b
+		ai_chance = { factor = 5 }
+		
+			NAS = { 	
+			
+			   set_capital = {state = 108}
+
+			}
+			
+			WCT = { 
+			
+			   108 = { transfer_state_to = NAS }
+			   106 = { transfer_state_to = NAS }
+			   94 = { transfer_state_to = NAS }
+			   remove_state_core = 108
+			   remove_state_core = 106
+			   remove_state_core = 94
+			   
+			}
+		
+		
+		
+		}
+	}
+	
+	# Whitecrest Surrenders 
+country_event = {
+	id = whitecrest.2
+	title = whitecrest.2.t
+	desc = whitecrest.2.d
+	picture = GFX_report_event_japanese_chinese_surrender
+
+	fire_only_once = yes
+	
+		trigger = { 
+		
+		tag = WCT
+		NAS = { controls_state = 106 } 
+		
+		}
+		
+	# We accept their surrender.
+	option = { #We Surrender
+		name = whitecrest.2.a
+		
+		WCT = { 
+		
+		106 = { transfer_state_to = NAS } 
+		white_peace = NAS
+		
+		}
+	    
+	}
+  }
+  
+  # Whitecrest Election (Democracy Path)
+  country_event = {
+	id = whitecrest.3
+	title = whitecrest.3.t
+	desc = whitecrest.3.d
+	picture = GFX_report_event_usa_election_generic
+
+	is_triggered_only = yes
+
+	option = { 	
+		name = whitecrest.3.a
+		ai_chance = {
+			factor = 70
+		}		
+	}
+
+	option = {
+		name = whitecrest.3.b
+		ai_chance = {
+			factor = 30
+		}		
+		set_party_name = { ideology = democratic long_name = WCT_DarkDev_Supporters name = WCT_DarkDev_Supporters }
+		set_variable = { election_factor = random }
+		add_to_variable = { election_factor = -0.6 }
+
+		add_political_power = 120
+
+		create_country_leader = {
+			name = "King DarkDev"
+			desc = "POLITICS_DARKDEV_DESC"
+			picture = GFX_portrait_DarkDev_large
+			expire = "1965.1.1"
+			ideology = conservatism
+			traits = {
+				staunch_constitutionalist
+			}
+		}
+		
+	}
+	
+	option = {
+		name = whitecrest.3.c
+		ai_chance = {
+			factor = 10
+		}		
+		set_party_name = { ideology = democratic long_name = WCT_Vital_Supporters name = WCT_Vital_Supporters }
+		set_variable = { election_factor = random }
+		add_to_variable = { election_factor = -0.6 }
+
+		add_political_power = 120
+
+		create_country_leader = {
+			name = "King Vitalicus"
+			desc = "POLITICS_VITALICUS_DESC"
+			picture = GFX_portrait_Vitalicus
+			expire = "1965.1.1"
+			ideology = socialism
+			traits = {
+				staunch_constitutionalist
+			}
+		}
+		
+	}
+}
+
+# Freeport Referendum - event for Freeport to allow it
+country_event = {
+	id = whitecrest.4 #1
+	title = whitecrest.4.t
+	desc = whitecrest.4.desc
+	picture = GFX_report_event_election_vote
+	
+	is_triggered_only = yes
+	
+	option = { #sure
+		name = whitecrest.4.a
+		ai_chance = {
+			factor = 80
+
+		}
+		if = {
+			limit = {
+				AND = {
+					NOT = { ROF = { has_opinion = { target = WCT value > 75 } } }
+				}
+			}
+			random_list = {
+				40 = { ROF = { country_event = { id = whitecrest.5 hours = 24 } } } #country votes yes
+				60 = { ROF = { country_event = { id = whitecrest.6 hours = 24 } } } #country votes no
+			}
+		}
+	}
+
+	option = { #no
+		name = whitecrest.4.b
+		ai_chance = {
+			factor = 20
+			modifier = {
+				has_government = democratic
+				factor = 0
+			}
+		}
+		WCT = { country_event = { id = whitecrest.9 hours = 6 } }
+	}
+}
+
+#country votes yes
+country_event = {
+	id = whitecrest.5 #2
+	title = whitecrest.5.t
+	desc = whitecrest.5.desc
+	picture = GFX_report_event_election_vote
+	
+	is_triggered_only = yes
+
+	option = {
+		name = whitecrest.5.a
+		custom_effect_tooltip = GAME_OVER_TT
+		WCT = { country_event = { id = whitecrest.7 } }
+		
+	}
+
+}
+
+#country votes no
+country_event = {
+	id = whitecrest.6 #3
+	title = whitecrest.6.t
+	desc = whitecrest.6.desc
+	picture = GFX_report_event_election_vote
+	
+	is_triggered_only = yes
+
+	option = {
+		name = whitecrest.6.a
+		WCT = { country_event = { id = whitecrest.7 } }
+	}
+
+}
+#country votes yes - whitecrest
+country_event = {
+	id = whitecrest.7 #4
+	title = whitecrest.7.t
+	desc = whitecrest.7.desc
+	picture = GFX_report_event_election_vote
+	
+	is_triggered_only = yes
+
+	option = {
+		name = whitecrest.7.a
+		ROF = {
+			every_unit_leader = {
+				set_nationality = WCT
+			}
+		}
+		WCT = { annex_country = { target = ROF transfer_troops = yes } }
+		WCT = { set_country_flag = AUS_annexed_peacefully } # Used to change division name lists for HUN
+	}
+
+}
+#country votes no - whitecrest
+country_event = {
+	id = whitecrest.8 #5
+	title = whitecrest.8.t
+	desc = whitecrest.8.desc
+	picture = GFX_report_event_election_vote
+	
+	is_triggered_only = yes
+
+	option = { #TO WAR
+		name = whitecrest.8.a
+		ai_chance = {
+			factor = 50
+		}
+		create_wargoal = {
+					type = annex_everything
+					target = ROF
+				}
+		
+	}
+	option = { #Let it go
+		name = whitecrest.8.b
+		ai_chance = {
+			factor = 50
+			modifier = {
+				ROF = { is_in_faction = yes }
+				factor = 3
+			}
+		}
+	}
+
+}
+
+#Freeport refuses
+country_event = {
+	id = whitecrest.9 #6
+	title = whitecrest.9.t
+	desc = whitecrest.9.desc
+	picture = GFX_report_event_election_vote
+	
+	is_triggered_only = yes
+
+	option = { #TO WAR
+		name = whitecrest.9.a
+		ai_chance = {
+			factor = 30
+			modifier = {
+				ROF = {
+					OR = {
+						has_government = communism
+						has_government = fascism
+					}
+				}
+				factor = 3
+			}
+			modifier = {
+				ROF = { is_in_faction = no }
+				factor = 3
+			}
+			modifier = {
+				strength_ratio = { tag = ROF ratio > 1 }
+				factor = 2
+			}
+		}
+		create_wargoal = {
+					type = annex_everything
+					target = ROF
+				}
+		
+	}
+	option = { #Let it go
+		name = whitecrest.9.b
+		ai_chance = {
+			factor = 70
+		}
+	}
+
+}

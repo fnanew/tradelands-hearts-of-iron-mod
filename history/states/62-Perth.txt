@@ -1,0 +1,33 @@
+state={
+	id=62
+	name="STATE_62"
+	
+		manpower = 136800
+		
+		       resources = {
+			   rubber = 13.000
+			   aluminium = 28.000
+            }
+	
+	state_category = town
+
+	history={
+		owner = WCT
+		victory_points = { 2015 5 }
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 1
+			2015 = {
+				naval_base = 1
+			}
+		}
+		add_core_of = WCT
+		add_core_of = NVB
+	}
+	
+	provinces={
+		433 2015 2213 
+	}
+	buildings_max_level_factor=1.000
+}
+

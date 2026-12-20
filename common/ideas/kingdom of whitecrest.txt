@@ -1,0 +1,83 @@
+ideas = {
+    country = {
+			whitecrest_monarchy = {
+			allowed = {
+				original_tag = WCT
+				always = no
+			}
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+			
+			modifier = {
+				neutrality_drift = 0.02
+			}
+		}
+		
+		whitecrest_monarchy_2 = {
+
+			picture = HUN_hungarian_monarchy
+			allowed = {
+				original_tag = WCT
+				always = no
+			}
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+			
+			modifier = {
+				neutrality_drift = 0.02
+				stability_factor = 0.1
+			}
+		}
+		
+	whitecrest_monarchy_democratic = {			
+			allowed = {
+				original_tag = WCT
+				always = no
+			}
+			allowed_civil_war = {
+				has_government = democratic
+			}
+
+			available = {
+				OR = {
+					has_government = democratic
+					AND = {
+						has_government = neutrality
+						NOT = { has_completed_focus = HUN_responsible_government }
+					}
+				}
+			}
+			
+			modifier = {
+				democratic_drift = 0.02
+				stability_factor = 0.1
+			}
+		}
+		
+		whitecrest_democratic_government = {
+			allowed = {
+				original_tag = WCT
+				always = no
+			}
+			picture = HUN_hungarian_monarchy_democratic
+
+			allowed_civil_war = {
+				has_government = democratic
+			}
+
+			available = {
+				has_government = democratic
+			}
+			
+			modifier = {
+				democratic_drift = 0.02
+				fascism_drift = -0.01
+				communism_drift = -0.01
+				stability_factor = 0.1
+			}
+		}
+		
+    }
+}

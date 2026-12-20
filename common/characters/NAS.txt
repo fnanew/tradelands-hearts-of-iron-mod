@@ -1,0 +1,121 @@
+characters={
+	NAS_Ser={
+		name=NAS_CHARACTER_SER
+		portraits={
+			civilian={
+				large="GFX_portrait_nas_ser_large"
+			}
+		}
+		country_leader={
+			ideology=liberalism
+			traits = { nationalist_symbol }
+			expire="1965.1.1.1"
+		}
+		
+	}
+	
+	NAS_Bigtex={
+		name=NAS_CHARACTER_BIGTEX
+		portraits={
+			civilian={
+				large="GFX_portrait_bigtex_large"
+				small="GFX_portrait_bigtex_small"
+			}
+		}
+		  	advisor={
+			slot = navy_chief
+			idea_token = big_tex
+			allowed = {
+				original_tag = NAS 
+			}
+			traits = {
+				navy_chief_decisive_battle_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		
+            navy_leader={
+			traits={ navy_career_officer }
+			skill=4
+			attack_skill=4
+			defense_skill=3
+			maneuvering_skill=3
+			coordination_skill=4
+		}
+		
+	}
+	
+	NAS_Vogel={
+		name=NAS_CHARACTER_VOGEL
+		portraits={
+			civilian={
+				large="GFX_portrait_nas_vogel_large"
+				small="GFX_portrait_nas_vogel_small"
+			}
+		}
+		
+			advisor={
+			slot = army_chief
+			idea_token = vogel_nassau
+			allowed = {
+					original_tag = NAS
+				}
+				traits = {
+				    army_chief_entrenchment_2
+				}
+				cost = 100
+				ai_will_do = {
+					factor = 1.000
+				}
+		}
+		
+		field_marshal={
+			traits={ politically_connected defensive_doctrine logistics_wizard }
+			skill=3
+			attack_skill=4
+			defense_skill=3
+			planning_skill=4
+			logistics_skill=5
+		}
+
+   }
+   
+   NAS_Twanny={
+   name=NAS_CHARACTER_TWANNY
+   portraits={
+			civilian={
+				large="GFX_portrait_nas_twanny_large"
+				small="GFX_portrait_nas_twanny_small"
+				
+			}
+	      }
+		advisor={
+			slot = high_command
+			idea_token = nas_twanny
+			ledger = army
+				allowed = {
+					original_tag = NAS
+				}
+				traits = {
+					army_infantry_2
+				}
+				cost = 100
+				ai_will_do = {
+					factor = 1.000
+				}
+		}
+		
+		  corps_commander={
+			traits={ career_officer }
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=1
+			}
+  }
+ 
+}

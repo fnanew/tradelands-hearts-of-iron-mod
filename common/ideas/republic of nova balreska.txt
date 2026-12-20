@@ -1,0 +1,72 @@
+ideas = {
+	country = {
+		NVB_Volunteers = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_volunteer_expedition_bonus
+
+			rule = {
+				can_send_volunteers = yes
+			}
+
+			modifier = {
+				send_volunteer_divisions_required = -1
+				send_volunteers_tension = -0.5
+				send_volunteer_size = 1
+			}
+
+		}
+		
+		NVB_hallengard_unification = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_morale_bonus
+
+			modifier = {
+				political_power_cost = 0.2
+				stability_factor = 0.05
+				war_support_factor = 0.05
+			}
+		}
+		
+		NVB_hallengard_assimilation = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_manpower_bonus
+
+			modifier = {
+				conscription = 0.02
+				stability_factor = 0.05
+				war_support_factor = 0.05
+			}
+
+		}
+	}
+}

@@ -1,0 +1,173 @@
+characters={
+	UNV_Smoklen={
+		name=UNV_CHARACTER_SMOKLEN
+		portraits={
+			civilian={
+				large="GFX_portrait_unv_smoklen_large"
+				small="GFX_portrait_unv_smoklen_small"
+			}
+		}
+		country_leader={
+			ideology=absolutism
+			traits = { nationalist_symbol }
+			expire="1965.1.1.1"
+		}
+		
+			field_marshal={
+			traits={ trait_cautious logistics_wizard offensive_doctrine }
+			skill=5
+			attack_skill=3
+			defense_skill=3
+			planning_skill=5
+			logistics_skill=5
+		}
+	}
+	
+	UNV_Smoklen_fascism={
+		name=UNV_CHARACTER_SMOKLEN_FASCISM
+		portraits={
+			civilian={
+				large="GFX_portrait_unv_smoklenfascism_large"
+			}
+		}
+		country_leader={
+			ideology= falangism
+			traits = { nationalist_symbol hawk }
+			expire="1965.1.1.1"
+		}
+		
+	}
+		UNV_Oqrark={
+		name=UNV_CHARACTER_OQRARK
+		portraits={
+			civilian={
+				large="GFX_portrait_unv_oqrark_large"
+				small="GFX_portrait_unv_oqrark_small"
+			}
+		}
+		
+		country_leader={
+			ideology=marxism
+			traits = { communist_revolutionary }
+			expire="1965.1.1.1"
+		}
+		
+			advisor={
+			slot = high_command
+			idea_token = amir_oqrark
+			ledger = army
+				allowed = {
+					original_tag = UNV
+				}
+				traits = {
+					army_infantry_2
+				}
+				cost = 100
+				ai_will_do = {
+					factor = 1.000
+				}
+		}
+   }
+   
+   UNV_Terry={
+   name=UNV_CHARACTER_TERRY
+   portraits={
+			civilian={
+				large="GFX_portrait_unv_terry_large"
+				small="GFX_portrait_unv_terry_small"
+				
+			}
+	      }
+		  advisor={
+			slot = army_chief
+			idea_token = terry_davidson
+			allowed = {
+					original_tag = UNV
+				}
+				traits = {
+					army_chief_offensive_2
+				}
+				cost = 100
+				ai_will_do = {
+					factor = 1.000
+				}
+		}
+		
+		  corps_commander={
+			traits={ career_officer }
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=1
+			}
+  }
+  
+   UNV_Edgar={
+   name=UNV_CHARACTER_EDGAR
+   portraits={
+			civilian={
+				large="GFX_portrait_unv_edgar_large"
+				small="GFX_portrait_unv_edgar_small"
+				
+			}
+	      }
+		  	advisor={
+			slot = navy_chief
+			idea_token = edgar_davidson
+			allowed = {
+				original_tag = UNV 
+			}
+			traits = {
+				navy_chief_commerce_raiding_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		
+            navy_leader={
+			traits={ navy_career_officer superior_tactician lone_wolf }
+			skill=5
+			attack_skill=4
+			defense_skill=3
+			maneuvering_skill=3
+			coordination_skill=6
+		}
+  }
+  
+   UNV_Fnanew={
+   name=UNV_CHARACTER_FNANEW
+   portraits={
+			civilian={
+				large="GFX_portrait_unv_fnanew_large"
+				small="GFX_portrait_unv_fnanew_small"
+				
+			}
+	      }
+		  	advisor={
+			slot = navy_chief
+			idea_token = fnanew_woltek
+			allowed = {
+				original_tag = UNV 
+			}
+			traits = {
+				navy_chief_reform_1
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		
+            navy_leader={
+			traits={ navy_career_officer seawolf silent_hunter }
+			skill= 4
+			attack_skill=3
+			defense_skill=3
+			maneuvering_skill=4
+			coordination_skill=6
+		}
+     }
+}

@@ -1,0 +1,89 @@
+﻿division_template = {
+	name = "Nassau Rebels"
+
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Lighthouse Guards" 
+
+	regiments = {
+		marine = { x = 0 y = 0 }
+		marine = { x = 0 y = 1 }
+		marine = { x = 1 y = 0 }
+		marine = { x = 1 y = 1 }
+	}
+}
+
+units = {
+	##### St. Chris #####
+	division= {	# "Nassau Rebels"
+		division_name = {
+				is_name_ordered = yes
+				name_order = 1
+		}
+		location = 6956 # St. Chris Port
+		division_template = "Nassau Rebels" 
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+
+	}
+	
+	##### Applestown #####
+	division= {	# "Nassau Rebels"
+		division_name = {
+				is_name_ordered = yes
+				name_order = 1
+		}
+		location = 2679 # St. Chris Port
+		division_template = "Nassau Rebels" 
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+
+	}
+	
+	##### Nassau #####
+	division= {	# "Lighthouse Guards"
+		division_name = {
+				is_name_ordered = yes
+				name_order = 1
+		}
+		location = 534 # The Lighthouse
+		division_template = "Lighthouse Guards" 
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+
+	}
+
+		fleet = {
+		name = "Nassau Main Fleet"			
+		naval_base = 534 # Southern Nassau
+		task_force = {
+			name = "Nassau Main Fleet"
+			location = 534 # NSN
+			ship = { name = "NSN Lighthouse" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = NAS } } }
+			ship = { name = "NSN Salem" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = NAS } } }
+			ship = { name = "NSN St. Chris" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = NAS } } }
+			ship = { name = "NSN Burke" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = NAS } } }
+		}
+	}
+}
+
+##### No Notable Air Forces #####
+
+instant_effect = {
+	add_equipment_production = {
+		equipment = {
+			type = infantry_equipment_0
+			creator = "NAS"
+		}
+		requested_factories = 1
+		progress = 0.54
+		efficiency = 100
+	}
+}

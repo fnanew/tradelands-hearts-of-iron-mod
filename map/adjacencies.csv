@@ -1,0 +1,10 @@
+From;To;Type;Through;start_x;start_y;stop_x;stop_y;adjacency_rule_name;Comment
+10903;3799;sea;15085;-1;-1;-1;-1;;NFenwick-WFenwick
+3799;3476;sea;21018;-1;-1;-1;-1;;EFenwick-SFenwick
+12094;7945;sea;19215;-1;-1;-1;-1;;Lighthouse-NorthNassauPort1
+12158;417;sea;16138;-1;-1;-1;-1;;Lighthouse-Nassau
+12206;1814;sea;16179;-1;-1;-1;-1;;Nassau-Nassau
+7782;12109;sea;17378;-1;-1;-1;-1;;NorthNassauPort1-NorthNassau
+12166;7703;sea;19032;-1;-1;-1;-1;;Nassau-Nassau
+12206;6357;sea;21563;-1;-1;-1;-1;;NorthNassauPort1-NorthNassau
+89;4601;sea;17545;-1;-1;-1;-1;;NorthNassauPort1-NorthNassau

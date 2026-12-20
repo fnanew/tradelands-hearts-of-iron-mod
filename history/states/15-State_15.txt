@@ -1,0 +1,9 @@
+state={
+	id=15
+	name="STATE_15"
+	provinces={
+		218 1113 1900 2727 4738 5603 5947 6457 6749 6780 7304 9129 9137 9147 9151 9157 9158 9159 9164 9165 
+	}
+	manpower=0
+	buildings_max_level_factor=1.000
+}

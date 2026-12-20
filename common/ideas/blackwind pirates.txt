@@ -1,0 +1,130 @@
+		BWC_warlord_integration_1 = {
+
+			name = BWC_warlord_integration
+
+			picture = chi_warlord_integration5		
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				political_power_gain = -0.25
+			}
+		}
+
+		BWC_warlord_integration_2 = {
+
+			name = BWC_warlord_integration
+
+			picture = chi_warlord_integration4
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				political_power_gain = -0.5
+			}
+		}
+		
+		BWC_warlord_integration_3 = {
+
+			name = BWC_warlord_integration
+
+			picture = chi_warlord_integration3			
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				political_power_gain = -0.75
+			}
+		}
+
+		BWC_warlord_integration_4 = {
+
+			name = BWC_warlord_integration
+
+			picture = chi_warlord_integration2			
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				political_power_gain = -1.0
+			}
+		}
+
+		BWC_warlord_integration_5 = {
+
+			name = BWC_warlord_integration
+
+			picture = chi_warlord_integration			
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				political_power_gain = -1.25
+			}
+		}
+		
+		Blackwind_mercenaries = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_volunteer_expedition_bonus
+
+			rule = {
+				can_send_volunteers = yes
+			}
+
+			modifier = {
+				send_volunteer_divisions_required = -0.9
+				send_volunteers_tension = -0.1
+				send_volunteer_size = 3
+			}
+
+		}

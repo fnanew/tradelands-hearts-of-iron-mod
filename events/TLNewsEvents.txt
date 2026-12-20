@@ -1,0 +1,21 @@
+﻿add_namespace = tl_news
+
+news_event = {
+	id = tl_news.1
+	title = tl_news.1.t
+	desc = tl_news.1.d
+	picture = GFX_news_event_nassau_rebellion
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tl_news.1.a
+		trigger = {
+			NOT = { 
+				TAG = WCT
+			}
+		}
+	}
+}

@@ -1,0 +1,121 @@
+﻿##### UNV NAME LISTS #####
+### REGULAR DESTROYER NAMES###
+
+UNV_DD_HISTORICAL = {
+	name = NAME_THEME_HISTORICAL_DESTROYERS
+
+	for_countries = { UNV }
+
+	type = ship
+	ship_types = { ship_hull_light destroyer }			
+
+	prefix = "VLS "
+	fallback_name = "Destroyer %d"					
+
+	unique = {											
+		"Oqrark" "F'nanew" "Terry" "Edgar" "Salty" "Hallengard" "Posideon" "Fox" "Verdantine's Revenge"
+	}
+}
+
+### LIGHT CRUISER NAMES###
+UNV_CL_HISTORICAL = {
+	name = NAME_THEME_HISTORICAL_CL
+
+	for_countries = { UNV }
+
+	type = ship
+	ship_types = { ship_hull_cruiser light_cruiser }
+	
+	prefix = "VLS "
+	fallback_name = "Light Cruiser %d."
+
+	unique = {
+		"Oqrark" "F'nanew" "Terry" "Edgar" "Salty" "Hallengard" "Posideon" "Fox" "Verdantine's Revenge"
+	}
+}
+
+### HEAVY CRUISER NAMES###
+UNV_CA_HISTORICAL = {
+	name = NAME_THEME_HISTORICAL_CA
+
+	for_countries = { UNV }
+
+	type = ship
+	ship_types = { ship_hull_cruiser heavy_cruiser }
+	
+	prefix = "VLS "
+	fallback_name = "Heavy Cruiser %d."
+
+	unique = {
+		"Oqrark" "F'nanew" "Terry" "Edgar" "Salty" "Hallengard" "Posideon" "Fox" "Verdantine's Revenge"
+	}
+}
+
+
+### BATTLESHIP NAMES ###
+UNV_BB_HISTORICAL = {
+	name = NAME_THEME_HISTORICAL_BB
+
+	for_countries = { UNV }
+
+	type = ship
+	ship_types = { ship_hull_heavy battleship }
+	
+	prefix = "VLS "
+	fallback_name = "Battleship %d."		
+
+	unique = {
+		"Oqrark" "F'nanew" "Terry" "Edgar" "Salty" "Hallengard" "Posideon" "Fox" "Verdantine's Revenge"
+	}
+}
+
+### BATTLECRUISER NAMES ###
+UNV_BC_HISTORICAL = {
+	name = NAME_THEME_HISTORICAL_BC
+
+	for_countries = { UNV }
+
+	type = ship
+	ship_types = { ship_hull_heavy battle_cruiser }
+	
+	prefix = "VLS "
+	fallback_name = "Battle Crusier %d."		
+
+	unique = {
+		"Oqrark" "F'nanew" "Terry" "Edgar" "Salty" "Hallengard" "Posideon" "Fox" "Verdantine's Revenge"
+	}
+}
+
+### AIRCRAFT CARRIER NAMES ###
+UNV_CV_HISTORICAL = {
+	name = NAME_THEME_HISTORICAL_CARRIERS
+
+	for_countries = { UNV }
+
+	type = ship
+	ship_types = { ship_hull_carrier carrier }
+	
+	prefix = "VLS "
+	fallback_name = "Carrier %d."	
+
+	unique = {
+		"Oqrark" "F'nanew" "Terry" "Edgar" "Salty" "Hallengard" "Posideon" "Fox" "Verdantine's Revenge"
+	}
+}
+
+### SUBMARINES ###
+UNV_SS_HISTORICAL = {
+	name = NAME_THEME_HISTORICAL_SUBMARINES
+
+	for_countries = { UNV }
+
+	type = ship
+	ship_types = { ship_hull_submarine submarine }
+	
+	prefix = "VLS "
+	fallback_name = "Submarine %d."
+	
+	unique = {
+		"Oqrark" "F'nanew" "Terry" "Edgar" "Salty" "Hallengard" "Posideon" "Fox" "Verdantine's Revenge"
+	}
+}
