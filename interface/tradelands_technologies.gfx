@@ -27,4 +27,8 @@ spriteTypes = {
 		name = "GFX_advanced_destroyer_medium"
 		texturefile = "gfx/interface/technologies/camel.dds"
 	}
+	SpriteType = {
+		name = "GFX_early_submarine_medium"
+		texturefile = "gfx/interface/technologies/pillager.dds"
+	}
 }

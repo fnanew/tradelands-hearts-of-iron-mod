@@ -24,3 +24,8 @@
  advanced_destroyer_desc:0 "The Camel is a large multi-purpose ship with the largest cargo capacity of any currently buildable ship and a formidable armament. As a trade ship, the Camel's speed is on par with similar vessels but has the addition of stern chasers to ward off any attackers, a feature not present in ships like the Mastiff or the Mule. In addition to its roles as a trade ship, the Camel also functions as a very effective combat ship, as Camel's 6-gun broadside can deal devastating damage to any ship in range and its high health allows the Camel to stay in a fight, though the lack of forward chasers leaves it vulnerable to a bowlock."
  destroyer_4:0 "Camel"
  destroyer_4_short:0 "Camel"
+ early_submarine:0 "Pillager"
+ early_submarine_desc:0 "The Pillager is a medium sized ship that focusses on speed and pillaging, making use of its sails downwind it can make faster than other raiding ships such as the Marauder, but still can be used somewhat crosswind. The ship is very fragile however so avoiding broadside battles with larger ships is suggested."
+ submarine_1:0 "Pillager"
+ submarine_1_short:0 "Pillager"
+ sail_sub_engine_1:0 "Sails"
