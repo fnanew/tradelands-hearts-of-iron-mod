@@ -1,0 +1,10 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_coal_icon"
+		texturefile = "gfx/interface/resources/coal.png"
+	}
+	spriteType = {
+		name = "GFX_coal_icon_small"
+		texturefile = "gfx/interface/resources/coal_small.png"
+	}
+}
