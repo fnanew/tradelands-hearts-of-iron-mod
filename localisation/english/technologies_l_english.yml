@@ -49,3 +49,7 @@
  basic_battleship_desc:0 "The Poseidon is an ironclad ship offering high health alongside fast-turning, powerful guns. The turrets offer great protection from fire for the crew, however the limited viewing window can make spotting targets challenging. Despite having the rare boon of a 7 speed engine, the overall speed of the ship remains quite slow, paired with a somewhat slow turning speed. The Poseidon is able to independently function better than a Neptune due to the lack of a rear blind spot as well as needing less crew to man, allowing multiple to be used for the same crew cost. The Poseidon provides a far healthier yet slower alternative of a 3 crew ship to the Stiletto, which also functions as an effective independent or support ship, and the increased speed and wind tilt over a Binglehopper allows it to more effectively provide support to fleets."
  battleship_2:0 "Poseidon"
  battleship_2_short:0 "Poseidon"
+ improved_battleship:0 "Neptune"
+ improved_battleship_desc:0 "The Neptune is an extremely bulky ironclad possessing a broadside of 3 medium guns on each side, unique among ironclads. Unlike the Poseidon or Binglehopper, the Neptune lacks any form of stern protection, making it vulnerable to sternlocks. The front turret of the Neptune can be any one of the Neptune-class turrets listed in the section below."
+ battleship_3:0 "Neptune"
+ battleship_3_short:0 "Neptune"

@@ -776,22 +776,22 @@ equipments = {
 		
 		anti_air_attack = 0
 		
-		armor_value = 0
+		armor_value = 8
 
 		
 		surface_detection = 25
 		sub_detection = 5
 		surface_visibility = 30
-		naval_speed = 31
+		naval_speed = 12
 		reliability = 0.90
 
 		naval_range = 5000
 		
-		max_strength = 500
+		max_strength = 900
 		
 
 		
-		build_cost_ic = 5200
+		build_cost_ic = 5500
 		resources = {
 			#oil = 2
 			steel = 4
