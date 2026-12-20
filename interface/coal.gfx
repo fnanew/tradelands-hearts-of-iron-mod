@@ -15,4 +15,12 @@ spriteTypes = {
 		name = "GFX_wood_icon_small"
 		texturefile = "gfx/interface/resources/wood_small.png"
 	}
+	spriteType = {
+		name = "GFX_iron_icon"
+		texturefile = "gfx/interface/resources/iron.png"
+	}
+	spriteType = {
+		name = "GFX_iron_icon_small"
+		texturefile = "gfx/interface/resources/iron_small.png"
+	}
 }
