@@ -349,7 +349,7 @@ equipments = {
 		
 		default_modules = {
 			fixed_ship_torpedo_slot = ship_torpedo_sub_1
-			fixed_ship_engine_slot = sub_ship_engine_1
+			fixed_ship_engine_slot = sail_sub_engine_1
 			rear_1_custom_slot = empty
 		}
 
@@ -366,15 +366,15 @@ equipments = {
 		sub_detection = 0
 		surface_visibility = 1
 		sub_visibility = 30
-		naval_speed = 13
+		naval_speed = 30
 		reliability = 0.60
 		
-		naval_range = 2500
+		naval_range = 3500
 		
 		max_strength = 10
 		
 
-		fuel_consumption = 1
+		fuel_consumption = 0
 		
 		build_cost_ic = 250
 		resources = {
@@ -395,12 +395,12 @@ equipments = {
 		
 		default_modules = {
 			fixed_ship_torpedo_slot = ship_torpedo_sub_1
-			fixed_ship_engine_slot = sub_ship_engine_1
+			fixed_ship_engine_slot = sail_sub_engine_1
 			rear_1_custom_slot = ship_torpedo_sub_1
 		}
 		lg_armor_piercing = 0
 		lg_attack = 0
-		torpedo_attack = 0
+		torpedo_attack = 4
 		
 		anti_air_attack = 0
 		
@@ -411,12 +411,12 @@ equipments = {
 		sub_detection = 0
 		surface_visibility = 1
 		sub_visibility = 25
-		naval_speed = 17
+		naval_speed = 34
 		reliability = 0.70
 
-		naval_range = 4000
+		naval_range = 4500
 		
-		max_strength = 20
+		max_strength = 12
 		
 
 		
@@ -437,12 +437,12 @@ equipments = {
 		
 		default_modules = {
 			fixed_ship_torpedo_slot = ship_torpedo_sub_2
-			fixed_ship_engine_slot = sub_ship_engine_1
+			fixed_ship_engine_slot = sail_sub_engine_1
 			rear_1_custom_slot = ship_torpedo_sub_1
 		}
 		lg_armor_piercing = 0
 		lg_attack = 0
-		torpedo_attack = 12
+		torpedo_attack = 8
 		
 		anti_air_attack = 0
 		
@@ -453,12 +453,12 @@ equipments = {
 		sub_detection = 0
 		surface_visibility = 1
 		sub_visibility = 15
-		naval_speed = 18
+		naval_speed = 38
 		reliability = 0.75
 		
-		naval_range = 5000
+		naval_range = 6000
 		
-		max_strength = 30
+		max_strength = 24
 
 
 		
@@ -479,12 +479,12 @@ equipments = {
 		
 		default_modules = {
 			fixed_ship_torpedo_slot = ship_torpedo_sub_2
-			fixed_ship_engine_slot = sub_ship_engine_1
+			fixed_ship_engine_slot = sail_sub_engine_1
 			rear_1_custom_slot = ship_torpedo_sub_2
 		}
 		lg_armor_piercing = 0
 		lg_attack = 0
-		torpedo_attack = 20
+		torpedo_attack = 14
 		
 		anti_air_attack = 0
 		
@@ -495,12 +495,12 @@ equipments = {
 		sub_detection = 0
 		surface_visibility = 1
 		sub_visibility = 10
-		naval_speed = 21
+		naval_speed = 28
 		reliability = 0.80
 
-		naval_range = 6000
+		naval_range = 7500
 		
-		max_strength = 35
+		max_strength = 40
 		
 
 		
