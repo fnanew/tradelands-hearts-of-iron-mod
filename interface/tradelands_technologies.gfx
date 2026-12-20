@@ -43,4 +43,8 @@ spriteTypes = {
 		name = "GFX_advanced_submarine_medium"
 		texturefile = "gfx/interface/technologies/huscarl.dds"
 	}
+	SpriteType = {
+		name = "GFX_early_battleship_medium"
+		texturefile = "gfx/interface/technologies/mercury.dds"
+	}
 }

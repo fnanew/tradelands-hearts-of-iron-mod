@@ -41,3 +41,7 @@
  advanced_submarine_desc:0 "The Huscarl is a longboat, much like the Pillager, but is larger and not quite as fast. Its increased cargo capacity and high speed make it a viable option for trading as well as piracy."
  submarine_4:0 "Huscarl"
  submarine_4_short:0 "Huscarl"
+ early_battleship:0 "Mercury"
+ early_battleship_desc:0 "The Mercury is an ironclad ship offering high health, this combined with its decent engine-speed of 7 and fast turning rate make it a highly manoeuvrable ship. The armament of this ship consists of 4 Medium Cannon slots, 1 Medium cannon bow slot & 1 Medium cannon stern slot. Even though the armament of this ship might not be the best, its high manoeuvrability and unique turret placement make up for this. This all combined with its excellent armor protecting the crew from being sniped make the Mercury a great all rounded ship. The Mercury can operate independently but can also function as an effective support ship in fleets."
+ battleship_1:0 "Mercury"
+ battleship_1_short:0 "Mercury"
