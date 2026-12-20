@@ -7,4 +7,12 @@ spriteTypes = {
 		name = "GFX_coal_icon_small"
 		texturefile = "gfx/interface/resources/coal_small.png"
 	}
+	spriteType = {
+		name = "GFX_wood_icon"
+		texturefile = "gfx/interface/resources/wood.png"
+	}
+	spriteType = {
+		name = "GFX_wood_icon_small"
+		texturefile = "gfx/interface/resources/wood_small.png"
+	}
 }
